@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-release-90', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -288,7 +288,7 @@
       <article class="doc update-log-page">
     <p class="eyebrow">更新日志</p>
     <h1>更新日志</h1>
-    <p class="lead">这里记录 CineChill 正式发布版本的主要变化。点击版本标题即可在当前页面展开或收起，不会跳转到其他页面。当前更新到 v1.0.0.75（2026-09-25）。v1.0.0.10–v1.0.0.54 来自本地正式 Git tag；v1.0.0.55–v1.0.0.75 按本地发布基线整理，源仓库未发现对应正式 tag。</p>
+    <p class="lead">这里记录 CineChill 正式发布版本的主要变化。点击版本标题即可在当前页面展开或收起，不会跳转到其他页面。当前更新到 v1.0.0.90（2026-11-29）。v1.0.0.10–v1.0.0.54 来自正式 Git tag；v1.0.0.55–v1.0.0.90 按正式发布基线整理。</p>
     <style>
       .version-accordion > summary {
         display: flex;
@@ -343,6 +343,238 @@
     <details class="card update-log-card version-accordion" open>
       <summary class="log-title-row">
         <span class="new-badge">NEW</span>
+        <div><h2 id="v1-0-0-90">v1.0.0.90</h2><time datetime="2026-11-29">2026-11-29</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>播放用户与媒体库授权</h3>
+          <p>新增播放用户管理及按用户配置媒体库授权，可按需控制不同播放端可见的媒体库范围。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>剧集回源重整与高质量洗版</h3>
+          <p>支持剧集按分类重整与基于清晰度/质量的自动洗版替换，并保留目标目录与入库一致性校验。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UI</span>管理导航分组优化</h3>
+          <p>重构媒体与系统管理工具的导航分组与入口布局，同时优化双架构镜像冷拉取兼容性。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-89">v1.0.0.89</h2><time datetime="2026-11-26">2026-11-26</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>App 封面工作室能力同步</h3>
+          <p>新增面向客户端 App 的封面接口，支持浏览封面预设、预览模板效果以及远程生成与获取媒体库封面。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UPD</span>镜像层精简与拉取兼容修复</h3>
+          <p>优化容器镜像层结构，修复旧环境与经典 <code>overlay2</code> 存储驱动下的冷拉取兼容问题。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-88">v1.0.0.88</h2><time datetime="2026-11-26">2026-11-26</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="update-icon">UPD</span>播放器目录更新</h3>
+          <p>同步更新原生播放器目录展示与数据接口，提升片库浏览与刷新一致性。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>STRM 同步保护、海报重试与状态反馈</h3>
+          <p>补充 STRM 同步安全保护与海报拉取失败重试逻辑，并恢复 115 客户端操作反馈提示。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-87">v1.0.0.87</h2><time datetime="2026-11-26">2026-11-26</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>按片源查询与补采媒体信息</h3>
+          <p>新增按片源查询和补采媒体信息能力，并优先复用整理阶段已生成的 <code>ffprobe</code> 解析结果。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>榜单响应校验与 Webhook 片单缓存</h3>
+          <p>加固豆瓣分类响应校验，并为 RSS 与 Webhook 复用近期完整片单缓存，减少外部接口抖动带来的误判。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UPD</span>更高质量入库后受控清理旧下载</h3>
+          <p>当更高质量版本完成入库后，支持在路径核验与失败续清保护下清理符合条件的旧下载任务。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-86">v1.0.0.86</h2><time datetime="2026-11-17">2026-11-17</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>官方榜单与 Emby 索引完整性修复</h3>
+          <p>修复严格模式官方榜单读取流程，加固 Emby 媒体库索引与缺集统计快照的一致性。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UI</span>历史剧集封面回退与仪表盘趋势优化</h3>
+          <p>完善历史剧集缺图时的封面回退逻辑，并优化仪表盘入库趋势与共享日历卡片视觉。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-85">v1.0.0.85</h2><time datetime="2026-11-13">2026-11-13</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="update-icon">UI</span>全新 V4 管理界面上线</h3>
+          <p>正式发布新版 V4 管理界面及多端响应式、自动保存优化；管理端字体打包入容器默认资源，空目录挂载启动时自动补齐。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UPD</span>识别冷却、洗版安全与播放器接口</h3>
+          <p>新增 AI 服务商鉴权冷却、TMDB 未命中冷却、订阅海报校验与洗版安全守卫；优化 Telegram 接收控制与重试恢复，并补齐受保护的原生播放器后端接口。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-84">v1.0.0.84</h2><time datetime="2026-11-09">2026-11-09</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>新增 Emby 观看统计页面</h3>
+          <p>新增完整的 Emby 观看统计页面，支持按用户筛选、近 7 天 / 近 30 天切换、热图按日下钻、作品归并排行与正在播放状态展示。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UI</span>播放明细卡片与移动端适配</h3>
+          <p>支持以卡片展示观看日期、类型、海报、客户端设备与公网播放 IP，并针对桌面单屏与手机端紧凑视图做了专项排版优化。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-83">v1.0.0.83</h2><time datetime="2026-11-08">2026-11-08</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>媒体识别与 TMDB 缓存加固</h3>
+          <p>提升媒体识别稳定性与 TMDB 缓存命中表现；未启用 AI 辅助识别时明确视为跳过，不再误记为识别失败。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>企业微信通知封面与清理凭证校验</h3>
+          <p>通知封面改为通过企业微信图床稳定发送；115 清理流程改为按内容核验，避免跨批次丢失清理凭证。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-82">v1.0.0.82</h2><time datetime="2026-10-25">2026-10-25</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>Emby 鉴权与 115 播放直链兼容修复</h3>
+          <p>修复 Emby Token 对应用户的鉴权兼容性与空 User-Agent 场景下的 115 直链签名，保障网页与原生客户端拖拽进度及 <code>Range 206</code> 正常播放。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="update-icon">UPD</span>并发播放、端口校验与交互反馈</h3>
+          <p>优化多端并发播放与缓存生成，完善保留端口检查、配置保存反馈与导航搜索体验。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-81">v1.0.0.81</h2><time datetime="2026-10-22">2026-10-22</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>全量同步保留本地外挂字幕</h3>
+          <p>STRM 全量同步与目录快照期间自动保留外部下载的本地字幕文件，并保护仅含字幕的目录不被误删。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>新增 18 个平台最新上映 RSS 预设</h3>
+          <p>扩展内置发现订阅的平台最新上映预设并附来源标注，便于直接订阅跟踪新片动态。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-80">v1.0.0.80</h2><time datetime="2026-10-17">2026-10-17</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>首次配置向导与配置清单卡片</h3>
+          <p>在仪表盘与系统健康页接入首次配置向导抽屉、配置清单卡片及 115 扫码登录集成，并支持初始默认口令状态提醒。</p>
+        </article>
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>独立错误日志与移动端稳定性修复</h3>
+          <p>拆分独立 <code>error.log</code> 方便快速排障；优化界面玻璃层渲染与轮询开销；修复手机端 Docker 管理页崩溃、容器更新默认镜像与 AI 未启用误判问题。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-79">v1.0.0.79</h2><time datetime="2026-10-12">2026-10-12</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>STRM 媒体源修复与播放链路加固</h3>
+          <p>修复 STRM 媒体源同步、网关跳转、115 生命周期事件与 Emby 刷新联动，支持失效 STRM 自动修复并在 Emby 中稳定回传媒体分段。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-78">v1.0.0.78</h2><time datetime="2026-10-09">2026-10-09</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">FIX</span>禁止真实上传时静默跳过秒传未命中</h3>
+          <p>当确认秒传未命中且关闭真实上传时，任务改为静默策略跳过：保留本地原文件、不记成功或失败、不发干扰通知；真正初始化失败仍走异常流程。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-77">v1.0.0.77</h2><time datetime="2026-10-09">2026-10-09</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="inline-new">NEW</span>全面兼容 MoviePilot v3（保留 v2 对接）</h3>
+          <p>新增 MoviePilot V2 / V3 兼容模块，支持 v3 鉴权、站点与图标同步、订阅检查及原生资源搜索流式返回。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
+        <div><h2 id="v1-0-0-76">v1.0.0.76</h2><time datetime="2026-10-09">2026-10-09</time></div>
+        <span class="accordion-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="version-content"><div class="log-grid">
+        <article class="update-column">
+          <h3><span class="update-icon">UPD</span>Docker 管理与缺集统计性能优化</h3>
+          <p>优化 Docker 管理分步加载与缓存策略，修复缺集轮询恢复、任务认领竞态、播放源及硬链接删除同步问题。</p>
+        </article>
+      </div></div>
+    </details>
+    <details class="card update-log-card version-accordion">
+      <summary class="log-title-row">
         <div><h2 id="v1-0-0-75">v1.0.0.75</h2><time datetime="2026-09-25">2026-09-25</time></div>
         <span class="accordion-hint" aria-hidden="true"></span>
       </summary>
