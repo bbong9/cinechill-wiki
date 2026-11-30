@@ -6,7 +6,7 @@
   <title>封面设计 | CineChill Wiki</title>
   <meta name="description" content="新版封面设计用于维护封面布局、模板、字体、角标和素材组合，是自动封面和手动封面的设计基础。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：封面设计）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,125 +286,176 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">控制台 / 封面设计</p>
+        <header class="doc-header">
+          <p class="eyebrow">封面系统 / 封面设计</p>
+          <h1>封面设计</h1>
+          <p class="lead">封面模板制作工作台，用于组合布局、预设、字体、角标和素材并保存为可复用模板。它与手动封面共用模板资源，也是自动封面定时任务的设计基础。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">封面系统 → 封面设计</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">资源目录</span>
+              <div class="doc-meta-value"><code>/app/templates</code> · <code>/app/fonts</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">模板复用</span>
+              <div class="doc-meta-value">手动预览与自动封面共用</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">封面设计是封面模板工作台：组合布局、预设、字体、素材和参数，保存成可复用模板。它与手动封面共用模板资源，与自动封面共用任务选择。</p>
+        <div class="screenshot-pair" role="group" aria-label="封面设计 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/custom-light.jpg?v=20260814-original" alt="封面设计 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/custom-dark.jpg?v=20260814-original" alt="封面设计 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="封面设计 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/custom-light.jpg?v=20260814-original" alt="封面设计 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/custom-dark.jpg?v=20260814-original" alt="封面设计 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="design-workflow">
+          <h2>封面系统配置与设计顺序</h2>
+          <p>适合统一多个媒体库的视觉风格，或为手动 / 自动封面准备可复用模板。请按「确认资源 → 选库与布局 → 配素材 → 调角标字体 → 预览另存 → 备份再应用」的顺序推进，不要跳过单库验证直接启用自动任务：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">核对底层资源并做好前置备份</div>
+              <p>先进入 <a href="/cinechill-wiki/wiki/cover_resources.html">资源配置</a> 确认布局、模板、字体与资源分类可正常加载，并准备一个测试媒体库；改动已有模板前先到 <a href="/cinechill-wiki/wiki/cover_backup.html">封面备份</a> 创建快照。</p>
+            </li>
+            <li>
+              <div class="step-title">选择目标库、布局模式与预设</div>
+              <p>进入 <span class="ui-label">封面系统 → 封面设计</span>，在封面目标区域选择测试媒体库、布局模式、预设参数和取图模式，先验证基础画布能否正常出图。</p>
+            </li>
+            <li>
+              <div class="step-title">配置素材组合</div>
+              <p>在 <span class="ui-label">素材组合</span> 中通过随机池或搜索选择背景和小海报，或上传已授权素材。首次验证优先使用现有资源，不要一次上传大量素材；若素材加载失败，先回 <span class="ui-label">资源配置</span> 检查。</p>
+            </li>
+            <li>
+              <div class="step-title">调整统计角标、字体与高级参数</div>
+              <p>按需调整 <span class="ui-label">统计角标</span> 的样式、字体、大小、颜色、透明度以及当前布局按 <code>schema</code> 展示的高级参数。建议先调素材，再调文字与角标，避免一次改太多项难以定位异常。</p>
+            </li>
+            <li>
+              <div class="step-title">生成预览并另存为新模板</div>
+              <p>点击 <span class="ui-label">生成预览</span>，检查单库画布的标题、副标题、角标、素材位置与可读性。填写模板名称后，试验阶段点击 <span class="ui-label">另存为</span> 保留默认与旧版模板；仅在确认覆盖旧模板时使用 <span class="ui-label">保存当前</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">刷新资源并完成单库验收</div>
+              <p>回到 <span class="ui-label">资源配置</span> 刷新确认新模板已出现，在 <span class="ui-label">封面备份</span> 创建快照后执行一次单库应用并回 Emby 检查；确认无误后再到 <a href="/cinechill-wiki/wiki/auto.html">自动封面</a> 创建 <code>Cron</code> 任务并扩大目标媒体库。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>预览中的标题、副标题、海报、角标与字体全部清晰准确。</li>
+                <li>保存后 <span class="ui-label">资源配置</span> 刷新可见该模板，手动流程与 <span class="ui-label">自动封面</span> 下拉均能选中。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>预览好看就直接批量应用，跳过封面备份与单库回 Emby 检查。</li>
+                <li>一次改动过多参数导致渲染报错无法定位原因。</li>
+                <li>保存成功但自动任务找不到模板：常见原因是未刷新资源配置，或自动任务选错了布局模式。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-custom">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>封面设计：实际操作指南</h2></div>
-  <p class="action-guide-summary">封面设计是模板制作工作台。字段要按“目标库/布局 → 素材 → 角标与字体 → 预览 → 保存模板”的顺序调整，不能直接跳到自动任务。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>选择封面目标媒体库、布局模式、预设参数和取图模式，先确认基础画布能生成。</li><li>在素材组合中选择随机池、搜索或上传背景/小海报；素材加载失败先回资源配置检查。</li><li>调整统计角标的样式、字体、大小、颜色、透明度和当前布局提供的高级参数。</li><li>填写模板名称；覆盖旧模板用“保存当前”，保留旧版用另存为新模板。</li><li>生成预览并保存后，回资源配置刷新确认模板存在，再到手动封面单库应用。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>预览中的标题、海报、角标和字体都正确，保存后资源配置能看到模板。</li><li>手动封面能读取该模板，自动封面任务下拉也能选到。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>模板保存成功但自动任务找不到：先回资源配置刷新并检查布局模式是否一致。</li><li>一次改太多参数无法定位问题；先只改素材，再改文字和角标。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>统一多个媒体库的视觉风格，或为手动 / 自动封面准备可复用模板。</li>
-        <li>先确认资源配置页能读到布局、模板和字体；准备一个测试媒体库。</li>
-        <li>改已有模板前先备份，避免覆盖影响正在使用的自动任务。</li>
-      </ul>
-    </section>
+        <section class="doc-section" id="field-reference">
+          <h2>核心区域与字段说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>区域 / 字段</th>
+                  <th>作用与注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>布局模式</td>
+                  <td>决定当前画布结构与渲染引擎；可用选项由后端动态提供（勿凭旧截图假设固定名称）。切换布局会自动匹配该布局首个模板或清空选择，原预设参数可能失效。</td>
+                </tr>
+                <tr>
+                  <td>预设参数</td>
+                  <td>从模板资源加载的默认初始参数；不确定时先选用当前布局的默认预设。</td>
+                </tr>
+                <tr>
+                  <td>素材组合</td>
+                  <td>控制背景图、小海报与取图模式；可从随机池、搜索或本地上传加入，用于当前设计预览。</td>
+                </tr>
+                <tr>
+                  <td>统计角标</td>
+                  <td>控制媒体库数量或统计信息展示样式，不负责修复媒体库统计数据。</td>
+                </tr>
+                <tr>
+                  <td>模板名称</td>
+                  <td>保存后同步出现在 <span class="ui-label">资源配置</span> 与 <span class="ui-label">自动封面</span> 的预设列表中。</td>
+                </tr>
+                <tr>
+                  <td>保存与另存</td>
+                  <td><span class="ui-label">保存当前</span> 会覆盖已有模板并立即影响后续封面生成和自动任务；<span class="ui-label">另存为</span> 用于保留旧版并试验新配置。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>覆盖模板与素材合规提醒</span>
+            </div>
+            <p>覆盖已有模板会立刻影响正在使用的自动封面任务，不确定时务必使用 <span class="ui-label">另存为</span>。若覆盖后出现效果异常，需先从 <span class="ui-label">封面备份</span> 恢复封面，再到 <span class="ui-label">资源配置</span> 删除或重新保存错误模板，并为自动任务重新指定稳定模板。</p>
+            <p>自定义图片与字体必须具备合法使用授权，公开仓库中仅存放允许公开的素材；请勿直接粘贴未经验证的配置 <code>JSON</code>。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>进入“封面系统 → 封面设计”，在封面目标区域选择媒体库、布局模式、预设参数和取图模式。</li>
-        <li>在素材组合中用随机池 / 搜索选择背景和小海报，或上传已授权素材。</li>
-        <li>调整统计角标、字体、大小、颜色、透明度和当前布局的高级参数；页面会按 schema 显示可用字段。</li>
-        <li>填写模板名称。确定覆盖已有模板时点击“保存当前”；希望保留旧版时使用另存为新模板。</li>
-        <li>点击“生成预览”检查单库效果，再到手动封面执行应用或到自动封面选择该模板。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>字段解释</h2>
-      <ul>
-        <li><strong>布局模式：</strong>当前可用渲染引擎；不要根据旧截图假设固定模式名称。</li>
-        <li><strong>预设参数：</strong>从模板资源加载的默认配置；切换布局时会匹配该布局的首个模板或清空选择。</li>
-        <li><strong>背景 / 小海报：</strong>用于当前设计预览；可从随机池、搜索或本地上传加入。</li>
-        <li><strong>模板名称：</strong>保存后会出现在资源配置和自动任务的预设列表中。</li>
-        <li><strong>覆盖：</strong>源码明确提示会立即影响后续封面生成和自动任务；不确定时不要覆盖。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>先另存为一个新模板，不覆盖默认模板。</li>
-        <li>只选一个测试媒体库，生成预览并检查标题、副标题、角标和素材位置。</li>
-        <li>在手动封面确认能读取新模板后，再把它用于一个自动任务。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>模板不显示：</strong>刷新资源配置，确认模板文件仍存在且预览可读。</li>
-        <li><strong>保存失败：</strong>检查模板名称、配置 JSON 和当前布局参数；不要直接粘贴未验证的 JSON。</li>
-        <li><strong>覆盖后效果异常：</strong>恢复封面备份，并在资源配置中删除 / 重新保存错误模板；自动任务需要重新选择稳定模板。</li>
-        <li>图片与字体必须具备使用授权，公开仓库只放允许公开的素材。</li>
-      </ul>
-    </section>
-<!-- FLOW-COVER-CUSTOM-20260814 -->
-<section class="card">
-  <h2>封面系统的正确配置顺序</h2>
-  <ol>
-    <li>进入“资源配置”，确认布局、模板、字体和资源分类能正常加载。</li>
-    <li>进入“封面设计”，先另存为新模板，不要直接覆盖默认模板。</li>
-    <li>选一个测试媒体库生成预览，检查标题、副标题、角标、素材位置和可读性。</li>
-    <li>到“封面备份”创建快照，再在手动流程中应用一次。</li>
-    <li>确认效果后，才到“自动封面”创建 Cron 任务并扩大目标媒体库。</li>
-  </ol>
-  <h3>每个区域的作用</h3>
-  <ul>
-    <li><strong>布局模式：</strong>决定画布和渲染结构；切换布局可能让预设参数失效。</li>
-    <li><strong>预设：</strong>提供可复用的初始参数；不确定时先用当前布局的默认预设。</li>
-    <li><strong>素材组合：</strong>决定背景、小海报和取图方式；先使用已有资源验证，不要第一次就上传大量素材。</li>
-    <li><strong>统计角标：</strong>控制数量或统计展示，不负责修复媒体库统计。</li>
-    <li><strong>保存当前 / 另存为：</strong>保存当前会影响后续任务，另存为适合试验新版本。</li>
-  </ul>
-  <p><strong>小白注意：</strong>预览好看不代表批量应用安全。先备份、单库验证、回 Emby 检查，确认后再启用自动封面。</p>
-</section>
-
-
-<!-- DETAIL-TROUBLESHOOT-COVER-DESIGN-20260814 -->
-<section class="card">
-  <h2>按现象排查：封面设计</h2>
-  <h3>布局、预设或模板列表为空</h3>
-  <ol>
-    <li>先去“资源配置”刷新，确认模板数量大于 0；资源为空时不要在本页反复点击生成预览。</li>
-    <li>确认当前布局与预设属于同一组；切换布局后重新选择该布局的预设，不要沿用旧布局参数。</li>
-    <li>如果只有一个浏览器页面异常，强制刷新后再次进入；如果所有页面都为空，查看系统日志和模板挂载目录。</li>
-  </ol>
-  <h3>预览空白、字体缺失或素材不显示</h3>
-  <ol>
-    <li>先只保留默认字体、默认背景和一个媒体库生成预览，判断是模板问题还是素材问题。</li>
-    <li>默认素材正常后，再一次加入自定义字体、背景和小海报；每加一项就生成一次预览。</li>
-    <li>日志出现文件不存在或权限错误时，检查 <code>/app/fonts</code>、<code>/app/templates</code> 挂载和文件名大小写。</li>
-    <li>预览成功后使用“另存为”，不要直接覆盖正在被自动任务使用的模板。</li>
-  </ol>
-  <h3>保存成功但自动封面找不到模板</h3>
-  <ol>
-    <li>记录保存时的模板名称和布局，回“资源配置”刷新确认模板实际出现。</li>
-    <li>自动任务里重新选择同一布局下的模板；不要只修改模板名称就认为任务已更新。</li>
-    <li>用一个测试媒体库试运行，确认模板、字体、素材和目标库全部匹配后再启用 Cron。</li>
-  </ol>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>布局、预设或模板列表为空</h3>
+              <ol>
+                <li>先到 <span class="ui-label">资源配置</span> 刷新，确认模板数量大于 <code>0</code>；资源为空时不要在设计页反复点击生成预览。</li>
+                <li>确认当前布局与预设属于同一分组；切换布局后需重新选择该布局对应的预设，不要沿用旧布局参数。</li>
+                <li>若仅单个浏览器页面异常，强制刷新后重进；若所有页面均为空，排查系统运行日志和模板挂载目录。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>预览空白、字体缺失或素材不显示</h3>
+              <ol>
+                <li>先只保留默认字体、默认背景和一个测试媒体库生成预览，判断是模板问题还是自定义素材问题。</li>
+                <li>默认素材正常后，再逐项加入自定义字体、背景和小海报，每新增一项即生成一次预览。</li>
+                <li>日志出现文件不存在或权限错误时，核查容器内 <code>/app/fonts</code>、<code>/app/templates</code> 挂载及文件名大小写。</li>
+                <li>预览成功后点击 <span class="ui-label">另存为</span>，避免直接覆盖正在被自动任务使用的模板。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>保存失败或覆盖后模板损坏</h3>
+              <ol>
+                <li>检查模板名称、当前布局参数与配置 <code>JSON</code> 是否有效，不要直接粘贴未经验证的 <code>JSON</code>。</li>
+                <li>已误覆盖时，先从 <span class="ui-label">封面备份</span> 恢复目标库，再在 <span class="ui-label">资源配置</span> 删除或重存错误模板并更新自动任务选择。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>保存成功，但自动封面找不到该模板</h3>
+              <ol>
+                <li>记录保存时的模板名称和所属布局，回 <span class="ui-label">资源配置</span> 刷新，确认模板文件存在且预览可读。</li>
+                <li>进入 <span class="ui-label">自动封面</span> 核对任务所选布局一致后再重新选择该模板；不要只改模板名称就认为任务已同步更新。</li>
+                <li>先用单个测试媒体库试运行，确认模板、字体、素材与目标库完全匹配后再启用 <code>Cron</code>。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -425,7 +480,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -483,7 +538,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

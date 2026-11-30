@@ -6,7 +6,7 @@
   <title>封面备份 | CineChill Wiki</title>
   <meta name="description" content="新版封面备份用于保存和查看媒体库封面快照，批量应用封面前应先建立恢复点。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：封面备份）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,114 +286,160 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">控制台 / 封面备份</p>
+        <header class="doc-header">
+          <p class="eyebrow">封面系统 / 封面备份</p>
+          <h1>封面备份</h1>
+          <p class="lead">以「快照套件」为单位保存当前 Emby 媒体库封面，支持浏览套件内容、恢复选中库、恢复全部与删除套件，是手动或自动封面变更前的必备恢复点。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">封面系统 → 封面备份</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">存储形式</span>
+              <div class="doc-meta-value">持久化快照套件（非临时缓存）</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">推荐回滚</span>
+              <div class="doc-meta-value">优先单库恢复选中</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">封面备份页以“快照套件”为单位保存当前媒体库封面，支持查看套件内容、恢复选中媒体库、全量恢复和删除套件。它是自动 / 手动封面变更前的恢复点。</p>
+        <div class="screenshot-pair" role="group" aria-label="封面备份 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-light.jpg?v=20260814-original" alt="封面备份 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-dark.jpg?v=20260814-original" alt="封面备份 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="封面备份 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-light.jpg?v=20260814-original" alt="封面备份 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-dark.jpg?v=20260814-original" alt="封面备份 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="backup-workflow">
+          <h2>创建快照与安全恢复顺序</h2>
+          <p>在<strong>批量应用新模板、切换布局、覆盖已有模板、启用自动封面或批量覆盖封面</strong>之前，都应先创建恢复点。快照套件存储在持久化备份目录中（不是临时浏览器缓存），请按以下顺序创建与演练恢复：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">等待媒体库与当前封面加载完成</div>
+              <p>确认 Emby 配置可正常访问且备份目录已持久化后，进入 <span class="ui-label">封面系统 → 封面备份</span>，等待媒体库与当前封面完整加载。</p>
+            </li>
+            <li>
+              <div class="step-title">命名并保存快照套件</div>
+              <p>在 <span class="ui-label">封面快照</span> 的 <span class="ui-label">备份名称</span> 中填入可读标识（例如 <code>应用新模板前</code> 或 <code>切换电影模板前</code>，勿写入账号或内网路径），点击 <span class="ui-label">保存</span> 并等待快照创建完成。</p>
+            </li>
+            <li>
+              <div class="step-title">浏览核对套件内容与时间</div>
+              <p>点击快照卡片的 <span class="ui-label">浏览</span>，确认套件数量增加，并核对快照时间、目标媒体库与封面缩略图数量均符合预期。</p>
+            </li>
+            <li>
+              <div class="step-title">回滚时优先单库执行「恢复选中」</div>
+              <p>首次演练或需要回滚时，先在套件内仅勾选一个测试媒体库并点击 <span class="ui-label">恢复选中</span>；仅在确认整套快照完全正确、所有库均需回滚时才点击 <span class="ui-label">恢复全部</span>，避免覆盖其他近期修改。</p>
+            </li>
+            <li>
+              <div class="step-title">回 Emby 实测后再清理过期快照</div>
+              <p>恢复任务完成后，回 Emby 或仪表盘刷新并实际打开条目核对封面是否回到快照状态。确认列表中仍保留至少一个最近可用恢复点（及外部备份）后，再删除过期套件。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>点击 <span class="ui-label">浏览</span> 能看到目标媒体库封面缩略图与创建时间。</li>
+                <li>执行恢复后，Emby / 仪表盘上的目标媒体库封面已回到快照状态。</li>
+                <li>清理过期快照后，仍保留至少一个近期可用的恢复点。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>快照为空或媒体库未加载全就继续应用封面；应先检查 Emby 连接与媒体库加载。</li>
+                <li>误点 <span class="ui-label">恢复全部</span> 覆盖其他库；单库回滚应优先使用 <span class="ui-label">恢复选中</span>。</li>
+                <li>误把快照当成对未来任务的自动撤销；若自动任务仍在运行，后续仍会覆盖已恢复封面。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-cover_backup">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>封面备份：实际操作指南</h2></div>
-  <p class="action-guide-summary">封面备份以快照套件保存媒体库当前封面。批量应用、切换模板或启用自动任务前先创建快照，恢复时优先恢复选中的媒体库。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>进入封面备份，等待媒体库和当前封面加载。</li><li>填写“备份名称”，例如“应用新模板前”，点击保存并等待快照完成。</li><li>点击快照“浏览”，确认套件包含目标媒体库和预期封面。</li><li>回滚时勾选目标媒体库点击“恢复选中”；只有确认整套都要恢复时才点击“恢复全部”。</li><li>恢复后回 Emby/仪表盘检查封面，确认无误后再删除过期快照。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>快照浏览能看到目标库封面缩略图，恢复后 Emby 封面回到快照状态。</li><li>删除前仍保留至少一个可用恢复点。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>快照为空就继续应用；先检查 Emby 连接和媒体库加载。</li><li>误点恢复全部覆盖其他库；优先使用恢复选中。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>批量应用封面、覆盖模板或启用自动任务前创建恢复点。</li>
-        <li>准备可访问的 Emby 配置和持久化备份目录；备份套件不是临时浏览器缓存。</li>
-        <li>恢复前确认套件时间、目标媒体库和备份内容，避免全量恢复覆盖其他近期修改。</li>
-      </ul>
-    </section>
+        <section class="doc-section" id="actions-reference">
+          <h2>字段与操作风险对照</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 操作</th>
+                  <th>作用与风险说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>备份名称</td>
+                  <td>用于识别快照用途（例如「应用新模板前」）；切勿写入账号、密码或内网路径。</td>
+                </tr>
+                <tr>
+                  <td>浏览</td>
+                  <td>读取快照套件内的媒体库缩略图，并进入勾选恢复界面。</td>
+                </tr>
+                <tr>
+                  <td>恢复选中</td>
+                  <td>仅恢复当前勾选的媒体库（至少勾选 1 个），影响范围可控，回滚时优先使用。</td>
+                </tr>
+                <tr>
+                  <td>恢复全部</td>
+                  <td>覆盖套件包含的全部媒体库，风险高于 <span class="ui-label">恢复选中</span>；执行前须仔细核对时间与范围。</td>
+                </tr>
+                <tr>
+                  <td>删除</td>
+                  <td>永久移除快照套件及其备份内容，无法通过页面撤销；清理前请确认不再需要回滚并做好外部备份。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>误恢复与删除前的高风险提醒</span>
+            </div>
+            <p>恢复范围选错时，请立即停止后续封面任务；已经覆盖的封面不能通过页面撤销，须用另一个正确快照再次恢复。删除旧套件前，务必确认已有新的可用恢复点并保留外部备份。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>进入“封面系统 → 封面备份”，等待当前媒体库封面加载。</li>
-        <li>在“封面快照”的“备份名称”输入清晰名称，点击“保存”；等待快照创建完成。</li>
-        <li>点击快照卡片的“浏览”，查看其中的媒体库封面缩略图，并记录快照时间。</li>
-        <li>需要回滚时勾选要恢复的媒体库，点击“恢复选中”只恢复勾选的媒体库；确认整个套件正确时再点击“恢复全部”。</li>
-        <li>恢复任务完成后回 Emby / 仪表盘核对封面，再删除过期套件。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>字段与操作解释</h2>
-      <ul>
-        <li><strong>备份名称：</strong>用于识别快照，例如“应用新模板前”；不要写账号或内网路径。</li>
-        <li><strong>浏览：</strong>读取套件内容并进入选择恢复状态。</li>
-        <li><strong>恢复选中：</strong>只恢复当前勾选媒体库；需要先选择至少一个。</li>
-        <li><strong>恢复全部：</strong>覆盖套件包含的全部媒体库，风险高于恢复选中。</li>
-        <li><strong>删除：</strong>移除套件及其备份内容，删除前确认不再需要回滚。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>先创建一个测试套件，确认套件数量增加且能浏览内容。</li>
-        <li>只选择一个媒体库恢复，检查 Emby 封面是否回到快照状态。</li>
-        <li>确认恢复可用后，再把备份作为批量封面操作的固定前置步骤。</li>
-      </ol>
-    </section>
-
-    <!-- FLOW-COVER-BACKUP-20260814 -->
-    <section class="card">
-      <h2>什么时候必须先备份</h2>
-      <p>以下动作前都建议先创建快照：批量应用新模板、切换布局、启用自动封面、批量覆盖已有封面。快照是恢复点，不是对未来任务的自动撤销。</p>
-      <ol>
-        <li>填写能看懂的备份名称，例如“切换电影模板前”。</li>
-        <li>创建后先浏览快照，确认目标媒体库和封面数量符合预期。</li>
-        <li>只对一个测试媒体库执行恢复，确认 Emby 显示正确后再扩大范围。</li>
-      </ol>
-      <p><strong>小白注意：</strong>“恢复选中”和“恢复全部”风险不同；恢复后要回 Emby 刷新并实际打开一条媒体验证。删除快照前先确认已经有新的可用恢复点。</p>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>没有快照：</strong>检查 Emby 连接、备份目录持久化和任务日志。</li>
-        <li><strong>恢复范围选错：</strong>立即停止后续封面任务；已经恢复的封面需用另一个正确快照再次恢复。</li>
-        <li><strong>删除套件：</strong>删除后备份内容从列表移除，不能依赖页面撤销；保留外部备份再清理。</li>
-      </ul>
-    </section>
-
-<!-- DETAIL-TROUBLESHOOT-COVER-BACKUP-20260814 -->
-<section class="card">
-  <h2>按恢复结果排查：封面备份</h2>
-  <h3>创建快照为空或没有媒体库</h3>
-  <ol>
-    <li>先确认服务器配置中的 Emby 测试成功，并且 CineChill 能读取媒体库列表。</li>
-    <li>确认备份目录持久化且可写；创建快照后刷新列表，看是否出现时间和套件内容。</li>
-    <li>如果只有部分库为空，单独检查 Emby 库权限和封面文件是否存在。</li>
-  </ol>
-  <h3>恢复后封面没有变化</h3>
-  <ol>
-    <li>确认恢复的是正确快照和正确媒体库，检查任务是否显示完成。</li>
-    <li>回 Emby 手动刷新对应媒体库并重新打开详情；浏览器缓存可能让旧图片暂时继续显示。</li>
-    <li>仍无变化时看系统日志，区分恢复任务失败、文件写入失败和 Emby 缓存未刷新。</li>
-  </ol>
-  <h3>误恢复或准备删除快照</h3>
-  <ol>
-    <li>不要继续运行自动封面；先保留当前状态并查找另一个正确快照。</li>
-    <li>恢复前先只选一个测试库；确认结果正确后再恢复其他库。</li>
-    <li>删除旧快照前，先确认至少保留一个最近可用快照。</li>
-  </ol>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>创建快照为空、列表无快照或缺少媒体库</h3>
+              <ol>
+                <li>先到 <span class="ui-label">服务器配置</span> 确认 Emby 连接测试通过，且 CineChill 能正常读取媒体库列表。</li>
+                <li>检查备份目录是否已持久化挂载并具备写权限；创建快照后刷新列表，确认出现时间戳与套件内容。</li>
+                <li>若仅部分库为空，单独排查对应 Emby 库的访问权限、原封面文件是否存在以及任务日志报错。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>恢复完成后 Emby 封面没有变化</h3>
+              <ol>
+                <li>核对是否选择了正确的快照套件与目标媒体库，并确认后台恢复任务已显示完成。</li>
+                <li>回到 Emby 手动刷新对应媒体库并重新打开条目详情，排除浏览器或客户端图片缓存干扰。</li>
+                <li>若仍无变化，查阅 <span class="ui-label">系统运行日志</span>，区分「恢复任务失败」「文件写入失败」与「Emby 缓存未刷新」。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>误恢复或准备清理旧快照</h3>
+              <ol>
+                <li>立即停用相关 <span class="ui-label">自动封面</span> 任务，保留当前状态并定位另一个正确时间点的快照。</li>
+                <li>恢复前先只勾选一个测试库执行 <span class="ui-label">恢复选中</span>，确认 Emby 显示正确后再恢复其余受影响库。</li>
+                <li>清理过期快照前，确保列表内至少保留一个最近可用快照，并已做好必要的外部备份。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -414,7 +464,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -472,7 +522,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

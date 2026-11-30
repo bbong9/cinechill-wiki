@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="扫码获取115CK用于选择 115 客户端生成二维码，扫码确认后只获取自有账号 CK 供复制。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：扫码获取115CK）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,72 +287,154 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">工具箱 / 扫码获取115CK</p>
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / 扫码获取115CK</p>
+          <h1>扫码获取 115 CK</h1>
+          <p class="lead">通过后端生成一次性二维码会话并自动轮询扫码状态，确认后读取自有 115 账号 CK 供复制。CK 等同账号访问凭据，仅限在可信设备和私有环境中使用。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → 扫码获取115CK</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">适用场景</span>
+              <div class="doc-meta-value">首次配置、CK 过期或换端</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">状态轮询</span>
+              <div class="doc-meta-value">约 <code>2.5</code> 秒自动查询</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">扫码工具通过后端生成一次性二维码会话，轮询扫码状态；确认后读取自有 115 账号 CK，并提供复制入口。CK 等同账号访问凭据，只在可信设备和私有环境中使用。</p>
+        <div class="screenshot-pair" role="group" aria-label="扫码获取115CK 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/scan_115_ck-light.jpg?v=20260814-original" alt="扫码获取115CK 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/scan_115_ck-dark.jpg?v=20260814-original" alt="扫码获取115CK 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="扫码获取115CK 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/scan_115_ck-light.jpg?v=20260814-original" alt="扫码获取115CK 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/scan_115_ck-dark.jpg?v=20260814-original" alt="扫码获取115CK 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="scan-steps">
+          <h2>推荐操作顺序</h2>
+          <p>操作前请先准备好已登录自有账号的 115 客户端，以及后续用于粘贴 CK 的私有配置位置。整个过程只在单会话内完成，切勿把二维码转发他人或同时打开多个会话：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开工具并选择客户端类型</div>
+              <p>在 <span class="ui-label">工具箱</span> 点击 <span class="ui-label">扫码获取115CK</span> 卡片，在客户端选择器中按实际扫码端选择对应的 115 客户端类型。</p>
+            </li>
+            <li>
+              <div class="step-title">生成一次性二维码</div>
+              <p>点击 <span class="ui-label">生成二维码</span> 建立本次扫码会话；只生成一次并在自己的设备扫码，不要同时开启多个二维码会话。</p>
+            </li>
+            <li>
+              <div class="step-title">使用自有 115 客户端扫码并确认</div>
+              <p>使用对应 115 客户端扫码确认，页面每约 <code>2.5</code> 秒查询一次状态，依次流转为 <code class="nowrap">等待</code>、<code class="nowrap">已扫码</code>、<code class="nowrap">已确认</code>、<code class="nowrap">成功</code> 或 <code class="nowrap">过期</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">等待状态成功后复制 CK</div>
+              <p>确认状态变为 <code class="nowrap">成功</code> 后，在结果区复制 CK；若会话过期或取消，直接重新生成二维码，不要继续使用旧会话。</p>
+            </li>
+            <li>
+              <div class="step-title">写入私有 115 配置并测通</div>
+              <p>将 CK 粘贴到私有的 115 配置中，立即执行一次连接或目录读取测试；确认可用后再关闭弹窗，并用于上传、浏览或转存。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>首次配置 115、Cookie 过期、需要切换客户端类型时使用。</li>
-        <li>准备自己的 115 客户端和已登录账号；二维码不要转发给他人。</li>
-        <li>准备好后续要粘贴 CK 的私有配置位置，但不要把 CK 写进 Wiki 或截图。</li>
-      </ul>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>页面明确进入 <code class="nowrap">成功</code> 状态，结果区展示完整 CK 并成功复制。</li>
+                <li>回 115 配置页执行连接或目录读取测试通过，而非只看“复制成功”。</li>
+                <li>再通过单个小文件验证上传、浏览或转存链路正常。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>二维码过期后停在页面继续等待；旧会话不会恢复，应直接重新生成。</li>
+                <li>停在 <code class="nowrap">已扫码</code> 未点客户端确认，或同时开启多个会话导致读取异常。</li>
+                <li>选错客户端类型或扫了其他 115 账号，导致配置后权限与目标库不一致。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>在“工具箱”点击“扫码获取115CK”卡片，按弹窗中的客户端选择和二维码操作进行。</li>
-        <li>在客户端选择器中选择需要的 115 客户端类型，点击生成二维码。</li>
-        <li>使用自己的 115 客户端扫码确认，页面会显示等待、已扫码、已确认、成功或过期状态。</li>
-        <li>成功后在结果区复制 CK；二维码过期或会话取消时重新生成，不要继续使用旧会话。</li>
-        <li>把 CK 粘贴到私有的 115 配置中并测试目录读取，确认后关闭页面。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-and-security">
+          <h2>字段状态与安全边界</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 状态</th>
+                  <th>作用说明</th>
+                  <th>核对要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>客户端类型</td>
+                  <td>决定后端生成二维码时使用的 115 应用类型，可用选项由后端返回</td>
+                  <td>必须与实际扫码的 115 客户端一致</td>
+                </tr>
+                <tr>
+                  <td>二维码会话</td>
+                  <td>仅用于当前一次性登录会话，每约 <code>2.5</code> 秒自动轮询状态</td>
+                  <td>过期或取消后重新生成，严禁转发他人</td>
+                </tr>
+                <tr>
+                  <td>扫码状态</td>
+                  <td>按序展示 <code class="nowrap">等待</code>、<code class="nowrap">已扫码</code>、<code class="nowrap">已确认</code>、<code class="nowrap">成功</code> 或 <code class="nowrap">过期</code></td>
+                  <td>以 <code class="nowrap">成功</code> 为准，不能把 <code class="nowrap">已扫码</code> 当完成</td>
+                </tr>
+                <tr>
+                  <td>CK 结果</td>
+                  <td>会话成功后展示并提供复制入口，不会自动写入公开文档</td>
+                  <td>复制后需回私有 115 配置保存并测通</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>凭据安全与泄露处置</span>
+            </div>
+            <p><strong>严禁公开任何账号凭据</strong>：不要把真实 CK、二维码截图、账号标识或 Cookie 写入 Wiki、Issue、截图或公开仓库。</p>
+            <p>如果怀疑 CK 泄露，请立即在 115 侧重新获取并更新登录凭据，同时在 CineChill 中替换旧值，切勿继续使用已暴露的 CK。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段与状态</h2>
-      <ul>
-        <li><strong>客户端：</strong>决定后端生成二维码时使用的 115 应用类型；可用选项由后端返回。</li>
-        <li><strong>二维码：</strong>只用于当前会话；工具每约 2.5 秒查询一次状态，确认后读取结果。</li>
-        <li><strong>CK 结果：</strong>成功后显示并可复制；页面不会把 CK 自动写入公开文档。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>只生成一次二维码并在自己的设备扫码。</li>
-        <li>复制 CK 后先在 115 配置页执行一次连接 / 目录读取测试。</li>
-        <li>确认成功后再用于上传、浏览或转存；不要同时打开多个二维码会话。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>二维码过期：</strong>重新生成；旧会话不会恢复。</li>
-        <li><strong>扫码成功但读取 CK 失败：</strong>保留页面错误状态，重新生成一次；仍失败时查看后端日志。</li>
-        <li><strong>CK 泄露：</strong>立即在 115 侧重新获取 / 更新登录凭据，并在 CineChill 中替换旧值；不要继续使用已暴露 CK。</li>
-        <li>不要把真实 CK、二维码截图、账号标识或 Cookie 提交到公开仓库。</li>
-      </ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-SCAN-115-20260814 -->
-<section class="card"><h2>按扫码状态排查：115 CK</h2>
-<h3>二维码不显示、过期或扫码后无变化</h3><ol><li>刷新生成新的二维码会话，确认手机扫码的是当前页面显示的二维码。</li><li>二维码过期后不要继续等待旧会话；重新生成并在有效时间内完成扫码。</li><li>扫码成功但页面不变时查看轮询状态和系统日志，确认浏览器没有阻止请求。</li></ol>
-<h3>读取 CK 失败或复制后不能使用</h3><ol><li>确认扫码账号与目标 115 账号一致，成功状态出现后再点击读取/复制。</li><li>CK 等同账号凭据，只粘贴到私有服务器配置，不要放进 Wiki、Issue 或截图。</li><li>写入服务器配置后回 115 测试连接，不能只以“复制成功”判断可用。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>二维码不显示、过期或扫码后无变化</h3>
+              <ol>
+                <li>刷新并重新生成新的二维码会话，确认手机扫描的是当前页面显示的二维码。</li>
+                <li>二维码过期后不要继续等待旧会话，重新生成并在有效时间内完成扫码与确认。</li>
+                <li>扫码确认后页面仍无变化时，检查轮询状态与 <span class="ui-label">系统运行日志</span>，确认浏览器或扩展未拦截轮询请求。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>读取 CK 失败或复制后无法使用</h3>
+              <ol>
+                <li>确认扫码账号与目标 115 账号一致，且页面已明确进入 <code class="nowrap">成功</code> 状态后再读取和复制。</li>
+                <li>保留页面错误提示后重新生成一次会话；若仍失败，前往后端 <span class="ui-label">系统运行日志</span> 查看具体报错。</li>
+                <li>将 CK 写入私有服务器配置后，务必在 115 配置页执行连接与目录读取测试，不能只以“复制成功”判断可用。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -373,7 +459,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -431,7 +517,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

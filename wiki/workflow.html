@@ -6,7 +6,7 @@
   <title>常用工作流 | CineChill Wiki</title>
   <meta name="description" content="新版 CineChill 常用工作流：入库、封面、缺集和排障。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：常用工作流）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,62 +286,227 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-    <p class="eyebrow">入门</p>
+        <header class="doc-header">
+          <p class="eyebrow">入门 / 常用工作流</p>
+          <h1>常用工作流</h1>
+          <p class="lead">按「配置 → 发现 / 转存 → 下载或上传 → 整理 → Emby 刷新」拆分核心链路。每一步独立验收出现正常信号后，再进入下一阶段。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">核心原则</span>
+              <div class="doc-meta-value">分阶段验收，单样本先行</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">高频链路</span>
+              <div class="doc-meta-value">入库 · 封面 · 缺集补齐</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">排障入口</span>
+              <div class="doc-meta-value"><span class="ui-label">整理记录</span> · <span class="ui-label">系统日志</span></div>
+            </div>
+          </div>
+        </header>
 
-    <h1>常用工作流</h1>
+        <section class="doc-section is-first" id="ingest-workflow">
+          <h2>资源入库一条龙</h2>
+          <p>覆盖「待整理目录 → 识别 / 刮削 → 重命名 → 分类 → STRM / Emby 刷新」完整链路。外部订阅、下载完成与 CineChill 入库需分开验证，不可混为一谈：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">核对核心服务连通性</div>
+              <p>在 <span class="ui-label">服务器配置</span> 确认 Emby、115 与媒体根目录可用，并在 <span class="ui-label">TMDB 配置</span> 测通元数据连接。</p>
+            </li>
+            <li>
+              <div class="step-title">送入独立待整理目录</div>
+              <p>将自有合法授权媒体放入待整理源目录；若经由下载链路，先确认 MoviePilot 硬链接目录出现文件，再经 <span class="ui-label">115秒传</span> 送入整理目录，切勿把下载目录或成品媒体库直接当源目录。</p>
+            </li>
+            <li>
+              <div class="step-title">确认重命名与分类规则</div>
+              <p>在 <span class="ui-label">重命名模板</span> 与 <span class="ui-label">二级分类</span> 中核对电影 / 剧集模板、<code>Season</code> 格式、匹配规则和目标路径。</p>
+            </li>
+            <li>
+              <div class="step-title">单样本执行整理与增量同步</div>
+              <p>进入 <span class="ui-label">一条龙菜单</span> 先保存策略，仅用 1 部电影或 1 季剧集试跑；启用 STRM 时先验证增量同步，不要直接全量。</p>
+            </li>
+            <li>
+              <div class="step-title">核对整理记录与 Emby 刷新</div>
+              <p>前往 <span class="ui-label">整理记录</span> 检查识别结果、目标路径、洗版与 STRM 状态，再于 <span class="ui-label">Emby 任务中心</span> 或 Emby 后台确认扫描完成。</p>
+            </li>
+            <li>
+              <div class="step-title">复查统计并实测播放</div>
+              <p>回 <span class="ui-label">缺集统计</span> 或 <span class="ui-label">仪表盘</span> 复查并在 Emby 实际起播。<strong>失败定位顺序：</strong><span class="ui-label">整理记录</span> → <span class="ui-label">系统运行日志</span> → 对应配置页单测 → 重跑同一样本。</p>
+            </li>
+          </ol>
 
-    <p class="lead">新版后台入口调整后，常用流程可以按“发现/配置 → 整理 → 验证 → 通知/自动化”串起来。</p>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>每个阶段均有对应的正常信号：任务记录、目标文件、整理记录、Emby 可见且可播、缺集数量更新。</li>
+                <li>一旦异常，能精准定位停在配置、下载、上传、整理还是 Emby 刷新。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>把通知推送成功当成入库成功——通知仅代表 CineChill 发出了消息，不保证 Emby 已入库。</li>
+                <li>前一步尚未产生正常记录就直接重试后一步，引发重复任务和重复文件。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
+        <section class="doc-section" id="cover-workflow">
+          <h2>封面生产流程</h2>
+          <p>遵循「先预览、再应用、可恢复、最后自动化」顺序。预览成功不等于已替换 Emby 封面，应用后必须回 Emby 实测核对：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">核对资源与翻译配置</div>
+              <p>在 <span class="ui-label">资源配置</span> 确认布局与模板完整，在 <span class="ui-label">翻译配置</span> 确认媒体库展示标题策略。</p>
+            </li>
+            <li>
+              <div class="step-title">设计并另存新模板</div>
+              <p>在 <span class="ui-label">封面设计</span> 调整模板、背景、小海报、字体与角标，先另存为新模板，避免直接覆盖线上模板。</p>
+            </li>
+            <li>
+              <div class="step-title">单媒体库生成预览</div>
+              <p>进入 <span class="ui-label">手动封面</span>，只选 1 个媒体库生成预览，逐项核对媒体库、布局、模板与取图方式。</p>
+            </li>
+            <li>
+              <div class="step-title">批量应用前创建快照</div>
+              <p>前往 <span class="ui-label">封面备份</span> 创建当前快照，确认可回滚后再执行应用封面。</p>
+            </li>
+            <li>
+              <div class="step-title">在 Emby 核对与按需回滚</div>
+              <p>回到 Emby 或 <span class="ui-label">仪表盘</span> 确认实际封面已生效；若不满意，立即恢复对应快照。</p>
+            </li>
+            <li>
+              <div class="step-title">稳定后再配置自动封面</div>
+              <p>效果确认稳定后，再在 <span class="ui-label">自动封面</span> 设定 Cron 周期、目标媒体库与自动加入新库。</p>
+            </li>
+          </ol>
+        </section>
 
-<section class="action-guide" id="action-guide-workflow">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>常用工作流：实际操作指南</h2></div>
-  <p class="action-guide-summary">把每条链路拆成可验收的阶段：配置 → 发现/转存 → 下载或上传 → 整理 → Emby 刷新。上一阶段没有正常信号时，不要直接操作下一阶段。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>资源入库：服务器配置确认 Emby/115，TMDB 和模板保存，待处理目录与成品库分开。</li><li>下载完成后：先确认 MP 硬链接目录出现文件，再用 115 秒传进入整理目录；不要把下载目录直接当成成品库。</li><li>媒体整理：一条龙只跑一个样本，去整理记录核对识别、目标路径、命名和 STRM，再等 Emby 刷新。</li><li>缺集补齐：缺集统计核对季集后创建订阅/下载，下载完成重新整理，再重新统计缺集。</li><li>封面流程：资源配置 → 封面设计预览 → 封面备份 → 手动/自动应用 → Emby 核对；不满意先恢复快照。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>每阶段都有对应正常信号：任务记录、目标文件、整理记录、Emby 可见、缺集数量变化。</li><li>失败时能明确停在配置、下载、上传、整理或刷新中的某一步。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>把通知发送成功当成入库成功；通知只是结果提示。</li><li>前一步没有记录就直接重试后一步，容易造成重复任务和重复文件。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>资源入库一条龙</h2>
-      <p>适用于“待整理目录 → 识别/刮削 → 重命名 → 分类 → STRM/Emby 刷新”的完整链路。每一步都要能单独验证，不要把外部订阅、下载完成和 CineChill 入库混成一个结果。</p>
-      <ol><li>先在服务器配置确认 Emby、115 和媒体根目录可用，在 TMDB 配置确认元数据连接可用。</li><li>把自有合法授权媒体放入待整理源目录；源目录与成品媒体库分开，避免重复扫描。</li><li>在重命名模板和二级分类中确认电影/剧集模板、Season 格式、匹配规则和目标路径。</li><li>在一条龙菜单先保存策略，再只选择一个电影或一季剧集执行；需要 STRM 时先验证增量同步，不要先跑全量。</li><li>到整理记录核对识别、目标路径、洗版/STRM 状态，再到 Emby 任务中心或 Emby 后台确认扫描完成。</li><li>最后回缺集统计或仪表盘复查；通知只代表 CineChill 发出了结果，不代表 Emby 一定已入库。</li></ol>
-      <p><strong>失败定位顺序：</strong>先看整理记录 → 再看系统运行日志 → 回对应配置页测试 → 修复后重跑同一个样本。</p>
-    </section>
+        <section class="doc-section" id="missing-episode-workflow">
+          <h2>缺集补齐流程</h2>
+          <p><span class="ui-label">缺集统计</span> 仅对比「本地已入库季集」与 TMDB / Emby 预期，不代表资源已下载。补齐拆为「确认误差 → 发起补齐 → 下载 / 转存 → 整理入库 → 重新统计」五段：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">按媒体库扫描并核对元数据</div>
+              <p>运行 <span class="ui-label">缺集统计</span>，展开目标条目核对标题、年份、TMDB ID、季号与 Emby ID。</p>
+            </li>
+            <li>
+              <div class="step-title">优先校准索引而非删剧</div>
+              <p>若仅因索引过旧或绑定错误导致误报，先校准索引或修正识别，切勿直接删除 Emby 中的剧集。</p>
+            </li>
+            <li>
+              <div class="step-title">发起单集或全集补缺</div>
+              <p>确认确实缺集后选择单集补缺或全集补缺；通过 MoviePilot / 资源搜索发起任务时，仅代表任务「已发送」。</p>
+            </li>
+            <li>
+              <div class="step-title">待整理目录入库</div>
+              <p>下载或转存完成后将文件放入待整理目录，回到 <span class="ui-label">一条龙菜单</span> 按既定模板整理入库。</p>
+            </li>
+            <li>
+              <div class="step-title">核验扫描并重跑统计</div>
+              <p>在 <span class="ui-label">整理记录</span> 和 <span class="ui-label">Emby 任务中心</span> 确认扫描完成后，再次运行 <span class="ui-label">缺集统计</span> 确认缺集减少。</p>
+            </li>
+            <li>
+              <div class="step-title">按需标记手动完整</div>
+              <p>对于本地文件已全、但外部元数据有偏差的条目，可标记为「手动完整」（此操作不会生成缺失文件）。</p>
+            </li>
+          </ol>
+        </section>
 
-    <section class="card">
-      <h2>封面生产流程</h2>
-      <p>推荐使用“先预览、再应用、可恢复、最后自动化”的顺序。生成预览成功不等于已替换 Emby 封面，应用后还要回 Emby 核对。</p>
-      <ol><li>在资源配置确认布局和模板存在，在翻译配置确认展示标题策略。</li><li>在封面设计调整模板、背景、小海报、字体和角标；先保存为新模板，避免覆盖正在使用的模板。</li><li>进入手动封面，只选择一个媒体库生成预览，检查媒体库、布局、模板和取图方式。</li><li>批量应用前进入封面备份创建快照；确认后再应用封面。</li><li>回 Emby/仪表盘确认封面已更新；不满意时先恢复对应快照。</li><li>效果稳定后再在自动封面设置 Cron、目标媒体库和自动加入新库。</li></ol>
-    </section>
+        <section class="doc-section" id="stage-signals">
+          <h2>每一步的验收信号</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>链路阶段</th>
+                  <th>正常信号</th>
+                  <th>异常时先查</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>服务器配置</td>
+                  <td>Emby 已连接、115 Cookie 有效、标准目录正常</td>
+                  <td><span class="ui-label">服务器配置</span> → <span class="ui-label">系统健康</span></td>
+                </tr>
+                <tr>
+                  <td>一条龙整理</td>
+                  <td>整理记录显示源路径、目标路径与成功状态</td>
+                  <td><span class="ui-label">一条龙菜单</span> → <span class="ui-label">整理记录</span> → <span class="ui-label">系统运行日志</span></td>
+                </tr>
+                <tr>
+                  <td>封面生产</td>
+                  <td>单库预览正确，Emby 实际封面更新</td>
+                  <td><span class="ui-label">资源配置</span> → <span class="ui-label">封面设计</span> → <span class="ui-label">封面备份</span></td>
+                </tr>
+                <tr>
+                  <td>真实库 / 订阅</td>
+                  <td>RSS 正常解析匹配，订阅带正确 TMDB ID 与季集</td>
+                  <td><span class="ui-label">真实库</span> → <span class="ui-label">订阅系统</span> → <span class="ui-label">MoviePilot</span></td>
+                </tr>
+                <tr>
+                  <td>站点监控</td>
+                  <td>候选被筛选，MoviePilot 出现对应下载任务</td>
+                  <td><span class="ui-label">站点管理</span> → MoviePilot 外部任务</td>
+                </tr>
+                <tr>
+                  <td>硬链接 / 115</td>
+                  <td>硬链接文件生成，扫描 / 校验 / 上传状态推进</td>
+                  <td>MP 路径映射 → <span class="ui-label">115秒传</span> 任务历史</td>
+                </tr>
+                <tr>
+                  <td>最终入库</td>
+                  <td>整理记录成功，Emby 刷新后可见且正常播放</td>
+                  <td><span class="ui-label">整理记录</span> → <span class="ui-label">系统运行日志</span> → Emby</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>分阶段排障原则</span>
+            </div>
+            <p>只在失败的那个环节处理问题：前一步没有出现正常信号时，不要跳到后一步反复点击。修复后务必用同一个测试样本重走一遍。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>缺集补齐流程</h2>
-      <p>缺集统计只负责对比“本地已入库季集”和 TMDB/Emby 预期，不会自动证明资源已经下载。补齐过程要分为“确认误差 → 发起补齐 → 下载/转存 → 整理入库 → 重新统计”五段。</p>
-      <ol><li>按媒体库运行缺集统计，先展开目标条目核对标题、年份、TMDB ID、季号和 Emby ID。</li><li>如果只是索引旧或绑定错误，先校准索引/修正识别，不要直接删除 Emby 剧集。</li><li>确定确实缺集后，选择单集补缺或全集补缺；通过 MoviePilot/资源搜索发起任务时，只记录“已发送”状态。</li><li>下载或转存完成后，将文件放入待整理目录，用一条龙按既定模板入库。</li><li>回整理记录和 Emby 任务中心确认扫描完成，再重新跑缺集统计。</li><li>对本地确实完整但元数据不准确的条目，可标记手动完整；这不会生成缺失文件。</li></ol>
-    </section>
-
-    <section class="card">
-      <h2>排障流程</h2>
-      <ol><li>先记录发生时间、当前页面、操作按钮和错误提示，避免只说“不能用”。</li><li>打开顶部“查看系统日志”，先看错误/警告，再按模块、时间范围和关键词过滤；不要先清空日志。</li><li>从顶部工具栏分别打开“健康检查”和“网络检测”弹层，区分配置缺失、路径权限、Emby 不通、外部网络不通和任务本身失败。</li><li>回对应配置页只测试一个依赖：Emby、115、TMDB、代理、MoviePilot 或通知。</li><li>修复后只重跑同一个小样本，去整理记录/任务中心/Emby 核对结果；确认后再恢复自动任务。</li></ol>
-    </section>
-
-<!-- DETAIL-TROUBLESHOOT-WORKFLOW-20260814 -->
-<section class="card">
-  <h2>每一步应该看到什么</h2>
-  <table><thead><tr><th>步骤</th><th>正常信号</th><th>不正常时先看</th></tr></thead><tbody>
-    <tr><td>服务器配置</td><td>Emby 已连接、115 Cookie 有效、标准目录正常</td><td>服务器配置 → 系统健康</td></tr>
-    <tr><td>一条龙整理</td><td>整理记录有源路径、目标路径和成功状态</td><td>一条龙菜单 → 整理记录 → 系统日志</td></tr>
-    <tr><td>封面</td><td>单库预览正确，Emby 实际封面更新</td><td>资源配置 → 封面设计 → 封面备份</td></tr>
-    <tr><td>真实库/订阅</td><td>RSS 有解析和匹配，订阅有正确 TMDB ID/季集</td><td>真实库 → 订阅系统 → MoviePilot</td></tr>
-    <tr><td>站点监控</td><td>候选被筛选，MoviePilot 任务出现</td><td>站点管理 → MoviePilot 外部任务</td></tr>
-    <tr><td>硬链接/115</td><td>硬链接出现，扫描/校验/上传状态推进</td><td>MP 路径 → 115 秒传任务历史</td></tr>
-    <tr><td>最终入库</td><td>整理记录成功，Emby 刷新后可播放</td><td>整理记录 → 系统日志 → Emby</td></tr>
-  </tbody></table>
-  <p><strong>排障规则：</strong>只在一个步骤失败时处理该步骤；前一步没有出现正常信号，就不要跳到后一步反复点击。修复后用同一个测试样本重新走一遍。</p>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>通用排障顺序</h2>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">先保留现场上下文</div>
+              <p>记录发生时间、当前页面、点击按钮与完整错误提示，避免仅凭「不能用」盲目重试。</p>
+            </li>
+            <li>
+              <div class="step-title">检索系统运行日志</div>
+              <p>打开顶部 <span class="ui-label">查看系统日志</span>，优先筛选错误与警告，再按模块、时间范围和关键词定位；排查前切勿清空日志。</p>
+            </li>
+            <li>
+              <div class="step-title">用健康检查与网络检测定界</div>
+              <p>分别打开顶部 <span class="ui-label">健康检查</span> 和 <span class="ui-label">网络检测</span> 弹层，区分配置缺失、路径权限、Emby 不通、外网异常或任务自身报错。</p>
+            </li>
+            <li>
+              <div class="step-title">逐项单测外部依赖</div>
+              <p>回到对应配置页，每次只测试一个依赖项：Emby、115、TMDB、代理、MoviePilot 或通知。</p>
+            </li>
+            <li>
+              <div class="step-title">单样本复测后再恢复自动化</div>
+              <p>修复后仅重跑同一个小样本，前往 <span class="ui-label">整理记录</span>、<span class="ui-label">Emby 任务中心</span> 和 Emby 确认结果无误，再重新开启自动任务。</p>
+            </li>
+          </ol>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -362,7 +531,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -420,7 +589,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
 </body>
 </html>

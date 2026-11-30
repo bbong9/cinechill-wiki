@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版 MoviePilot 配置已移入工具箱，用于维护地址、账号和自动订阅连接状态。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：MoviePilot）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,110 +287,213 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">工具箱 / MoviePilot</p>
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / MoviePilot</p>
+          <h1>MoviePilot</h1>
+          <p class="lead">维护 CineChill 与 MoviePilot 的连接地址、持久 API Key 和原生流式搜索账号，并执行连通性测试。站点监控属于首页 <span class="ui-label">站点管理</span> 的独立功能，不要与本页混为一个开关。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → MoviePilot</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">常规接口</span>
+              <div class="doc-meta-value">持久 API Key</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">流式搜索</span>
+              <div class="doc-meta-value">用户名 + 密码</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">本页对应“工具箱”里的“MoviePilot”配置弹窗，只负责连接信息与连接测试。持久 API Key 用于常规接口；用户名和密码用于 MoviePilot 原生流式搜索。站点监控是首页“站点管理”中的独立功能，不要把两者混为一个开关。</p>
+        <div class="screenshot-pair" role="group" aria-label="MoviePilot 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-light.jpg?v=20260814-original" alt="MoviePilot 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-dark.jpg?v=20260814-original" alt="MoviePilot 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="MoviePilot 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-light.jpg?v=20260814-original" alt="MoviePilot 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-dark.jpg?v=20260814-original" alt="MoviePilot 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="setup-flow">
+          <h2>配置与首次验证</h2>
+          <p>当 <span class="ui-label">发现推荐</span>、<span class="ui-label">缺集统计</span> 等页面需要调用 MoviePilot 订阅或搜索能力时配置本页。开始前请准备从 CineChill 运行环境可达的自有 MoviePilot 地址、持久 API Key、用户名与密码（切勿把真实地址、账号与 Key 写入公开文档）：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开 MoviePilot 配置弹窗</div>
+              <p>从左侧进入 <span class="ui-label">工具箱</span>，点击 <span class="ui-label">MoviePilot</span> 卡片打开配置弹窗；关闭弹窗后返回工具箱。</p>
+            </li>
+            <li>
+              <div class="step-title">填写地址与两套独立凭据</div>
+              <p>在 <span class="ui-label">连接信息</span> 依次填写 <span class="ui-label">MoviePilot 地址</span>、<span class="ui-label">持久 API Key</span>、<span class="ui-label">用户名</span> 和 <span class="ui-label">密码</span>。Key 已存在时，可留空以保留原有配置。</p>
+            </li>
+            <li>
+              <div class="step-title">保存并执行连接测试</div>
+              <p>点击 <span class="ui-label">保存配置</span> 保存表单，或直接点击 <span class="ui-label">测试连接</span>——页面会先自动保存当前表单，再立即调用测试接口。</p>
+            </li>
+            <li>
+              <div class="step-title">核对右侧「可用能力」面板</div>
+              <p>确认配置状态由「待配置」变为「已配置」，连接状态显示「可用」，且常规接口与流式搜索状态均正常。</p>
+            </li>
+            <li>
+              <div class="step-title">单条目验收后再开启站点监控</div>
+              <p>回到 <span class="ui-label">发现推荐</span>，仅对 1 部电影或 1 季电视剧发送一次 MP 订阅并到订阅管理核对；需要站点监控时再单独前往首页 <span class="ui-label">站点管理</span> 配置。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>发现推荐、缺集统计或其他页面需要读取 MoviePilot 订阅 / 搜索能力时使用。</li>
-        <li>准备自有 MoviePilot 的可访问地址、用户名、密码和持久 API Key。地址必须从 CineChill 运行环境可达。</li>
-        <li>不把真实地址、账号和 Key 写进 Wiki；文档中的示例只能作为格式提示。</li>
-      </ul>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>右侧 <span class="ui-label">可用能力</span> 显示配置「已配置」、连接「可用」，常规接口与流式搜索均就绪。</li>
+                <li><span class="ui-label">发现推荐</span> 发送单条 MP 订阅后，可在订阅管理中查到对应任务。</li>
+                <li>小文件下载完成后，硬链接目录出现文件且 CineChill 容器可正常读取。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>把浏览器地址栏能打开的地址误填成后端地址，未核实 CineChill 容器内是否可达。</li>
+                <li>混淆持久 API Key 与用户名 / 密码；两条能力认证路径不同，不能互相替代。</li>
+                <li>把「测试连接」通过当成站点、下载器、硬链接与入库全链路都健康；清空配置也不会自动撤销已发出的订阅与下载任务。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按页面顺序操作</h2>
-      <ol>
-        <li>从左侧进入“工具箱”，点击“MoviePilot”卡片，打开配置弹窗；关闭后返回工具箱。</li>
-        <li>在“连接信息”依次填写“MoviePilot 地址”“持久 API Key”“用户名”和“密码”。Key 已存在时，页面支持留空以保留已配置值。</li>
-        <li>点击“保存配置”保存，或点击“测试连接”让页面先保存当前表单再立即调用测试接口。</li>
-        <li>在右侧“可用能力”确认配置、连接、常规接口和流式搜索状态。</li>
-        <li>回到“发现推荐”只对一个条目发送 MP 订阅；需要站点监控时再打开首页“站点管理”单独配置。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-and-roles">
+          <h2>字段说明与系统分工</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 动作</th>
+                  <th>用途说明</th>
+                  <th>使用边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MoviePilot 地址</td>
+                  <td>CineChill 后端访问的服务地址</td>
+                  <td>不等于浏览器地址栏；容器部署应填可达服务名或局域网地址</td>
+                </tr>
+                <tr>
+                  <td>持久 API Key</td>
+                  <td>用于订阅、下载、普通搜索等常规 API 调用</td>
+                  <td>保存后页面仅显示「已配置」，支持留空保留原值</td>
+                </tr>
+                <tr>
+                  <td>用户名 / 密码</td>
+                  <td>用于 MoviePilot 原生流式搜索的账号登录</td>
+                  <td>认证路径独立，不能作为 API Key 的替代品</td>
+                </tr>
+                <tr>
+                  <td>测试连接</td>
+                  <td>验证接口认证与服务可达，结果显示在「连接」状态</td>
+                  <td>通过不代表每个站点、下载器或搜索源均健康</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-    <section class="card">
-      <h2>字段解释</h2>
-      <ul>
-        <li><strong>MoviePilot 地址：</strong>后端访问的服务地址，不等于浏览器地址栏；容器部署时应使用实际可达的服务名或地址。</li>
-        <li><strong>持久 API Key：</strong>用于常规 API 调用，例如订阅、下载和普通搜索；保存后页面只显示“已配置”状态。</li>
-        <li><strong>用户名 / 密码：</strong>用于原生流式搜索的账号登录；不要把它们当作 API Key 的替代品。</li>
-        <li><strong>测试连接：</strong>测试结果显示在“连接”状态，不代表每个站点、下载器或搜索源都健康。</li>
-      </ul>
-    </section>
+          <h3>MoviePilot、CineChill 与 Emby 分工</h3>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>组件</th>
+                  <th>负责环节</th>
+                  <th>验收重点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MoviePilot</td>
+                  <td>订阅、搜索、站点监控、下载并按配置生成硬链接</td>
+                  <td>连接可用、下载器可用、硬链接目录可写</td>
+                </tr>
+                <tr>
+                  <td>CineChill</td>
+                  <td>监控待处理目录、115 秒传、媒体识别、整理、STRM 与 Emby 联动</td>
+                  <td>能看到同一个硬链接目录，整理目标路径正确</td>
+                </tr>
+                <tr>
+                  <td>Emby</td>
+                  <td>读取最终媒体库、刷新元数据并提供播放</td>
+                  <td>媒体路径与 CineChill 最终入库路径完全一致</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>先只填写必要字段并保存，确认配置状态从“待配置”变成“已配置”。</li>
-        <li>点击“测试连接”，确认弹窗右侧“可用能力”中的连接状态显示“可用”。</li>
-        <li>在发现页对一部电影或一季电视剧发送一次 MP 订阅，再到订阅管理核对。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="hardlink-setup">
+          <h2>硬链接配置要点与回滚</h2>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">指定专用待处理目录</div>
+              <p>在 MoviePilot 中将硬链接输出目录设为 CineChill 可访问的专用待处理目录。</p>
+            </li>
+            <li>
+              <div class="step-title">确保下载源与硬链接同属同一文件系统</div>
+              <p>下载目录与硬链接目录必须位于同一磁盘 / 文件系统；跨盘或跨挂载通常无法创建真正的硬链接。</p>
+            </li>
+            <li>
+              <div class="step-title">在 Compose 中对齐两端挂载</div>
+              <p>在 Docker Compose 中将该宿主机目录同时映射给 MoviePilot 与 CineChill，并保持容器内路径可对应。</p>
+            </li>
+            <li>
+              <div class="step-title">单个小文件复测后再开批量监控</div>
+              <p>先下载 1 个小文件，确认硬链接成功出现且 CineChill 容器能够读取，再开启批量监控。</p>
+            </li>
+          </ol>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>更换服务与停用联动</span>
+            </div>
+            <p>更换 MoviePilot 实例时，保存新地址和凭据后重新点击 <span class="ui-label">测试连接</span>；若要停用联动，清空本页配置并保存，再到发现页确认不再发起订阅。修改或清空连接配置不会撤销已发出的订阅与下载任务，需前往对应订阅 / 任务页面单独取消。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>测试失败：</strong>依次检查地址可达性、账号密码、API Key 和 CineChill 容器网络；不要先改站点监控配置。</li>
-        <li><strong>常规接口可用但流式搜索失败：</strong>检查用户名和密码；两条能力的认证路径不同。</li>
-        <li><strong>换服务：</strong>保存新地址和凭据后再次测试；若要停用联动，清空配置并保存，再确认发现页不再发送订阅。</li>
-        <li>连接配置不会自动撤销已经发出的订阅或下载任务；回滚需要到订阅 / 任务页面单独取消。</li>
-      </ul>
-    </section>
-<!-- FLOW-MOVIEPILOT-20260814 -->
-<section class="card">
-  <h2>MoviePilot 与 CineChill 的分工</h2>
-  <table><thead><tr><th>组件</th><th>负责什么</th><th>你要验证什么</th></tr></thead><tbody>
-    <tr><td>MoviePilot</td><td>订阅、搜索、站点监控、下载和按配置生成硬链接。</td><td>连接可用、下载器可用、硬链接目录可写。</td></tr>
-    <tr><td>CineChill</td><td>监控待处理目录、115 秒传、媒体识别、整理、STRM 和 Emby 联动。</td><td>能看到同一个硬链接目录，整理目标路径正确。</td></tr>
-    <tr><td>Emby</td><td>读取最终媒体库、刷新元数据并提供播放。</td><td>媒体路径和 CineChill 的最终入库路径一致。</td></tr>
-  </tbody></table>
-  <h3>硬链接配置的关键</h3>
-  <ol>
-    <li>在 MoviePilot 中把硬链接输出目录设为 CineChill 能访问的专用待处理目录。</li>
-    <li>确保下载源和硬链接目录位于同一文件系统；跨盘通常无法创建真正的硬链接。</li>
-    <li>在 Docker Compose 中把该宿主机目录同时映射给 MoviePilot 和 CineChill，容器内路径也要保持可对应。</li>
-    <li>先下载一个小文件，确认硬链接出现且 CineChill 能读取，再开启批量监控。</li>
-  </ol>
-  <p><strong>不要混淆：</strong>MoviePilot 配置页的“连接测试”只证明接口认证和服务可达，不代表站点、下载器、硬链接和入库链路都正常。</p>
-</section>
-
-
-<!-- DETAIL-TROUBLESHOOT-MOVIEPILOT-20260814 -->
-<section class="card">
-  <h2>按链路排查：MoviePilot 连接与硬链接</h2>
-  <h3>连接测试失败</h3>
-  <ol>
-    <li>检查 MoviePilot 地址是否从 CineChill 容器可达；不要把浏览器地址栏可用当成容器可用。</li>
-    <li>401/403 查持久 API Key；流式搜索失败再查用户名/密码，二者不是互相替代的凭据。</li>
-    <li>修复后确认页面显示“已配置/连接正常”，再去站点管理或订阅系统验证实际接口。</li>
-  </ol>
-  <h3>站点能发现资源但下载任务没有创建</h3>
-  <ol>
-    <li>先确认候选的标题、年份、季集和质量满足筛选条件；严格匹配会主动过滤缺少关键字段的资源。</li>
-    <li>查看站点管理和系统日志，区分“候选被过滤”“请求 MP 失败”“MP 已创建任务但下载器拒绝”。</li>
-    <li>只对一条候选重试，并在 MoviePilot 外部任务页确认是否出现任务，不要连续提交同一候选。</li>
-  </ol>
-  <h3>下载完成但硬链接目录没有文件</h3>
-  <ol>
-    <li>确认下载器任务状态为完成，并在宿主机找到原始下载文件。</li>
-    <li>检查下载目录和硬链接目录是否同一文件系统；跨盘、跨挂载通常不能创建真正硬链接。</li>
-    <li>检查 MP 容器两端路径映射和写权限，再用一个小文件重新验证。</li>
-  </ol>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>按链路排查常见故障</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>连接测试失败，或常规接口正常但流式搜索失败</h3>
+              <ol>
+                <li>依次检查地址容器可达性、CineChill 容器网络、API Key 与账号密码，不要先改 <span class="ui-label">站点管理</span> 配置。</li>
+                <li>遇到 <code>401</code> / <code>403</code> 优先核查 <span class="ui-label">持久 API Key</span>；常规接口可用而原生流式搜索失败时，单独核对 <span class="ui-label">用户名</span> 与 <span class="ui-label">密码</span>。</li>
+                <li>修复后确认页面显示「已配置 / 连接可用」，再前往站点管理或订阅系统验证实际业务接口。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>站点能发现资源，但下载任务没有创建</h3>
+              <ol>
+                <li>先确认候选资源的标题、年份、季集与质量满足筛选条件；严格匹配会主动过滤缺少关键字段的候选。</li>
+                <li>结合 <span class="ui-label">站点管理</span> 与 <span class="ui-label">系统运行日志</span>，区分「候选被过滤」「请求 MP 失败」和「MP 已建任务但下载器拒绝」。</li>
+                <li>仅对单条候选执行一次重试，并到 MoviePilot 外部任务页核对任务是否出现，不要连续提交同一候选。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>下载完成，但硬链接目录没有文件</h3>
+              <ol>
+                <li>确认下载器任务状态为已完成，并在宿主机找到原始下载文件。</li>
+                <li>检查下载目录与硬链接目录是否位于同一文件系统；跨盘、跨挂载通常无法建立真正硬链接。</li>
+                <li>检查 MoviePilot 容器两端的路径映射与写权限，修正后用单个小文件重新验证。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -411,7 +518,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -469,7 +576,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

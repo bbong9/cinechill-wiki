@@ -6,7 +6,7 @@
   <title>快速开始 | CineChill Wiki</title>
   <meta name="description" content="CineChill 快速开始">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,102 +274,108 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：快速开始）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc">    <p class="eyebrow">入门</p>
-    <h1>快速开始</h1>
-    <p class="lead">先完成“容器能启动、管理员能登录、Emby/115 能测试、少量样本能跑通”这条最小闭环，再开启自动化。下面的命令只使用源码中实际存在的镜像、端口、挂载点和环境变量。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">入门 / 快速开始</p>
+          <h1>快速开始</h1>
+          <p class="lead">先跑通「容器稳定启动 → 管理员登录改密 → Emby / 115 测通 → 小样本整理验收」最小闭环，再按 9 步链路逐步开启自动化。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">默认端口</span>
+              <div class="doc-meta-value">管理端 <code>5256</code> · 网关 <code>8011</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">初始凭据</span>
+              <div class="doc-meta-value"><code>admin</code> / <code>password</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">推荐部署</span>
+              <div class="doc-meta-value">Docker Compose</div>
+            </div>
+          </div>
+        </header>
 
-    <section class="card">
-      <h2>适用场景与前置条件</h2>
-      <ul>
-        <li>适合第一次部署 CineChill，或迁移到新的 Docker/NAS 主机。</li>
-        <li>主机需要能运行 Docker；长期运行推荐 Docker Compose。</li>
-        <li>提前准备一个持久化数据目录、一个可被容器访问的媒体目录，以及可从 CineChill 容器访问的 Emby 地址。</li>
-        <li>如果要使用 Docker 管理、网关端口自动同步或 Compose 写回，再准备 Docker Socket 和可写的 Compose 文件挂载。</li>
-      </ul>
-    </section>
+        <section class="doc-section is-first" id="quickstart-loop">
+          <h2>最短上手闭环</h2>
+          <p>适合首次部署或迁移至新 Docker / NAS 主机。开始前请准备 Docker 环境、持久化数据目录、可被容器访问的媒体目录，以及容器可达的 Emby 地址（如需 Docker 管理、网关端口自动同步或 Compose 写回，另备 Docker Socket 与可写 Compose 挂载）：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">启动 CineChill 容器</div>
+              <p>使用下方 Docker Compose（推荐）或 <code>docker run</code> 启动服务，管理端默认监听容器内 <code>5256</code>，网关默认端口为 <code>8011</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">首次登录并立即修改默认凭据</div>
+              <p>全新部署且持久化目录尚无 <code>auth.json</code> 时，访问 <code>http://你的主机地址:5256</code>（或反代 HTTPS 地址）使用 <code>admin</code> / <code>password</code> 登录，随后立刻到 <span class="ui-label">系统配置 → 账户管理</span> 填写旧密码并更换用户名和密码。</p>
+            </li>
+            <li>
+              <div class="step-title">在服务器配置中先测 Emby 再测 115</div>
+              <p>进入 <span class="ui-label">系统配置 → 服务器配置</span>，先测试并保存 Emby 连接，再填写并测试 115 Cookie。</p>
+            </li>
+            <li>
+              <div class="step-title">保存 115 以初始化标准目录</div>
+              <p>保存 115 配置后，CineChill 会按源码规则创建或校验远程标准目录以及本地「媒体库 / 真实库」目录，并绑定媒体整理、STRM 与相关任务。</p>
+            </li>
+            <li>
+              <div class="step-title">按需接通 TMDB 与代理</div>
+              <p>根据网络环境在 <span class="ui-label">工具箱 → 代理配置</span> 与 <span class="ui-label">工具箱 → TMDB 配置</span> 完成测试并保存。</p>
+            </li>
+            <li>
+              <div class="step-title">小样本试跑并做系统体检</div>
+              <p>仅用少量自有合法授权媒体测试一次整理或元数据补齐，随后从顶部工具栏打开 <span class="ui-label">健康检查</span> 与 <span class="ui-label">查看系统日志</span> 核对状态。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>最短上手顺序</h2>
-      <ol>
-        <li>部署 CineChill，管理端默认监听容器内 <code>5256</code>；网关默认端口为 <code>8011</code>。</li>
-        <li>浏览器打开管理端：首次部署默认使用账号 <code>admin</code>、密码 <code>password</code> 登录；成功后立即进入“系统配置 → 账户管理”改密。</li>
-        <li>进入“系统配置 → 服务器配置”，先测试 Emby，再填写并测试 115 Cookie。</li>
-        <li>保存 115 配置；这一步会按源码规则创建或校验标准目录，并绑定媒体整理、STRM 和相关任务。</li>
-        <li>按需配置“工具箱 → TMDB 配置”和“工具箱 → 代理配置”。</li>
-        <li>用少量自有合法授权媒体做一次整理或元数据测试，最后从顶部工具栏打开“健康检查”和“查看系统日志”。</li>
-      </ol>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li><span class="ui-label">服务器配置</span> 中 Emby 返回媒体库数量，115 显示 Cookie 有效。</li>
+                <li><span class="ui-label">健康检查</span> 确认标准目录、媒体路径与网关状态均正常，小样本在 <span class="ui-label">整理记录</span> 与 <span class="ui-label">系统运行日志</span> 中无报错。</li>
+                <li>调用 <code>/api/version</code> 核对运行版本（Wiki 已同步的最近发布记录为 <code>v1.0.0.75</code>，2026-09-25；实际版本以页面或接口返回为准，勿靠镜像标签猜测）。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>保留默认 <code>admin</code> / <code>password</code> 长期运行或直接暴露公网。</li>
+                <li>容器、端口与挂载尚未稳定就直接改业务配置，导致 Emby / 115 / MoviePilot 排查被误判。</li>
+                <li>在 <span class="ui-label">服务器配置</span> 修改网关端口后，忘记同步更新 Docker 端口映射并重启容器。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>首次登录凭据</h2>
-      <p>全新部署且持久化配置中还没有 <code>auth.json</code> 时，初始登录信息为：</p>
-      <ul>
-        <li><strong>账号：</strong><code>admin</code></li>
-        <li><strong>密码：</strong><code>password</code></li>
-      </ul>
-      <p><strong>安全要求：</strong>这组信息只用于首次进入管理端。登录后马上打开“系统配置 → 账户管理”，填写旧密码并设置新的用户名和密码；不要把默认密码用于长期运行或公网访问。</p>
-    </section>
+        <section class="doc-section" id="deploy-containers">
+          <h2>部署容器（Compose / Run）</h2>
+          <p>以下命令均只使用源码中实际存在的镜像、端口、挂载点与环境变量；服务名与容器名统一为 <code>cinechill</code>，Emby 的 Compose 服务名为 <code>emby</code>、容器名为 <code>embyserver</code>。</p>
 
-    <section class="card">
-      <h2>Docker run：先启动管理端</h2>
-      <p>左侧变量是宿主机值；右侧 <code>/app/...</code> 和 <code>/media</code> 是容器内路径。首次使用保留默认端口，后续如果在“服务器配置”修改网关端口，必须同步修改 Docker 端口映射并重启容器。下面的单容器示例也使用当前服务名 <code>cinechill</code> 和最新环境变量。</p>
-      <pre><code class="language-bash"># 改成你的宿主机目录；不要把真实凭据写进脚本或公开仓库
-CINECHILL_DIR="/path/to/cinechill"
-MEDIA_DIR="/path/to/media"
-WEB_HOST_PORT="5256"
-GATEWAY_HOST_PORT="8011"
-STRM_HOST="your-nas-host-or-ip"
-
-mkdir -p "$CINECHILL_DIR"/{config,fonts,templates,backups}
-
-docker run -d \
-  --name cinechill \
-  --restart always \
-  -p "${WEB_HOST_PORT}:5256" \
-  -p "${GATEWAY_HOST_PORT}:8011" \
-  -v "$CINECHILL_DIR/config:/app/config" \
-  -v "$CINECHILL_DIR/fonts:/app/fonts" \
-  -v "$CINECHILL_DIR/templates:/app/templates" \
-  -v "$CINECHILL_DIR/backups:/app/backups" \
-  -v "$MEDIA_DIR:/media" \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  -v /vol2/1000/docker:/vol2/1000/docker:rw \
-  -e TZ=Asia/Shanghai \
-  -e CHILLPOSTER_LOCAL_MEDIA_ROOT=/media \
-  -e CHILLPOSTER_STRM_HOST="$STRM_HOST" \
-  -e CHILLPOSTER_MEDIA_METADATA_WORKERS=15 \
-  -e CHILLPOSTER_MEDIA_ORGANIZE_CONCURRENCY=4 \
-  chillne/cinechill:latest</code></pre>
-      <ul>
-        <li><code>/app/config</code>：登录凭据、服务器配置、任务和外部服务配置，必须持久化。</li>
-        <li><code>/app/fonts</code>、<code>/app/templates</code>：封面字体和模板资源，按需持久化。</li>
-        <li><code>/app/backups</code>：封面及迁移备份，建议持久化。</li>
-        <li><code>/media</code>：标准目录会在这里创建；<code>CHILLPOSTER_LOCAL_MEDIA_ROOT=/media</code> 必须与挂载路径一致。</li>
-        <li><code>/var/run/docker.sock</code>：只为 Docker 管理和部分端口/Compose 检查提供能力，是高权限挂载；不用这些功能时可以不挂载。</li>
-        <li><code>/vol2/1000/docker</code>：用于让 CineChill 读取或修改其他容器的 Compose 文件；只有确实使用此功能时才挂载，并确认目录权限。</li>
-      </ul>
-      <div class="screenshot-pair" role="group" aria-label="Docker 管理">
-        <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-          <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-light.jpg?v=20260814-flow" alt="Docker 管理 页面截图">
-        </figure>
-        <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-          <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-dark.jpg?v=20260814-flow" alt="Docker 管理 页面截图">
-        </figure>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Docker Compose：长期运行推荐</h2>
-      <p>下面按你提供的最新文件整理为 CineChill + Emby 一体化 Compose。服务名和容器名已经统一为 <code>cinechill</code>；Emby 的 Compose 服务名是 <code>emby</code>，容器名是 <code>embyserver</code>。</p>
-      <p><strong>必须修改：</strong><code>/path/to/your/media</code>、<code>YOUR_NAS_IP</code> 和 <code>YOUR_PROXY_IP:PORT</code> 都是占位符。CineChill 与 Emby 的媒体挂载左侧宿主机路径必须完全相同，右侧容器路径都必须是 <code>/media</code>。示例中的 <code>/vol2/1000/docker:/vol2/1000/docker:rw</code> 会授予容器修改其他 Compose 文件的能力，只在确实需要时保留。</p>
-      <pre><code class="language-yaml"># CineChill + Emby 服务集合
+          <h3>Docker Compose（长期运行推荐）</h3>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>启动前必须替换的占位符与权限边界</span>
+            </div>
+            <p>务必将 <code>/path/to/your/media</code>、<code>YOUR_NAS_IP</code> 和 <code>YOUR_PROXY_IP:PORT</code> 替换为你的真实值。<strong>CineChill 与 Emby 的媒体挂载左侧宿主机路径必须完全一致，右侧容器路径均须为 <code>/media</code>。</strong></p>
+            <p><code>/vol2/1000/docker:/vol2/1000/docker:rw</code> 授予容器修改其他 Compose 文件的权限，仅在确实需要该能力时保留。</p>
+          </div>
+          <pre><code class="language-yaml"># CineChill + Emby 服务集合
 services:
   # CineChill 主服务：管理端、媒体整理、STRM 和相关任务
   cinechill:
@@ -450,7 +456,7 @@ services:
       - ./emby/config:/config
       # 媒体库目录：左侧必须与 CineChill 完全相同，右侧必须同为 /media
       - /path/to/your/media:/media</code></pre>
-      <pre><code class="language-bash"># 在保存 Compose 文件的目录执行
+          <pre><code class="language-bash"># 在保存 Compose 文件的目录执行
 docker compose config
 docker compose up -d
 docker compose ps
@@ -458,274 +464,351 @@ docker compose ps
 # 分别查看 CineChill 和 Emby 日志
 docker compose logs -f cinechill
 docker compose logs -f emby</code></pre>
-    </section>
 
-<!-- FLOW-QUICKSTART-20260814 -->
-<section class="card">
-  <h2>从 Docker 部署到媒体入库：按顺序完成</h2>
-  <p>下面是 CineChill 与 MoviePilot、Emby、115 配合时的一条完整链路。第一次不要一次打开所有自动化：先用一部电影或一季电视剧跑通，再扩大到全库。</p>
+          <h3>Docker run（单容器快速启动）</h3>
+          <p>左侧变量为宿主机值，右侧 <code>/app/...</code> 与 <code>/media</code> 为容器内路径。首次使用建议保留默认端口；后续若在 <span class="ui-label">服务器配置</span> 修改网关端口，必须同步修改端口映射并重建容器：</p>
+          <pre><code class="language-bash"># 改成你的宿主机目录；不要把真实凭据写进脚本或公开仓库
+CINECHILL_DIR="/path/to/cinechill"
+MEDIA_DIR="/path/to/media"
+WEB_HOST_PORT="5256"
+GATEWAY_HOST_PORT="8011"
+STRM_HOST="your-nas-host-or-ip"
 
-  <h3>1. Docker 部署：先让服务稳定启动</h3>
-  <ol>
-    <li>准备持久化目录、媒体目录和 Docker Compose 文件；CineChill 与 Emby 的媒体挂载左侧宿主机路径必须一致。</li>
-    <li>启动后访问 <code>5256</code> 管理端，首次使用 <code>admin / password</code> 登录，马上到“系统配置 → 账户管理”修改凭据。</li>
-    <li>执行 <code>docker compose ps</code> 和 <code>docker compose logs --tail 200 cinechill</code>，确认容器没有反复重启。</li>
-  </ol>
-  <p><strong>小白注意：</strong>不要先改业务配置。容器、端口、挂载目录和权限没稳定时，后面的 Emby、115、MoviePilot 测试都会被误判为业务故障。详见 <a href="/cinechill-wiki/wiki/install.html">部署与首次配置</a>。</p>
+mkdir -p "$CINECHILL_DIR"/{config,fonts,templates,backups}
 
-  <h3>2. 服务器配置：先接通 Emby 和 115</h3>
-  <p>进入“系统配置 → 服务器配置”，先测试并保存 Emby，再测试并保存 115。保存 115 后，CineChill 会创建或校验远程标准目录以及本地“媒体库 / 真实库”目录。</p>
-  <div class="screenshot-pair" role="group" aria-label="服务器配置">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-light.jpg?v=20260814-flow" alt="服务器配置 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-dark.jpg?v=20260814-flow" alt="服务器配置 页面截图">
-  </figure>
-</div>
-  <p><strong>通过标准：</strong>Emby 卡片显示已连接并能读到媒体库；115 卡片显示 Cookie 有效；系统健康中的路径、网关和依赖检查正常。详见 <a href="/cinechill-wiki/wiki/server.html">服务器配置</a>。</p>
+docker run -d \
+  --name cinechill \
+  --restart always \
+  -p "${WEB_HOST_PORT}:5256" \
+  -p "${GATEWAY_HOST_PORT}:8011" \
+  -v "$CINECHILL_DIR/config:/app/config" \
+  -v "$CINECHILL_DIR/fonts:/app/fonts" \
+  -v "$CINECHILL_DIR/templates:/app/templates" \
+  -v "$CINECHILL_DIR/backups:/app/backups" \
+  -v "$MEDIA_DIR:/media" \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v /vol2/1000/docker:/vol2/1000/docker:rw \
+  -e TZ=Asia/Shanghai \
+  -e CHILLPOSTER_LOCAL_MEDIA_ROOT=/media \
+  -e CHILLPOSTER_STRM_HOST="$STRM_HOST" \
+  -e CHILLPOSTER_MEDIA_METADATA_WORKERS=15 \
+  -e CHILLPOSTER_MEDIA_ORGANIZE_CONCURRENCY=4 \
+  chillne/cinechill:latest</code></pre>
 
-  <h3>3. 一条龙整理：把待处理内容整理并同步</h3>
-  <p>进入“媒体整理 → 一条龙菜单”。它负责识别、重命名、分类、写入目标媒体目录，并按开关执行 STRM、元数据和 Emby 刷新。整理不是“下载”，输入必须已经出现在 CineChill 能看到的待整理目录或 115 标准目录中。</p>
-  <div class="screenshot-pair" role="group" aria-label="一条龙整理">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/media_organize-light.jpg?v=20260814-flow" alt="一条龙整理 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/media_organize-dark.jpg?v=20260814-flow" alt="一条龙整理 页面截图">
-  </figure>
-</div>
-  <p><strong>整理与同步要分清：</strong>“整理”改变文件归属、名称和目录；“STRM / 元数据同步”负责生成或更新播放入口、图片和 Emby 识别信息。第一次先关闭高风险的全量同步，确认整理记录正确后再执行同步。</p>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>容器路径</th>
+                  <th>核心用途</th>
+                  <th>持久化 / 权限要求</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/app/config</code></td>
+                  <td>登录凭据、服务器配置、任务与外部服务配置</td>
+                  <td><strong>必须持久化</strong></td>
+                </tr>
+                <tr>
+                  <td><code>/app/fonts</code> · <code>/app/templates</code></td>
+                  <td>封面字体与海报模板资源</td>
+                  <td>按需持久化</td>
+                </tr>
+                <tr>
+                  <td><code>/app/backups</code></td>
+                  <td>封面备份与迁移归档</td>
+                  <td>建议持久化</td>
+                </tr>
+                <tr>
+                  <td><code>/media</code></td>
+                  <td>标准媒体目录与待整理目录</td>
+                  <td>必须与 <code>CHILLPOSTER_LOCAL_MEDIA_ROOT=/media</code> 一致</td>
+                </tr>
+                <tr>
+                  <td><code>/var/run/docker.sock</code></td>
+                  <td>Docker 管理页及部分端口 / Compose 检查</td>
+                  <td>高权限挂载，不用此功能时可移除</td>
+                </tr>
+                <tr>
+                  <td><code>/vol2/1000/docker</code></td>
+                  <td>读取或修改其他容器的 Compose 文件</td>
+                  <td>高权限挂载，仅确有需求时保留并核对权限</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-  <h3>4. 配置封面系统：先模板，后自动任务</h3>
-  <p>封面系统建议按“资源配置 → 封面设计 → 手动预览 / 应用 → 封面备份 → 自动封面”的顺序配置。先用一个媒体库生成预览，确认效果后再创建 Cron 自动任务。</p>
-  <div class="screenshot-pair" role="group" aria-label="资源配置">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/cover_resources-light.jpg?v=20260814-flow" alt="资源配置 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/cover_resources-dark.jpg?v=20260814-flow" alt="资源配置 页面截图">
-  </figure>
-</div>
-  <div class="screenshot-pair" role="group" aria-label="封面设计">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/custom-light.jpg?v=20260814-flow" alt="封面设计 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/custom-dark.jpg?v=20260814-flow" alt="封面设计 页面截图">
-  </figure>
-</div>
-  <div class="screenshot-pair" role="group" aria-label="封面备份">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-light.jpg?v=20260814-flow" alt="封面备份 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-dark.jpg?v=20260814-flow" alt="封面备份 页面截图">
-  </figure>
-</div>
-  <div class="screenshot-pair" role="group" aria-label="自动封面">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/auto-light.jpg?v=20260814-flow" alt="自动封面 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/auto-dark.jpg?v=20260814-flow" alt="自动封面 页面截图">
-  </figure>
-</div>
-  <p><strong>小白注意：</strong>“应用封面”可能覆盖已有封面；批量前先到“封面备份”创建快照。详见 <a href="/cinechill-wiki/wiki/cover_resources.html">资源配置</a>、<a href="/cinechill-wiki/wiki/custom.html">封面设计</a>、<a href="/cinechill-wiki/wiki/cover_backup.html">封面备份</a>、<a href="/cinechill-wiki/wiki/auto.html">自动封面</a>。</p>
+          <div class="screenshot-pair" role="group" aria-label="Docker 管理">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-light.jpg?v=20260814-flow" alt="Docker 管理 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-dark.jpg?v=20260814-flow" alt="Docker 管理 页面截图">
+            </figure>
+          </div>
+        </section>
 
-  <h3>5. 配置 AI 助手：只做小范围辅助</h3>
-  <p>AI 助手用于识别、校验、提醒或辅助运维，不是自动删除和全库重命名工具。先填写必要配置并测试，再用一条已知媒体验证结果，确认可靠后才考虑接入整理流程。</p>
-  <div class="screenshot-pair" role="group" aria-label="AI 助手">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-light.jpg?v=20260814-flow" alt="AI 助手 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-dark.jpg?v=20260814-flow" alt="AI 助手 页面截图">
-  </figure>
-</div>
-  <p><strong>建议：</strong>让 AI 先输出建议，人工确认后再执行写入、重命名、整理或通知。详见 <a href="/cinechill-wiki/wiki/ai_assistant.html">AI 助手</a>。</p>
+        <section class="doc-section" id="end-to-end-flow">
+          <h2>全链路配置顺序（9 步入库）</h2>
+          <p>以下是 CineChill 配合 MoviePilot、Emby 与 115 的完整入库链路。首次配置切勿一次开启全部自动化，先用 1 部电影或 1 季电视剧跑通再扩大到全库。</p>
 
-  <h3>6. 真实库与订阅：决定“要补什么”</h3>
-  <p>“真实库”适合周期性读取 RSS 并找出缺失条目；“订阅系统”负责查看、暂停、恢复和删除已经创建的 MoviePilot 订阅。两者都不是下载器本身。</p>
-  <div class="screenshot-pair" role="group" aria-label="真实库 RSS">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/rss-light.jpg?v=20260814-flow" alt="真实库 RSS 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/rss-dark.jpg?v=20260814-flow" alt="真实库 RSS 页面截图">
-  </figure>
-</div>
-  <div class="screenshot-pair" role="group" aria-label="订阅系统">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/subscription_manager-light.jpg?v=20260814-flow" alt="订阅系统 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/subscription_manager-dark.jpg?v=20260814-flow" alt="订阅系统 页面截图">
-  </figure>
-</div>
-  <p><strong>推荐顺序：</strong>先预览 RSS 或在“发现推荐”确认一条媒体，再发送一次 MP 订阅，回到订阅系统确认记录，最后才开启周期任务。详见 <a href="/cinechill-wiki/wiki/rss.html">真实库</a>、<a href="/cinechill-wiki/wiki/subscription_manager.html">订阅系统</a>。</p>
+          <h3>1. Docker 部署：先让服务稳定启动</h3>
+          <ol>
+            <li>准备持久化目录、媒体目录与 Docker Compose 文件；确保 CineChill 与 Emby 的宿主机媒体挂载路径一致。</li>
+            <li>访问 <code>5256</code> 管理端，使用 <code>admin</code> / <code>password</code> 登录后，立刻到 <span class="ui-label">系统配置 → 账户管理</span> 修改凭据。</li>
+            <li>运行 <code>docker compose ps</code> 与 <code>docker compose logs --tail 200 cinechill</code>，确认容器稳定运行、无反复重启。</li>
+          </ol>
+          <p>容器、端口、挂载目录与权限未稳定前不要先改业务配置，否则后续测试会被误判为业务故障。详见 <a href="/cinechill-wiki/wiki/install.html">部署与首次配置</a>。</p>
 
-  <h3>7. MoviePilot 站点监控：触发下载</h3>
-  <p>先在“工具箱 → MoviePilot”保存地址、API Key 和账号密码并测试连接，再进入首页“站点管理”。站点管理负责监控和筛选，不是 MoviePilot 连接配置页。</p>
-  <div class="screenshot-pair" role="group" aria-label="MoviePilot 配置">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-light.jpg?v=20260814-flow" alt="MoviePilot 配置 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-dark.jpg?v=20260814-flow" alt="MoviePilot 配置 页面截图">
-  </figure>
-</div>
-  <div class="screenshot-pair" role="group" aria-label="站点监控">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/site_management-light.jpg?v=20260814-flow" alt="站点监控 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/site_management-dark.jpg?v=20260814-flow" alt="站点监控 页面截图">
-  </figure>
-</div>
-  <ol>
-    <li>检查站点状态、质量条件、媒体类型和季集匹配。</li>
-    <li>打开候选资源，核对标题、年份、季集、分辨率和来源。</li>
-    <li>只对一条候选触发一次种子 / 下载任务，确认 MoviePilot 任务已经创建。</li>
-  </ol>
-  <p><strong>小白注意：</strong>站点监控成功只代表候选被发现或任务被提交，不代表已经下载、硬链接、上传或入库。后续要分别看 MoviePilot、115 秒传、整理记录和系统日志。</p>
+          <h3>2. 服务器配置：先接通 Emby 和 115</h3>
+          <p>进入 <span class="ui-label">系统配置 → 服务器配置</span>，先测试并保存 Emby，再测试并保存 115。保存 115 后，CineChill 会自动创建或校验远程标准目录以及本地「媒体库 / 真实库」目录。</p>
+          <div class="screenshot-pair" role="group" aria-label="服务器配置">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-light.jpg?v=20260814-flow" alt="服务器配置 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-dark.jpg?v=20260814-flow" alt="服务器配置 页面截图">
+            </figure>
+          </div>
+          <p><strong>通过标准：</strong>Emby 卡片已连接且可读到媒体库，115 显示 Cookie 有效，<span class="ui-label">系统健康</span> 中的路径、网关和依赖均正常。详见 <a href="/cinechill-wiki/wiki/server.html">服务器配置</a>。</p>
 
-  <h3>8. MP 硬链接 → CineChill 监控 → 115 整理目录</h3>
-  <p>下载器完成后，MoviePilot 按自己的任务设置把文件硬链接到专用的“待 CineChill 处理”目录。硬链接目录必须与下载源位于同一文件系统，并且 CineChill 容器能看到同一宿主机路径。</p>
-  <ol>
-    <li>在 MoviePilot 中确认下载目录和硬链接输出目录都是真实可写路径。</li>
-    <li>在 CineChill“115秒传”新建任务：本地监听目录选择 MP 硬链接目录，115 目标目录选择服务器配置创建的整理 / 秒传目录。</li>
-    <li>第一次选“定时 / 手动扫描”，清空“自动扫描 Cron”并关闭“启动时包含已有文件”，保存后手动扫描一个小文件。确认校验 → 秒传 → 上传正常后，再切换实时监听或设置 Cron；每小时扫描填 <code>0 * * * *</code>。v1.0.0.75 会强制重扫并重试失败文件，留在目录中的成功文件也可能重新处理；旧任务需自行核对频率，不需要定时重扫就清空 Cron。详见<a href="/cinechill-wiki/wiki/drive115_upload.html#scheduled-scan">定时扫描设置</a>。</li>
-  </ol>
-  <div class="screenshot-pair" role="group" aria-label="115 秒传与本地监听">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/drive115_upload-light.jpg?v=20260814-flow" alt="115 秒传与本地监听 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/drive115_upload-dark.jpg?v=20260814-flow" alt="115 秒传与本地监听 页面截图">
-  </figure>
-</div>
-  <p><strong>关键路径原则：</strong>MP、CineChill、Emby 三套容器的宿主机路径要能对应起来；容器内看到的路径不一致时，CineChill 会找不到硬链接文件，表现为“下载成功但没有整理任务”。详见 <a href="/cinechill-wiki/wiki/drive115_upload.html">115秒传</a>。</p>
+          <h3>3. 一条龙整理：整理与同步分步验证</h3>
+          <p>进入 <span class="ui-label">媒体整理 → 一条龙菜单</span>。它负责识别、重命名、二级分类、写入目标媒体库，并按开关执行 STRM、元数据与 Emby 刷新。整理不是下载，源文件必须已位于 CineChill 可见的待整理目录或 115 标准目录。</p>
+          <div class="screenshot-pair" role="group" aria-label="一条龙整理">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/media_organize-light.jpg?v=20260814-flow" alt="一条龙整理 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/media_organize-dark.jpg?v=20260814-flow" alt="一条龙整理 页面截图">
+            </figure>
+          </div>
+          <p><strong>整理与同步区分：</strong>「整理」改动文件归属、命名和目录；「STRM / 元数据同步」负责生成播放入口、图片与 Emby 识别信息。首次先关闭高风险全量同步，确认 <span class="ui-label">整理记录</span> 无误后再同步。</p>
 
-  <h3>9. CineChill 整理入库、同步和验收</h3>
-  <p>确认文件已经进入 115 整理目录或 CineChill 可见的待整理目录后，再回到“一条龙菜单”执行整理。打开 STRM / 元数据同步时，先选择增量或小范围任务。</p>
-  <ol>
-    <li>执行一次小范围整理，确认目标媒体库路径、文件名、季集结构和 STRM 指向。</li>
-    <li>进入“整理记录”，核对成功、失败、重复、洗版、STRM 和跳过分类。</li>
-    <li>进入“系统运行日志”，用同一时间段核对下载、上传、整理和 Emby 刷新是否报错。</li>
-    <li>等待或手动触发 Emby 刷新，最后实际播放一条媒体验证路径和权限。</li>
-  </ol>
-  <div class="screenshot-pair" role="group" aria-label="整理记录">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/organize_history-light.jpg?v=20260814-flow" alt="整理记录 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/organize_history-dark.jpg?v=20260814-flow" alt="整理记录 页面截图">
-  </figure>
-</div>
-  <p><strong>出现问题时按阶段排查：</strong>没有候选看站点监控；没有下载看 MoviePilot；没有硬链接看 MP 路径和任务；没有上传看 115 秒传；没有入库看一条龙与整理记录；播放失败看 STRM、Emby 刷新和系统健康。</p>
-</section>
+          <h3>4. 配置封面系统：先模板，后自动任务</h3>
+          <p>建议按 <span class="ui-label">资源配置 → 封面设计 → 手动预览 / 应用 → 封面备份 → 自动封面</span> 顺序操作：先单库生成预览，确认效果并创建备份快照后再批量应用与设定 Cron 自动任务。</p>
+          <div class="screenshot-pair" role="group" aria-label="资源配置">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/cover_resources-light.jpg?v=20260814-flow" alt="资源配置 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/cover_resources-dark.jpg?v=20260814-flow" alt="资源配置 页面截图">
+            </figure>
+          </div>
+          <div class="screenshot-pair" role="group" aria-label="封面设计">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/custom-light.jpg?v=20260814-flow" alt="封面设计 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/custom-dark.jpg?v=20260814-flow" alt="封面设计 页面截图">
+            </figure>
+          </div>
+          <div class="screenshot-pair" role="group" aria-label="封面备份">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-light.jpg?v=20260814-flow" alt="封面备份 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/cover_backup-dark.jpg?v=20260814-flow" alt="封面备份 页面截图">
+            </figure>
+          </div>
+          <div class="screenshot-pair" role="group" aria-label="自动封面">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/auto-light.jpg?v=20260814-flow" alt="自动封面 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/auto-dark.jpg?v=20260814-flow" alt="自动封面 页面截图">
+            </figure>
+          </div>
+          <p><strong>注意：</strong><span class="ui-label">应用封面</span> 可能覆盖现有封面，批量操作前务必在 <span class="ui-label">封面备份</span> 创建快照。详见 <a href="/cinechill-wiki/wiki/cover_resources.html">资源配置</a>、<a href="/cinechill-wiki/wiki/custom.html">封面设计</a>、<a href="/cinechill-wiki/wiki/cover_backup.html">封面备份</a>、<a href="/cinechill-wiki/wiki/auto.html">自动封面</a>。</p>
 
-    <section class="card">
-      <h2>首次验证</h2>
-      <ol>
-        <li>访问 <code>http://你的主机地址:5256</code>；反向代理场景则访问你配置的 HTTPS 地址。</li>
-        <li>首次部署使用账号 <code>admin</code>、密码 <code>password</code> 登录；进入“系统配置 → 账户管理”后立即修改凭据。</li>
-        <li>打开“服务器配置”，Emby 测试应能返回媒体库数量；115 测试应显示 Cookie 有效。</li>
-        <li>保存 115 配置后，从顶部工具栏打开“健康检查”，确认标准目录、媒体路径和网关状态。</li>
-        <li>运行一次小范围任务，去“整理记录”和“系统运行日志”确认结果。</li>
-        <li>用 <code>/api/version</code> 核对实际运行版本；Wiki 已同步的最近发布记录为 <code>v1.0.0.75</code>（2026-09-25）；实际运行版本仍以你的 CineChill 页面或 <code>/api/version</code> 返回值为准，不要只根据镜像标签猜版本。</li>
-      </ol>
-    </section>
+          <h3>5. 配置 AI 助手：只做小范围辅助</h3>
+          <p><span class="ui-label">AI 助手</span> 用于识别、校验、提醒与辅助运维，并非自动删除或全库重命名工具。填好配置测通后，先用单条已知媒体验证，建议先由 AI 输出建议、人工确认后再执行写入、重命名、整理或通知。</p>
+          <div class="screenshot-pair" role="group" aria-label="AI 助手">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-light.jpg?v=20260814-flow" alt="AI 助手 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-dark.jpg?v=20260814-flow" alt="AI 助手 页面截图">
+            </figure>
+          </div>
+          <p>详见 <a href="/cinechill-wiki/wiki/ai_assistant.html">AI 助手</a>。</p>
 
-    <section class="card">
-      <h2>失败排查</h2>
-      <p>按下面的顺序排查，不要看到“失败”就重复点击全量任务。每一步都写明“看哪里、改什么、改完如何验证”。</p>
+          <h3>6. 真实库与订阅：决定「要补什么」</h3>
+          <p><span class="ui-label">真实库</span> 用于周期性读取 RSS 发现缺失条目，<span class="ui-label">订阅系统</span> 用于管理已创建的 MoviePilot 订阅——两者都不是下载器。推荐先预览 RSS 或在 <span class="ui-label">发现推荐</span> 确认一条媒体并发送一次 MP 订阅，回到订阅系统核对记录后再开周期任务。</p>
+          <div class="screenshot-pair" role="group" aria-label="真实库 RSS">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/rss-light.jpg?v=20260814-flow" alt="真实库 RSS 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/rss-dark.jpg?v=20260814-flow" alt="真实库 RSS 页面截图">
+            </figure>
+          </div>
+          <div class="screenshot-pair" role="group" aria-label="订阅系统">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/subscription_manager-light.jpg?v=20260814-flow" alt="订阅系统 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/subscription_manager-dark.jpg?v=20260814-flow" alt="订阅系统 页面截图">
+            </figure>
+          </div>
+          <p>详见 <a href="/cinechill-wiki/wiki/rss.html">真实库</a>、<a href="/cinechill-wiki/wiki/subscription_manager.html">订阅系统</a>。</p>
 
-      <h3>1. Docker 容器启动失败或页面打不开</h3>
-      <ol>
-        <li>先执行 <code>docker compose ps</code>；如果 CineChill 状态不是 <code>Up</code>，执行 <code>docker compose logs --tail 200 cinechill</code>。</li>
-        <li>日志出现 <code>port is already allocated</code>：执行 <code>lsof -nP -iTCP:5256 -sTCP:LISTEN</code> 或检查 Compose 的左侧端口，改成未占用端口后重新 <code>docker compose up -d</code>。</li>
-        <li>日志出现挂载或权限错误：检查 <code>./config</code>、<code>./templates</code>、<code>./backups</code> 和媒体目录是否存在、可读写；不要只修改容器名。</li>
-        <li>容器反复重启：保留最近 200 行日志，先解决第一条启动错误，再检查后面的连锁报错。</li>
-        <li>页面返回 502：先绕过反向代理直接访问 <code>http://主机地址:5256</code>；直连正常才去查代理上游地址和端口。</li>
-      </ol>
-      <p><strong>通过标准：</strong><code>docker compose ps</code> 显示 CineChill 为运行状态，直连管理端能打开登录页，且日志不再连续重复启动。</p>
+          <h3>7. MoviePilot 站点监控：触发下载</h3>
+          <p>先在 <span class="ui-label">工具箱 → MoviePilot</span> 保存地址、API Key 和账号密码并测通连接，再进入 <span class="ui-label">站点管理</span>（负责监控筛选，并非 MP 连接配置页）。</p>
+          <div class="screenshot-pair" role="group" aria-label="MoviePilot 配置">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-light.jpg?v=20260814-flow" alt="MoviePilot 配置 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/config_moviepilot-dark.jpg?v=20260814-flow" alt="MoviePilot 配置 页面截图">
+            </figure>
+          </div>
+          <div class="screenshot-pair" role="group" aria-label="站点监控">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/site_management-light.jpg?v=20260814-flow" alt="站点监控 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/site_management-dark.jpg?v=20260814-flow" alt="站点监控 页面截图">
+            </figure>
+          </div>
+          <ol>
+            <li>核对站点状态、质量条件、媒体类型与季集匹配。</li>
+            <li>检查候选资源的标题、年份、季集、分辨率与来源。</li>
+            <li>仅对 1 条候选触发下载，确认 MoviePilot 已创建任务；监控提交成功不等于已完成下载、硬链接、上传或入库，后续需分步查看 MoviePilot、<span class="ui-label">115秒传</span>、<span class="ui-label">整理记录</span> 与 <span class="ui-label">系统运行日志</span>。</li>
+          </ol>
 
-      <h3>2. 登录失败或登录后接口报 401/500</h3>
-      <ol>
-        <li>全新配置先用 <code>admin / password</code>；如果已经改过密码，不要反复使用默认密码，去“账户管理”确认当前凭据。</li>
-        <li>登录页能开但点击按钮报 401：确认浏览器访问的是同一个管理端地址，不要把反向代理前端和另一个旧容器混用。</li>
-        <li>报 500：打开“系统运行日志”，按时间过滤错误；同时执行 <code>docker compose logs --tail 200 cinechill</code>，记录接口路径和第一条异常。</li>
-        <li>修复后退出并重新登录，再只点击原来失败的一个按钮验证，不要立即运行整理任务。</li>
-      </ol>
+          <h3>8. MP 硬链接 → CineChill 监控 → 115 整理目录</h3>
+          <p>下载完成后，MoviePilot 将文件硬链接至专用的「待 CineChill 处理」目录。硬链接目录必须与下载源位于同一文件系统，且 CineChill 容器能映射到同一宿主机路径：</p>
+          <ol>
+            <li>在 MoviePilot 中确认下载目录与硬链接输出目录均为真实可写路径。</li>
+            <li>在 CineChill <span class="ui-label">115秒传</span> 新建任务：本地监听目录选 MP 硬链接目录，115 目标目录选 <span class="ui-label">服务器配置</span> 创建的整理 / 秒传目录。</li>
+            <li>首次选择 <span class="ui-label">定时 / 手动扫描</span>，清空 <span class="ui-label">自动扫描 Cron</span> 并关闭 <span class="ui-label">启动时包含已有文件</span>，保存后手动扫描一个小文件。确认校验 → 秒传 → 上传正常后再切实时监听或设 Cron（每小时扫描填 <code>0 * * * *</code>）。</li>
+          </ol>
+          <div class="callout is-warning">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>定时扫描与跨容器路径注意</span>
+            </div>
+            <p><code>v1.0.0.75</code> 会强制重扫并重试失败文件，留在目录中的成功文件也可能被重新处理；旧任务请自行核对频率，不需要定时重扫就清空 Cron。详见 <a href="/cinechill-wiki/wiki/drive115_upload.html#scheduled-scan">定时扫描设置</a>。</p>
+            <p>MP、CineChill、Emby 三套容器的宿主机路径必须一一对应；容器内路径不一致会导致 CineChill 找不到硬链接文件（表现为「下载成功但无整理任务」）。详见 <a href="/cinechill-wiki/wiki/drive115_upload.html">115秒传</a>。</p>
+          </div>
+          <div class="screenshot-pair" role="group" aria-label="115 秒传与本地监听">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/drive115_upload-light.jpg?v=20260814-flow" alt="115 秒传与本地监听 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/drive115_upload-dark.jpg?v=20260814-flow" alt="115 秒传与本地监听 页面截图">
+            </figure>
+          </div>
 
-      <h3>3. Emby 或 115 测试失败</h3>
-      <ol>
-        <li>先看“服务器配置”的测试结果：Emby 失败只排 Emby，115 Cookie 失败只排 115，不要同时改两张卡片。</li>
-        <li>地址不要填容器内的 <code>localhost</code> 或 <code>127.0.0.1</code>；容器访问宿主机要使用可达的 NAS 地址或同网络服务名。</li>
-        <li>Emby 返回 401/403：重新生成或核对 API Key；地址能打开不代表 Key 有权限读取媒体库。</li>
-        <li>115 显示 Cookie 无效：重新扫码或完整复制 Cookie，去掉首尾空格，先“测试连接”成功，再点击“保存配置”。</li>
-        <li>测试成功后才保存并进入下一步；修复后到“系统健康”确认对应项目变为正常。</li>
-      </ol>
+          <h3>9. CineChill 整理入库、同步与验收</h3>
+          <p>确认文件已落入 115 整理目录或待整理目录后，回到 <span class="ui-label">一条龙菜单</span> 执行小范围整理（STRM / 元数据同步先选增量）：</p>
+          <ol>
+            <li>执行一次小范围整理，核对目标媒体库路径、文件名、季集结构与 STRM 指向。</li>
+            <li>进入 <span class="ui-label">整理记录</span>，逐项检查成功、失败、重复、洗版、STRM 与跳过分类。</li>
+            <li>在 <span class="ui-label">系统运行日志</span> 按同一时间段核对下载、上传、整理和 Emby 刷新有无报错。</li>
+            <li>等待或手动触发 Emby 刷新，最后实际起播一条媒体验证路径与权限。</li>
+          </ol>
+          <div class="screenshot-pair" role="group" aria-label="整理记录">
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/organize_history-light.jpg?v=20260814-flow" alt="整理记录 页面截图">
+            </figure>
+            <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+              <img src="/cinechill-wiki/cinechill/screenshots/live/organize_history-dark.jpg?v=20260814-flow" alt="整理记录 页面截图">
+            </figure>
+          </div>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>按阶段快速定界</span>
+            </div>
+            <p>没有候选查 <span class="ui-label">站点管理</span>；没有下载查 MoviePilot；没有硬链接查 MP 路径与任务；没有上传查 <span class="ui-label">115秒传</span>；没有入库查 <span class="ui-label">一条龙菜单</span> 与 <span class="ui-label">整理记录</span>；播放失败查 STRM、Emby 刷新与 <span class="ui-label">系统健康</span>。</p>
+          </div>
+        </section>
 
-      <h3>4. 健康检查提示目录不存在或不可写</h3>
-      <ol>
-        <li>先确认配置里的容器路径，例如 <code>/media</code>，再执行 <code>docker inspect cinechill</code> 检查宿主机实际挂载。</li>
-        <li>在容器内检查：<code>docker exec cinechill sh -c 'ls -ld /app/config /media && touch /media/.cinechill-write-test && rm /media/.cinechill-write-test'</code>。</li>
-        <li>目录不存在：创建宿主机目录并重新检查 Compose 左侧路径；不要在容器内临时创建后就认为持久化已经正确。</li>
-        <li>目录只读或权限不足：修复宿主机目录属主、权限或挂载模式，重新创建容器后再检查。</li>
-        <li>媒体目录能读但不能写时，整理、STRM 和封面任务仍可能失败；必须让实际目标目录通过写入探针。</li>
-      </ol>
-
-      <h3>5. 一条龙执行后识别为 0、失败或目标路径错误</h3>
-      <ol>
-        <li>先确认文件真的在 CineChill 容器能看到的待整理目录，不要把 Emby 成品库根目录直接当源目录。</li>
-        <li>整理记录显示“未识别”：检查文件名、年份、季集；打开 TMDB 配置和系统日志确认元数据请求是否失败。</li>
-        <li>识别正确但路径错误：回“重命名模板”和“二级分类”核对电影/剧集模板、Season 格式和目标目录，不要直接移动成品文件。</li>
-        <li>第一次只用一部电影或一季剧集运行；确认“源文件 → 目标文件”正确后再扩大范围。</li>
-        <li>整理成功后到“整理记录”看目标路径，再到 Emby 刷新并实际打开媒体。</li>
-      </ol>
-
-      <h3>6. STRM、元数据或 Emby 刷新失败</h3>
-      <ol>
-        <li>先区分是“整理成功”还是“同步失败”；整理记录中的文件成功不代表 STRM 和 Emby 已完成。</li>
-        <li>STRM 内容为空或地址错误：检查 <code>CHILLPOSTER_STRM_HOST</code>、8011 端口、反向代理和容器内路径映射。</li>
-        <li>元数据失败：在 TMDB 配置和代理配置页分别测试；只重跑失败样本，不要直接全量刮削。</li>
-        <li>Emby 看不到新文件：先确认文件已落到 Emby 映射的同一个宿主机目录，再手动刷新对应媒体库。</li>
-        <li>最后实际播放一条 STRM 或本地媒体；只看到海报不算验收完成。</li>
-      </ol>
-
-      <h3>7. 封面预览正常但应用失败或效果不对</h3>
-      <ol>
-        <li>回“资源配置”确认模板和字体仍然存在，再回“封面设计”确认当前布局与预设匹配。</li>
-        <li>只对一个测试媒体库生成预览；预览空白时先检查字体、背景素材和媒体库读取状态。</li>
-        <li>应用前进入“封面备份”创建快照；应用后回 Emby 核对实际封面，而不是只看预览图。</li>
-        <li>批量效果不对：先停用自动封面任务，记录任务名称和目标库，再恢复对应快照或另存的稳定模板。</li>
-      </ol>
-
-      <h3>8. 真实库、订阅或站点监控没有产生下载任务</h3>
-      <ol>
-        <li>真实库解析为 0：先检查 RSS 地址、代理、DNS 和返回内容；解析数量为 0 时不要开启同步缺失。</li>
-        <li>解析有条目但 TMDB 匹配为 0：核对标题、年份、类型和 TMDB 配置，先手动确认一条媒体。</li>
-        <li>订阅已创建但没有任务：去订阅系统看季集范围和状态，再到 MoviePilot 任务页确认是否收到订阅。</li>
-        <li>站点没有候选：检查站点状态、质量过滤、严格匹配和媒体类型；只降低一个条件再重新搜索。</li>
-        <li>候选有但提交失败：去“工具箱 → MoviePilot”测试连接，再看 MoviePilot 外部任务和系统运行日志。</li>
-      </ol>
-
-      <h3>9. 下载完成后没有硬链接、115 没有上传或没有入库</h3>
-      <ol>
-        <li>先在 MoviePilot 确认下载任务确实完成，并在宿主机确认硬链接文件实际出现。</li>
-        <li>硬链接不存在：检查下载目录和硬链接目录是否同一文件系统、是否可写，以及 MP 容器是否使用正确路径。</li>
-        <li>CineChill 看不到硬链接：检查 CineChill 的宿主机挂载和容器内路径，执行一次“115秒传”手动扫描。</li>
-        <li>115 秒传未命中：确认文件 SHA1 校验结果；允许真实上传时观察上传进度，第一次关闭成功后自动删除。</li>
-        <li>115 目标目录没有文件：检查任务选择的远程 CID 和标准目录，等待远程移动完成后刷新任务历史。</li>
-        <li>文件已上传但未入库：回“一条龙菜单”执行小范围整理，再到整理记录、系统日志和 Emby 刷新逐项确认。</li>
-      </ol>
-
-      <p><strong>排查记录建议：</strong>每次只改一个变量，记录操作时间、页面、按钮、错误原文和修复后的验证结果；这样下一次可以直接定位到同一个阶段。</p>
-    </section>
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <p>遇到失败切勿连续重跑全量任务。<strong>每次只改一个变量</strong>，并记录操作时间、页面、按钮、错误原文与复测结果：</p>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>1. Docker 容器启动失败或页面打不开</h3>
+              <ol>
+                <li>执行 <code>docker compose ps</code>；若状态不是 <code>Up</code>，运行 <code>docker compose logs --tail 200 cinechill</code> 优先处理第一条报错。</li>
+                <li>遇到 <code>port is already allocated</code> 时，执行 <code>lsof -nP -iTCP:5256 -sTCP:LISTEN</code> 或改用空闲宿主机端口后重跑 <code>docker compose up -d</code>。</li>
+                <li>出现挂载或权限报错时，核查 <code>./config</code>、<code>./templates</code>、<code>./backups</code> 与媒体目录是否存在且可读写，不要仅改容器名。</li>
+                <li>返回 <code>502</code> 时先绕过反代直连 <code>http://主机地址:5256</code>；直连正常后再查反代上游。<strong>通过标准：</strong>状态为 <code>Up</code>、直连可见登录页、日志无反复重启。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>2. 登录失败或接口返回 401 / 500</h3>
+              <ol>
+                <li>全新部署用 <code>admin</code> / <code>password</code>；改密后请到 <span class="ui-label">账户管理</span> 核对当前凭据，勿反复提交默认密码。</li>
+                <li>登录页正常但接口报 <code>401</code>：确认浏览器访问的是同一实例，未把反代前端混连到旧容器。</li>
+                <li>接口报 <code>500</code>：查看 <span class="ui-label">系统运行日志</span> 与 <code>docker compose logs --tail 200 cinechill</code>，记录接口路径与第一条异常。</li>
+                <li>修复后退出重登，只点击原先失败的单个按钮复测，不要直接跑整理任务。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>3. Emby 或 115 测试失败</h3>
+              <ol>
+                <li>在 <span class="ui-label">服务器配置</span> 分开排查，切勿同时修改 Emby 与 115 两张卡片。</li>
+                <li>容器访问宿主机服务不要填 <code>localhost</code> 或 <code>127.0.0.1</code>，应填可达的局域网 NAS 地址或同网络服务名。</li>
+                <li>Emby 返回 <code>401</code> / <code>403</code> 时重新生成或核对 API Key；115 显示 Cookie 无效时重新扫码或完整复制并去掉首尾空格，先 <span class="ui-label">测试连接</span> 通过再保存，最后到 <span class="ui-label">系统健康</span> 复验。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>4. 健康检查提示目录不存在或不可写</h3>
+              <ol>
+                <li>核对配置中的容器路径（如 <code>/media</code>），运行 <code>docker inspect cinechill</code> 比对宿主机实际挂载。</li>
+                <li>容器内运行写入探针：<code>docker exec cinechill sh -c 'ls -ld /app/config /media && touch /media/.cinechill-write-test && rm /media/.cinechill-write-test'</code>。</li>
+                <li>目录缺失须在宿主机建目录并核对 Compose 左侧路径，切勿仅在容器内临时创建；只读或权限不足时修复宿主机属主 / 挂载模式并重建容器，确保目标目录通过写入探针。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>5. 一条龙识别为 0、失败或目标路径错误</h3>
+              <ol>
+                <li>确认待整理文件确实位于容器可见的待整理目录，切勿把 Emby 成品库根目录设为源目录。</li>
+                <li><span class="ui-label">整理记录</span> 显示「未识别」时核对文件名、年份与季集，并检查 <span class="ui-label">TMDB 配置</span> 与系统日志。</li>
+                <li>识别正确但路径落错时，回 <span class="ui-label">重命名模板</span> 与 <span class="ui-label">二级分类</span> 核对电影 / 剧集模板、<code>Season</code> 格式和目标目录，不要手挪成品文件；仅用 1 部电影或 1 季剧集复测，并在 <span class="ui-label">整理记录</span> 与 Emby 核验。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>6. STRM、元数据或 Emby 刷新失败</h3>
+              <ol>
+                <li>将「整理成功」与「同步失败」分开定位；整理记录成功不代表 STRM 和 Emby 已更新。</li>
+                <li>STRM 内容为空或地址异常：检查 <code>CHILLPOSTER_STRM_HOST</code>、<code>8011</code> 端口、反代配置与容器路径映射。</li>
+                <li>元数据异常：分别测试 <span class="ui-label">TMDB 配置</span> 与 <span class="ui-label">代理配置</span>，仅重跑失败样本，勿全量刮削。</li>
+                <li>Emby 不显示：确认目标文件已落在 Emby 相同的宿主机映射目录下，手动刷新对应媒体库并实际起播验证（只看到海报不算完成）。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>7. 封面预览正常但应用失败或效果不对</h3>
+              <ol>
+                <li>回 <span class="ui-label">资源配置</span> 确认模板与字体存在，再到 <span class="ui-label">封面设计</span> 核对当前布局与预设；单库预览空白时先查字体、背景素材和媒体库读取状态。</li>
+                <li>应用前先到 <span class="ui-label">封面备份</span> 创建快照，应用后务必回 Emby 检查实际封面。</li>
+                <li>批量效果异常时，立即停用 <span class="ui-label">自动封面</span> 任务并记录任务名与目标库，再恢复对应快照或已另存的稳定模板。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>8. 真实库、订阅或站点监控未产生下载任务</h3>
+              <ol>
+                <li><span class="ui-label">真实库</span> 解析为 <code>0</code> 时排查 RSS 地址、代理、DNS 与返回内容，切勿在解析为 <code>0</code> 时开启同步缺失；TMDB 匹配为 <code>0</code> 时核对标题、年份、类型与 TMDB 配置。</li>
+                <li>订阅已建但无任务：检查 <span class="ui-label">订阅系统</span> 中的季集范围和状态，并到 MoviePilot 任务页确认是否收到订阅。</li>
+                <li>站点无候选：检查站点状态、质量过滤、严格匹配与媒体类型，每次只放宽一个条件再搜索；候选有但提交失败时测试 <span class="ui-label">工具箱 → MoviePilot</span> 并查外部任务与系统日志。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>9. 下载完成后无硬链接、115 未上传或未入库</h3>
+              <ol>
+                <li>确认 MoviePilot 下载任务已完成并在宿主机看到硬链接文件；无硬链接时核查下载目录与硬链接目录是否同文件系统、可写且 MP 路径配置一致。</li>
+                <li>CineChill 看不到硬链接时，检查挂载映射并在 <span class="ui-label">115秒传</span> 手动扫描一次。</li>
+                <li>115 秒传未命中时核对文件 SHA1 校验结果；开启真实上传时观察进度，首次测试关闭「成功后自动删除」。</li>
+                <li>115 目标目录无文件时核查远程 CID 与标准目录并等待远程移动；上传完成后回 <span class="ui-label">一条龙菜单</span> 小范围整理，再依次核对 <span class="ui-label">整理记录</span>、日志与 Emby 刷新。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -750,7 +833,7 @@ docker compose logs -f emby</code></pre>
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -808,7 +891,6 @@ docker compose logs -f emby</code></pre>
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

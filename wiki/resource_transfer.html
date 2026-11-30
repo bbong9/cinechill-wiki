@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版资源转存已移入工具箱，用于把自有合法授权媒体的待处理条目提交到个人 115 目录，并保留处理历史。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：资源转存）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,74 +287,156 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">工具箱 / 资源转存</p>
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / 资源转存</p>
+          <h1>资源转存</h1>
+          <p class="lead">将手动提交、默认 115 转存目录与转存历史收敛到同一弹窗。后端会从粘贴文本中自动提取有效链接并写入指定的个人 115 目录，完成后可直接衔接媒体整理。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → 资源转存</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">输入形式</span>
+              <div class="doc-meta-value">支持多行文本提取链接</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">后续衔接</span>
+              <div class="doc-meta-value">转存后交由媒体整理</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">资源转存页把手动提交、默认转存目录和处理历史放在一起。它接收用户粘贴的链接文本，由后端提取有效链接并写入指定的个人 115 目录；公开 Wiki 不记录任何真实分享地址或口令。</p>
+        <div class="screenshot-pair" role="group" aria-label="资源转存 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/resource_transfer-light.jpg?v=20260814-original" alt="资源转存 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/resource_transfer-dark.jpg?v=20260814-original" alt="资源转存 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="资源转存 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/resource_transfer-light.jpg?v=20260814-original" alt="资源转存 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/resource_transfer-dark.jpg?v=20260814-original" alt="资源转存 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="transfer-steps">
+          <h2>推荐操作顺序</h2>
+          <p>用于将自有合法授权媒体的待处理条目转入个人 115 目录。开始前请确保 115 连接可用并准备一个专用临时转存目录（切勿直接写入成品媒体库根目录）；如条目来自其他联动模块，先在该模块做小范围验证再回本页查看历史：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开工具并设定默认转存目录</div>
+              <p>从 <span class="ui-label">工具箱</span> 点击 <span class="ui-label">资源转存</span> 卡片（关闭后返回工具箱）。在 <span class="ui-label">转存目录</span> 点击浏览，进入具体临时目录后保存为默认目标；留空时后端会写入根目录，首次务必明确指定子目录。</p>
+            </li>
+            <li>
+              <div class="step-title">粘贴单条合法链接试跑</div>
+              <p>在 <span class="ui-label">手动转存</span> 文本框先粘贴 1 条有效链接（支持多行文本），点击页面当前显示的 <span class="ui-label">开始转存</span> 按钮。</p>
+            </li>
+            <li>
+              <div class="step-title">核对返回结果与转存历史</div>
+              <p>观察返回结果后，在 <span class="ui-label">转存历史</span> 按时间检查成功 / 失败状态与来源类型；也可额外测试 1 条无效输入，确认报错能准确反映在页面与日志中。</p>
+            </li>
+            <li>
+              <div class="step-title">确认落盘后再批量提交与整理</div>
+              <p>前往 115 目标目录确认条目确实到位，再扩大为多行批量转存，随后进入 <span class="ui-label">一条龙菜单</span> 执行媒体整理。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>把自有合法授权媒体的待处理条目转入个人 115 目录，供后续整理。</li>
-        <li>准备已配置的 115 连接和一个临时转存目录；不要直接写入成品媒体库根目录。</li>
-        <li>如果来源来自其他联动模块，先在对应模块完成小范围测试，再回这里检查历史。</li>
-      </ul>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>提交后返回成功，<span class="ui-label">转存历史</span> 新增对应成功记录并标明来源类型。</li>
+                <li>目标 115 目录内可查看到预期条目，而非仅依赖历史列表状态。</li>
+                <li>异常或无效输入能被准确拦截并在页面及日志中定位原因。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li><span class="ui-label">转存目录</span> 留空导致文件写入 115 根目录，打乱网盘结构。</li>
+                <li>只粘贴了片名标题、口令或文字说明，后端解析有效链接数为 <code>0</code>。</li>
+                <li>将 <span class="ui-label">统计卡片</span> 中的历史计数误认为目标目录里的当前真实文件数。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>从“工具箱”点击“资源转存”卡片，打开当前弹窗；关闭后返回工具箱。</li>
-        <li>在“转存目录”点击浏览，进入具体目录后保存为默认目标；留空时后端使用根目录，因此首次不要留空。</li>
-        <li>在“手动转存”文本框粘贴一条或多行合法链接，页面支持多行输入；点击页面当前显示的“开始转存”按钮。</li>
-        <li>观察返回结果，再到“转存历史”按时间检查成功 / 失败记录和来源类型。</li>
-        <li>确认一条记录成功后，才扩大到多行；完成后再进入后续媒体整理。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-and-history">
+          <h2>字段与历史说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>区块 / 字段</th>
+                  <th>功能说明</th>
+                  <th>使用边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>手动转存</td>
+                  <td>自由文本输入区，后端自动提取文本中的有效链接</td>
+                  <td>空行、纯标题与无效说明不会转为有效任务</td>
+                </tr>
+                <tr>
+                  <td>转存目录</td>
+                  <td>保存后作为默认写入位置；浏览器支持进子目录、返上级与确认</td>
+                  <td>留空默认写根目录，首次必须指定临时子目录</td>
+                </tr>
+                <tr>
+                  <td>转存历史</td>
+                  <td>按最新记录倒序分页展示，失败记录会保留供排查</td>
+                  <td>清空历史只重置列表，不会删除已转存文件</td>
+                </tr>
+                <tr>
+                  <td>统计卡片</td>
+                  <td>汇总历史总数、成功、失败与来源数量</td>
+                  <td>反映历史记录数，不等于当前目录真实文件数</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>回滚边界与隐私提醒</span>
+            </div>
+            <p><strong>页面没有整体回滚按钮</strong>：若目标目录选错，请先停止继续提交，核对 <span class="ui-label">转存历史</span> 后到 115 目录逐项处理；取消操作只停止后续任务，不会撤销已完成的远端转存。</p>
+            <p>公开 Wiki、演示截图与 Issue 中严禁填写任何真实分享链接、口令、提取码、资源站或其他外部来源信息。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段与历史解释</h2>
-      <ul>
-        <li><strong>手动转存：</strong>输入文本而不是固定单个字段；后端会提取有效链接，空行和无效文本不会变成有效任务。</li>
-        <li><strong>转存目录：</strong>保存后作为默认写入位置；目录浏览器支持进入子目录、返回上级和确认当前目录。</li>
-        <li><strong>转存历史：</strong>按最新记录排序，可分页查看；清空历史只重置列表，不会删除已经转存完成的文件。</li>
-        <li><strong>统计卡片：</strong>历史总数、成功、失败和来源数量反映记录，不等于当前目录真实文件数。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>设置临时目标目录，只提交一条链接。</li>
-        <li>确认返回成功，历史新增成功记录，目标目录出现预期条目。</li>
-        <li>再测试一条失败或无效输入，确认错误能在页面和日志中定位；不要用真实敏感链接做公开演示。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>历史为空：</strong>先点击刷新；历史清空不会删除已转存文件。</li>
-        <li><strong>转存失败：</strong>检查 115 连接、目标目录权限和输入是否为有效链接；失败记录保留供排查。</li>
-        <li><strong>目标选错：</strong>停止继续提交，先核对历史和目标目录；已完成转存需在 115 中按文件逐项处理，页面没有整体回滚按钮。</li>
-        <li>公开页面不写资源分享、口令、提取码、资源站或其他来源信息。</li>
-      </ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-RESOURCE-TRANSFER-20260814 -->
-<section class="card"><h2>按任务阶段排查：资源转存</h2>
-<h3>粘贴后没有有效链接</h3><ol><li>确认输入中包含页面支持的真实链接文本，不要把标题、口令或无关说明当作链接提交。</li><li>查看解析结果数量和错误提示；解析为 0 时先修输入，不要重复提交。</li></ol>
-<h3>转存任务失败或目标目录不对</h3><ol><li>检查 115 Cookie 是否有效、目标目录是否存在并且选择的是具体个人目录。</li><li>任务历史区分提交失败、转存中、远端移动等待和已完成；不同状态处理方式不同。</li><li>先用一个小文件验证目标位置，成功后再提交更多内容。</li></ol>
-<h3>取消后文件仍然存在</h3><ol><li>取消只停止后续任务，不会自动回滚已经完成的远端转存。</li><li>去目标 115 目录和任务历史核对，再按页面提供的删除/清理入口谨慎处理。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>粘贴后没有有效链接或解析为 0</h3>
+              <ol>
+                <li>确认输入内容包含页面支持的真实链接文本，不要把标题、口令或无关说明直接当链接提交。</li>
+                <li>核对返回的解析数量与错误提示；解析为 <code>0</code> 时先修正输入，切勿反复提交。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>转存任务失败或目标目录不对</h3>
+              <ol>
+                <li>检查 115 Cookie 是否有效、目标目录是否存在、账号是否有写入权限，且已选择具体的个人子目录。</li>
+                <li>在 <span class="ui-label">转存历史</span> 中区分 <code class="nowrap">提交失败</code>、<code class="nowrap">转存中</code>、<code class="nowrap">远端移动等待</code> 与 <code class="nowrap">已完成</code>，按具体阶段定位问题。</li>
+                <li>先用单个小文件验证落盘位置无误，再扩大多行批量提交。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>历史为空，或取消后文件仍然存在</h3>
+              <ol>
+                <li>历史列表为空时先点击 <span class="ui-label">刷新</span>；注意清空历史仅清理页面记录，不会删除已经落盘的文件。</li>
+                <li>取消只阻止未开始或后续任务，无法自动回滚已完成的远端转存；请对照任务历史到目标 115 目录核对，再通过页面提供的删除或清理入口谨慎处理。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -375,7 +461,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -433,7 +519,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

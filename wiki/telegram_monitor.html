@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版 Telegram 监听已移入工具箱，用于自用消息通道监听和任务接入；公开 Wiki 只说明入口和验证。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：Telegram 监听）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,76 +287,170 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">工具箱 / Telegram 监听</p>
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / Telegram 监听</p>
+          <h1>Telegram 监听</h1>
+          <p class="lead">通过 Telethon 账号会话读取已授权的群组与频道消息，并将符合配置的消息送入转存流程。本页不是公开频道目录，账号会话、API 凭据与转存目录均属私有运行数据。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → Telegram 监听</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">登录凭据</span>
+              <div class="doc-meta-value">API ID · API Hash · 手机号</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">目标目录</span>
+              <div class="doc-meta-value">系统转存或自定义 115 目录</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">Telegram 监听通过 Telethon 账号登录读取会话，选择群组 / 频道作为监听目标，并把符合当前配置的消息送入转存流程。它不是公开频道目录，账号会话、API 信息和转存目录都属于私有运行数据。</p>
+        <div class="screenshot-pair" role="group" aria-label="Telegram 监听 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/telegram_monitor-light.jpg?v=20260814-original" alt="Telegram 监听 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/telegram_monitor-dark.jpg?v=20260814-original" alt="Telegram 监听 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="Telegram 监听 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/telegram_monitor-light.jpg?v=20260814-original" alt="Telegram 监听 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/telegram_monitor-dark.jpg?v=20260814-original" alt="Telegram 监听 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="setup-flow">
+          <h2>登录与监听配置顺序</h2>
+          <p>用于把自有账号已获授权的群组 / 频道消息接入 CineChill。开始前准备好 Telegram <code>API ID</code>、<code>API Hash</code>、可收验证码的手机号（若账号开启两步验证，还需准备两步验证密码），以及系统转存目录或可浏览的自定义 115 目录：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写账号凭据并完成 Telethon 登录</div>
+              <p>从 <span class="ui-label">工具箱</span> 点击 <span class="ui-label">Telegram 监听</span> 卡片，在 <span class="ui-label">账号登录</span> 填写 <code>API ID</code>、<code>API Hash</code> 与手机号，点击 <span class="ui-label">发送验证码</span>；填入收到的验证码（如有两步验证再填密码）后点击 <span class="ui-label">登录</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">拉取账号可见群组与频道</div>
+              <p>登录状态显示「已登录」后点击 <span class="ui-label">读取目标</span>，等待当前账号可见的群组与频道列表加载完成。</p>
+            </li>
+            <li>
+              <div class="step-title">先选单个低流量目标并保存</div>
+              <p>在 <span class="ui-label">监听目标</span> 中，首次建议仅把 1 个自有、低流量的会话从可选列表移至「已选目标」，然后点击 <span class="ui-label">保存目标</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">选定转存目录模式</div>
+              <p>在 <span class="ui-label">转存目录</span> 选择「系统转存目录」，或切换为「自定义 115 目录」后浏览目标目录并保存确认。</p>
+            </li>
+            <li>
+              <div class="step-title">保存监听配置并启动服务</div>
+              <p>点击 <span class="ui-label">保存监听配置</span> 并打开账号监听开关，通过页面服务状态与 <span class="ui-label">系统运行日志</span> 确认状态由「待机」变为「运行中」。</p>
+            </li>
+            <li>
+              <div class="step-title">单条测试消息验收后再扩量</div>
+              <p>发送 1 条可控测试消息，核对转存任务记录、落盘目录与日志无误后再逐步增加目标；不再需要的目标及时关闭开关。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>把自有消息通道接入 CineChill，监听已获授权的群组 / 频道消息。</li>
-        <li>准备 Telegram API ID、API Hash、手机号和可接收验证码的账号；首次登录可能还需要两步验证密码。</li>
-        <li>准备系统转存目录或一个可浏览的自定义 115 目录；不要把真实会话和目录写进公开文档。</li>
-      </ul>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>账号状态为「已登录」，目标会话列表可正常读取并保存进「已选目标」。</li>
+                <li>监听服务状态显示「运行中」，发送测试消息后能在任务历史与日志看到对应转存记录。</li>
+                <li>测试转存文件准确落入所选系统转存目录或自定义 115 目录。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>在多个浏览器窗口同时登录或操作同一会话，导致验证码或会话冲突。</li>
+                <li>误把「运行中」当成每条消息都转存成功；实际结果必须以任务历史和日志为准。</li>
+                <li>公开 <code>API Hash</code>、手机号、<code>session</code> 字符串或真实目录，或忘记点击 <span class="ui-label">退出账号</span> 会撤销会话需重新登录。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>从“工具箱”点击“Telegram 监听”卡片，打开当前弹窗，在“账号登录”填写 API ID、API Hash 和手机号。</li>
-        <li>点击“发送验证码”，填写验证码；账号启用两步验证时再填写两步验证密码，点击“登录”。</li>
-        <li>登录状态显示“已登录”后点击“读取目标”，等待群组和频道列表加载。</li>
-        <li>在“监听目标”把需要监听的会话从可选列表切换到已选目标，点击“保存目标”。</li>
-        <li>在“转存目录”选择系统转存目录，或切换为自定义 115 目录后浏览并保存；最后点击“保存监听配置”并打开账号监听开关。</li>
-        <li>通过服务状态和系统日志确认“运行中 / 待机”变化；退出账号会撤销当前登录会话，重新监听需再次登录。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-reference">
+          <h2>核心字段与状态说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 控件</th>
+                  <th>作用说明</th>
+                  <th>使用边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>API ID / Hash / 手机号</td>
+                  <td>Telethon 账号登录必需参数</td>
+                  <td><code>API Hash</code> 与手机号属于私密信息，严禁公开</td>
+                </tr>
+                <tr>
+                  <td>验证码 / 登录 / 退出</td>
+                  <td>按登录阶段顺序执行会话建立或销毁</td>
+                  <td>不要多窗口并发操作；退出账号会撤销当前会话，重新监听须重登</td>
+                </tr>
+                <tr>
+                  <td>读取目标 / 已选目标</td>
+                  <td>拉取当前账号可见群组与频道并维护监听集合</td>
+                  <td>仅「已选目标」内的会话会实际参与监听</td>
+                </tr>
+                <tr>
+                  <td>目录模式</td>
+                  <td>选择系统转存目录或自定义 115 目录</td>
+                  <td>自定义 115 目录须额外浏览并确认保存</td>
+                </tr>
+                <tr>
+                  <td>监听服务</td>
+                  <td>展示当前处于「待机」或「运行中」</td>
+                  <td>不代表消息全部转存成功，以任务历史和日志为准</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>误监听与会话泄露应急处置</span>
+            </div>
+            <p><strong>误监听止损：</strong>关闭账号监听开关或从「已选目标」移除对应会话；已经触发的转存文件需到 <span class="ui-label">资源转存</span> 或 115 目录单独清理。</p>
+            <p><strong>会话泄露：</strong>立即点击 <span class="ui-label">退出账号</span> 并在 Telegram 客户端撤销异常设备会话，随后重新生成并保存凭据。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段与状态</h2>
-      <ul>
-        <li><strong>API ID / API Hash / 手机号：</strong>Telethon 登录所需参数，API Hash 和手机号不要公开。</li>
-        <li><strong>发送验证码 / 登录 / 退出账号：</strong>按登录阶段顺序使用；不要在多个浏览器窗口同时操作同一会话。</li>
-        <li><strong>读取目标：</strong>读取当前账号可见会话；“已选目标”是实际监听集合。</li>
-        <li><strong>目录模式：</strong>系统转存目录或自定义 115 目录；自定义目录需要额外浏览并确认。</li>
-        <li><strong>监听服务：</strong>显示待机或运行中，不代表每条消息都已成功转存；最终以任务历史和日志为准。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>只选择一个自有、低流量的监听目标，保存后确认服务状态。</li>
-        <li>使用一条可控的测试消息，检查是否产生对应转存 / 任务记录。</li>
-        <li>确认目录和日志正确后，再增加目标；不需要的目标立即关闭开关。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>读取不到目标：</strong>先确认账号已登录、会话权限和网络；退出重登前先保存必要配置。</li>
-        <li><strong>监听运行但没有任务：</strong>检查已选目标、目录模式和消息是否满足后端提取规则，再看日志。</li>
-        <li><strong>误监听：</strong>关闭账号监听或从已选目标移除；已经产生的转存记录需到资源转存 / 115 目录单独处理。</li>
-        <li><strong>会话泄露：</strong>立即退出账号并在 Telegram 侧撤销异常会话，重新生成并保存必要凭据。</li>
-      </ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-TELEGRAM-20260814 -->
-<section class="card"><h2>按监听阶段排查：Telegram 监听</h2>
-<h3>账号登录或会话失效</h3><ol><li>确认 API ID、API Hash 和手机号属于自己的账号，按页面提示完成登录。</li><li>会话失效时重新登录并保存，再检查监听状态；不要把 session 字符串公开。</li><li>系统日志按 Telegram 模块过滤，区分认证失败、网络失败和消息读取失败。</li></ol>
-<h3>群组/频道找不到或消息不匹配</h3><ol><li>先刷新群组列表，确认账号确实加入目标群组并有读取权限。</li><li>检查关键词、媒体类型、正则/过滤条件和转存目录；先关闭一个过滤条件测试。</li><li>用一条已知消息验证“收到→匹配→转存提交”三阶段，不要直接打开批量监听。</li></ol>
-<h3>同一消息重复转存</h3><ol><li>暂停监听，记录消息 ID 和任务时间；检查是否运行了多个监听任务。</li><li>确认历史去重状态和任务启用状态，修复后用新消息做单次验证。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>按监听阶段排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>账号登录失败或会话失效</h3>
+              <ol>
+                <li>核对 <code>API ID</code>、<code>API Hash</code> 与手机号是否属于本人账号，并按页面提示依次完成验证码与两步验证登录。</li>
+                <li>会话失效时先保存必要配置再退出重登，登录完成后复核监听状态；切勿公开任何 <code>session</code> 字符串。</li>
+                <li>在 <span class="ui-label">系统运行日志</span> 按 Telegram 模块过滤，区分认证失败、网络失败与消息读取失败。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>群组 / 频道读取不到，或监听运行却无转存任务</h3>
+              <ol>
+                <li>确认账号处于「已登录」、已加入目标群组并具备读取权限，检查网络后重新点击 <span class="ui-label">读取目标</span>。</li>
+                <li>核对「已选目标」、目录模式，以及关键词、媒体类型、正则 / 过滤条件和后端提取规则；可先关闭单个过滤条件做对比测试。</li>
+                <li>用 1 条已知消息逐段验证「收到 → 匹配 → 转存提交」三阶段，不要直接开启批量监听。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>同一条消息被重复转存</h3>
+              <ol>
+                <li>先暂停监听，记录重复转存的消息 ID 与任务时间，检查是否同时运行了多个监听任务。</li>
+                <li>核对历史去重状态与任务启用状态，修复后用新消息执行单次验证。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -377,7 +475,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -435,7 +533,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

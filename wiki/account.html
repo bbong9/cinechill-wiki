@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版账户管理用于修改当前 CineChill 登录凭据，并查看 Emby 用户绑定和基础状态。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,106 +275,200 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：账户管理）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">控制台 / 账户管理</p>
-<div class="screenshot-pair" role="group" aria-label="账户管理 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/account-light.jpg?v=20260814-original" alt="账户管理 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/account-dark.jpg?v=20260814-original" alt="账户管理 页面截图">
-      </figure>
-    </div>
-<h1>账户管理</h1>
-<p class="lead">账户管理包含两部分：CineChill 管理员登录凭据，以及基于主 Emby 服务器的用户查看、绑定和维护。先处理管理员凭据，再操作 Emby 用户。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">系统配置 / 账户管理</p>
+          <h1>账户管理</h1>
+          <p class="lead">本页分开管理 CineChill 管理员登录凭据与主 Emby 服务器的用户列表。两套账号相互独立，应先加固管理员凭据，再维护 Emby 用户。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">系统配置 → 账户管理</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">全新部署初始账号</span>
+              <div class="doc-meta-value"><code>admin</code> / <code>password</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">Emby 管理前提</span>
+              <div class="doc-meta-value">主 Emby 已测通且 API Key 有效</div>
+            </div>
+          </div>
+        </header>
 
+        <div class="screenshot-pair" role="group" aria-label="账户管理 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/account-light.jpg?v=20260814-original" alt="账户管理 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/account-dark.jpg?v=20260814-original" alt="账户管理 深色界面截图">
+          </figure>
+        </div>
 
-<section class="action-guide" id="action-guide-account">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>账户管理：实际操作指南</h2></div>
-  <p class="action-guide-summary">先修改 CineChill 管理员凭据，再维护 Emby 用户。两套账号分开保存，不能把 Emby 用户操作当成管理员设置。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>在当前账户卡片确认用户名、账户类型和密码保存状态；进入“修改登录凭据”填写旧密码、新用户名和新密码，点击“保存账户”。</li><li>退出并用新凭据重新登录，确认旧密码无法继续使用，再刷新账户管理。</li><li>确认服务器配置的 Emby 已测试通过后，到账户管理的 Emby 用户卡片搜索用户名/UserId，点击刷新读取列表。</li><li>对一个用户打开行内操作菜单，执行编辑、禁用/启用、重置密码、头像或绑定操作；每次操作后刷新表格确认状态列变化。</li><li>删除用户前确认删除对象和二次确认内容；操作后回 Emby 用户列表核对，不能只看 CineChill 弹窗。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>管理员凭据可以重新登录，Emby 用户列表能读取。</li><li>单个用户操作后状态、最后活动或绑定列变化与 Emby 侧一致。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>管理员密码和 Emby 用户密码混为一谈。</li><li>Emby 用户列表为空时反复操作；先查服务器配置、API Key 和 Emby 网络。</li><li>未确认删除对象就点击删除；先打开详情/菜单并完成二次确认。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>首次登录后修改管理员账户、怀疑凭据泄露、或需要维护 Emby 用户时使用。</li>
-    <li>全新部署的初始账号是 <code>admin</code>，初始密码是 <code>password</code>；只应作为首次登录凭据，不能长期保留。</li>
-    <li>修改 CineChill 管理员只需要当前旧密码；维护 Emby 用户前，必须先在服务器配置完成主 Emby 地址和 API Key。</li>
-    <li>Emby 用户的真实数据存储在 Emby 服务端；CineChill 只保存绑定关系和调用 Emby API。</li>
-  </ul>
-</section>
+        <section class="doc-section is-first" id="account-workflow">
+          <h2>管理员凭据与 Emby 用户操作顺序</h2>
+          <p>全新部署的默认账号 <code>admin</code> / <code>password</code> 仅用于首次登录，切勿长期保留。修改管理员仅需当前旧密码；维护 Emby 用户前须先在 <span class="ui-label">服务器配置</span> 完成主 Emby 连接测试（Emby 用户真实数据存储在 Emby 服务端，CineChill 仅保存绑定关系并调用 Emby API）。</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">核对当前账户并修改管理员凭据</div>
+              <p>在当前账户卡片确认用户名、账户类型与密码保存状态；进入 <span class="ui-label">修改登录凭据</span>，依次填写当前旧密码（首次部署为 <code>password</code>）、<span class="ui-label">新用户名</span> 与 <span class="ui-label">新密码</span>（三项缺一不可），点击 <span class="ui-label">保存账户</span>。后端将写入认证配置，新密码不会在前端持久化。</p>
+            </li>
+            <li>
+              <div class="step-title">退出并用新凭据重登验收</div>
+              <p>主动退出登录，使用新用户名与新密码重新进入管理端，确认顶部用户名已更新且旧密码无法继续使用，再刷新本页。</p>
+            </li>
+            <li>
+              <div class="step-title">读取并筛选主 Emby 用户列表</div>
+              <p>确认主 Emby 已在 <span class="ui-label">服务器配置</span> 测试通过后，在 Emby 用户卡片点击 <span class="ui-label">刷新</span> 拉取列表，可按名称、<code>UserId</code>、角色或状态检索目标用户。</p>
+            </li>
+            <li>
+              <div class="step-title">通过行内菜单执行单用户维护</div>
+              <p>打开单个用户的行内操作菜单，执行编辑、禁用 / 启用、重置密码、头像同步或绑定操作；每次变更后刷新表格确认状态、最后活动与绑定列更新，并用对应 Emby 用户或 Emby 界面实测核对。</p>
+            </li>
+            <li>
+              <div class="step-title">谨慎执行删除并双向核对</div>
+              <p>删除会真实移除 Emby 服务端用户，执行前须核对删除对象、影响范围与二次确认内容；操作后回到 Emby 用户列表确认结果，不能只看 CineChill 弹窗。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>修改 CineChill 登录凭据</h2>
-  <ol>
-    <li>在“修改登录凭据”填写当前旧密码；首次修改时填写初始密码 <code>password</code>。</li>
-    <li>填写“新用户名”和“新密码”。三项缺一不可。</li>
-    <li>点击“保存账户”。后端会写入认证配置；新密码不会在前端持久化。</li>
-    <li>退出或刷新后，用新凭据重新登录。</li>
-  </ol>
-  <p>如果修改了用户名，旧会话会因当前用户名变化而失效；如果只改密码，已有签名会话不会自动全部撤销，因此怀疑泄露时还应轮换用户名/会话并检查访问入口。</p>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>新管理员凭据可重新登录，顶部用户名已同步更新。</li>
+                <li>Emby 用户列表正常加载，状态、角色、最后活动与绑定标记与 Emby 侧一致。</li>
+                <li>策略调整后对应 Emby 用户实测登录 / 播放生效；上传头像后 Emby 端已同步展示。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>把 CineChill 管理员密码与 Emby 用户密码混为一谈。</li>
+                <li>Emby 用户列表为空时反复操作，而非先检查 <span class="ui-label">服务器配置</span>、API Key 与容器网络。</li>
+                <li>未核对对象就点击删除，或试图用删除用户来「修复」绑定错误。</li>
+              </ul>
+            </div>
+          </div>
 
-<section class="card">
-  <h2>Emby 用户：常用操作</h2>
-  <ul>
-    <li><strong>刷新/搜索：</strong>重新读取主 Emby 用户列表，可按名称、ID、角色或状态筛选。</li>
-    <li><strong>绑定：</strong>从列表绑定，或粘贴 Emby UserId/用户页 URL；绑定关系供其他功能识别当前用户。</li>
-    <li><strong>新建：</strong>填写用户名称，可选择模板用户并设置初始密码。</li>
-    <li><strong>编辑：</strong>修改名称、管理员/禁用/隐藏策略、媒体播放和下载权限，以及自动播放/音频/字幕记忆等配置。</li>
-    <li><strong>禁用/启用：</strong>直接改变 Emby 用户能否登录。</li>
-    <li><strong>重置密码：</strong>在用户编辑中提交新密码。</li>
-    <li><strong>头像：</strong>可生成、上传或同步到 Emby；后端限制头像文件不超过 2MB，支持常见 JPG/PNG/WebP/SVG 图片。</li>
-    <li><strong>删除：</strong>会真实删除 Emby 用户；已绑定用户不能删除，删除前必须确认影响范围。</li>
-  </ul>
-</section>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>修改密码后的会话失效边界</span>
+            </div>
+            <p>修改管理员用户名会使旧会话因用户名变化而失效；但<strong>仅修改密码时，已有签名会话不会自动全部撤销</strong>。若怀疑凭据泄露，应同时轮换用户名与密码、退出旧会话并检查反向代理入口。</p>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>首次验证</h2>
-  <ol>
-    <li>重新登录 CineChill，确认顶部用户名已更新。</li>
-    <li>刷新 Emby 用户列表，确认用户名称、角色、状态和绑定标记符合预期。</li>
-    <li>若修改了禁用、管理员或播放策略，用对应 Emby 用户实际登录/播放一次验证。</li>
-    <li>若上传头像，回 Emby 用户界面确认头像已同步，而不是只看 CineChill 预览。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="emby-user-actions">
+          <h2>Emby 用户常用操作对照</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>操作项</th>
+                  <th>功能说明与限制</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>刷新 / 搜索</td>
+                  <td>重新读取主 Emby 用户列表，支持按名称、<code>UserId</code>、角色或状态筛选</td>
+                </tr>
+                <tr>
+                  <td>绑定</td>
+                  <td>从列表直接绑定，或粘贴 <code>UserId</code> / Emby 用户页 URL；绑定关系供其他功能识别当前用户</td>
+                </tr>
+                <tr>
+                  <td>新建</td>
+                  <td>填写用户名称，可选模板用户并设置初始密码</td>
+                </tr>
+                <tr>
+                  <td>编辑</td>
+                  <td>修改名称、管理员 / 禁用 / 隐藏策略、媒体播放与下载权限，以及自动播放 / 音频 / 字幕记忆配置</td>
+                </tr>
+                <tr>
+                  <td>禁用 / 启用</td>
+                  <td>直接切换目标 Emby 用户是否允许登录</td>
+                </tr>
+                <tr>
+                  <td>重置密码</td>
+                  <td>在用户编辑表单中提交新的 Emby 登录密码</td>
+                </tr>
+                <tr>
+                  <td>头像</td>
+                  <td>支持生成、上传或同步到 Emby；文件体积不超过 <code>2MB</code>，支持 <code>JPG</code> / <code>PNG</code> / <code>WebP</code> / <code>SVG</code></td>
+                </tr>
+                <tr>
+                  <td>删除</td>
+                  <td>真实删除 Emby 端用户；当前已绑定用户受后端保护不可删除，删除前须确认影响范围</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>失败排查</h2>
-  <ul>
-    <li>保存管理员失败：确认旧密码正确；不要通过修改公开文档解决认证问题。</li>
-    <li>Emby 用户列表为空或读取失败：先检查服务器配置的 Emby 测试结果和 API Key 权限。</li>
-    <li>绑定失败：确认 UserId 属于当前主 Emby，粘贴 URL 时保留完整的用户 ID 参数。</li>
-    <li>不能删除用户：先检查是否为 CineChill 当前绑定用户；这是后端的保护条件。</li>
-    <li>头像上传失败：检查图片类型、文件大小和 Emby API 连接。</li>
-  </ul>
-</section>
+        <section class="doc-section" id="backup-security">
+          <h2>备份、回滚与隐私安全</h2>
+          <ul>
+            <li><strong>分开保护两套数据</strong>：管理员凭据与 CineChill 的 Emby 绑定关系随配置目录备份；Emby 用户本身须通过 Emby 的备份机制保护。</li>
+            <li><strong>逐项回滚策略</strong>：批量修改 Emby 用户前先记录原策略或完成 Emby 端备份，回滚时逐项恢复，切勿直接删除重建用户。</li>
+            <li><strong>敏感信息脱敏</strong>：登录凭据、<code>UserId</code>、用户头像与活动记录均不要公开截图或写入日志附件。</li>
+          </ul>
+        </section>
 
-<section class="card">
-  <h2>备份与回滚</h2>
-  <ul>
-    <li>管理员凭据和 CineChill 的 Emby 绑定关系属于配置备份范围；Emby 用户本身要通过 Emby 的备份机制保护。</li>
-    <li>批量修改 Emby 用户前先记录原策略或做 Emby 端备份；回滚时逐项恢复，不要直接删除重建用户。</li>
-    <li>凭据、UserId、头像和活动信息不要公开截图或写入日志附件。</li>
-  </ul>
-</section>
-<!-- DETAIL-TROUBLESHOOT-ACCOUNT-20260814 -->
-<section class="card"><h2>按操作排查：账户管理</h2>
-<h3>默认账号不能登录</h3><ol><li>只对“全新配置且没有认证文件”的实例使用 <code>admin / password</code>；已有 <code>config</code> 时以当前配置为准。</li><li>确认访问的是当前容器的 5256 端口，不是旧容器或旧反向代理。</li><li>登录成功后立即修改凭据，并退出后用新凭据重新登录验证。</li></ol>
-<h3>Emby 用户列表为空或操作失败</h3><ol><li>回服务器配置测试主 Emby，确认 API Key 能读取用户和系统信息。</li><li>刷新列表后再按名称搜索；绑定时核对 UserId 属于当前主 Emby。</li><li>新建、禁用、重置密码或删除后，用对应 Emby 用户实际登录验证；删除操作不要用来“修复”绑定错误。</li></ol>
-<h3>修改凭据后仍能用旧会话</h3><ol><li>先退出旧会话并关闭旧标签页，再用新凭据登录。</li><li>如果怀疑凭据泄露，同时更换用户名和密码，并检查反向代理是否仍指向旧实例。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>默认账号无法登录或保存管理员失败</h3>
+              <ol>
+                <li><code>admin</code> / <code>password</code> 仅适用于「全新配置且没有认证文件」的实例；挂载已有 <code>config</code> 时以原配置凭据为准。</li>
+                <li>确认访问的是当前容器的 <code>5256</code> 端口，而非旧容器或旧反向代理。</li>
+                <li>修改凭据保存失败时核对旧密码是否正确；登录后应立即改密并退出重登验收。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>Emby 用户列表为空、绑定或操作失败</h3>
+              <ol>
+                <li>回到 <span class="ui-label">服务器配置</span> 测试主 Emby 连接，确认 API Key 具备读取用户与系统信息的权限。</li>
+                <li>刷新列表后按名称检索；绑定时确认 <code>UserId</code> 归属当前主 Emby，粘贴用户页 URL 时保留完整用户 ID 参数。</li>
+                <li>新建、禁用、重置密码等操作完成后，用对应 Emby 用户实际登录验证。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>无法删除用户或头像上传失败</h3>
+              <ol>
+                <li>提示不能删除时，检查目标是否为 CineChill 当前已绑定用户（这是后端的防误删保护条件）。</li>
+                <li>头像上传失败时，检查图片格式（<code>JPG</code> / <code>PNG</code> / <code>WebP</code> / <code>SVG</code>）、文件大小（不超过 <code>2MB</code>）及 Emby API 连通性。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>修改凭据后仍能使用旧会话</h3>
+              <ol>
+                <li>主动退出旧会话并关闭旧浏览器标签页，再使用新凭据登录。</li>
+                <li>怀疑凭据泄露时，同时更换用户名和密码，并检查反向代理是否仍指向旧实例。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -399,7 +493,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -457,7 +551,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

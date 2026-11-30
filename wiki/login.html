@@ -6,7 +6,7 @@
   <title>登录页 | CineChill Wiki</title>
   <meta name="description" content="打开 CineChill 管理端后的第一屏，用于输入管理员分配的账号密码并进入新版后台。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,90 +274,178 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：登录页）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">入门 / 登录页</p>
-<div class="screenshot-pair" role="group" aria-label="登录页 页面截图">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/login.png?v=20260814-original" alt="登录页 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/login.png?v=20260814-original" alt="登录页 页面截图">
-  </figure>
-</div>
-<h1>登录页</h1>
-<p class="lead">登录页只负责验证 CineChill 管理员身份并建立后台会话。截图中的登录卡片标题为“登录账号”，业务配置从登录后的新版后台完成。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">入门 / 登录页</p>
+          <h1>登录页</h1>
+          <p class="lead">负责验证 CineChill 管理员身份并建立后台会话。业务配置需在登录后的新版后台完成，首次登录后务必立即修改默认凭据。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">默认端口</span>
+              <div class="doc-meta-value">管理端 <code>5256</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">初始凭据</span>
+              <div class="doc-meta-value"><code>admin</code> / <code>password</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">凭据存储</span>
+              <div class="doc-meta-value"><code>auth.json</code></div>
+            </div>
+          </div>
+        </header>
 
+        <div class="screenshot-pair" role="group" aria-label="登录页 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/login.png?v=20260814-original" alt="登录页 页面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/login.png?v=20260814-original" alt="登录页 页面截图">
+          </figure>
+        </div>
 
-<section class="action-guide" id="action-guide-login">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>登录页：实际操作指南</h2></div>
-  <p class="action-guide-summary">登录页只做一件事：建立 CineChill 管理员会话。登录成功后不要停留在这里，下一步直接进入账户管理修改初始凭据。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>在“登录账号”中填写管理员用户名和密码；全新部署先使用 admin / password 登录。</li><li>点击“登录”，等待页面跳转到仪表盘；如果仍停留在登录页，不要连续点击，先记录错误提示。</li><li>首次登录成功后进入“系统配置 → 账户管理”，修改用户名和密码并重新登录一次。</li><li>修改后再次刷新仪表盘，确认会话、用户名显示和左侧菜单都正常。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>能从登录页跳转到仪表盘。</li><li>账户管理显示新的登录凭据状态，旧密码无法继续登录。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>把“还没有账号？请联系管理员创建”当成自助注册入口；当前页面没有注册表单。</li><li>密码正确但反复回到登录页：先清除站点 Cookie 再登录，并查看系统日志中的认证错误。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>首次访问管理端、会话过期、清理浏览器数据或更换设备时使用。</li>
-    <li>确认打开的是自己的 NAS/服务器地址或可信 HTTPS 反向代理地址。</li>
-    <li>全新部署且尚未修改凭据时，初始账号为 <code>admin</code>，初始密码为 <code>password</code>。</li>
-    <li>初始登录成功后必须立即修改凭据；不要继续使用默认密码，也不要把真实新密码写进 Wiki。</li>
-  </ul>
-</section>
+        <section class="doc-section is-first" id="login-steps">
+          <h2>登录与改密顺序</h2>
+          <p>适用于首次访问管理端、会话过期、清理浏览器数据或更换设备。操作前请确认打开的是自己的 NAS / 服务器地址或可信 HTTPS 反向代理地址：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开管理端登录入口</div>
+              <p>访问管理端根地址（默认端口 <code>5256</code>）或登录别名，应用会自动跳转至新版前端的 <span class="ui-label">登录账号</span> 卡片。</p>
+            </li>
+            <li>
+              <div class="step-title">填写用户名与安全校验密码</div>
+              <p>按页面字段填写 <span class="ui-label">用户名</span> 和 <span class="ui-label">安全校验密码</span>（任一为空时不会提交）；全新部署且尚未改密时使用 <code>admin</code> / <code>password</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">提交登录并等待跳转</div>
+              <p>点击 <span class="ui-label">登录</span>，等待页面跳转到 <span class="ui-label">仪表盘</span>；若仍停留在登录页，请勿连续点击，先记下页面提示。</p>
+            </li>
+            <li>
+              <div class="step-title">立即修改默认凭据并复验</div>
+              <p>首次登录成功后马上进入 <span class="ui-label">系统配置 → 账户管理</span>，在 <span class="ui-label">修改登录凭据</span> 中改掉默认账号和密码，再用新凭据重新登录并刷新仪表盘确认。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>逐步登录</h2>
-  <ol>
-    <li>访问管理端根地址，应用会跳转到前端登录界面；也可以访问登录别名。</li>
-    <li>按截图中的实际字段填写“用户名”和“安全校验密码”。两项为空时，页面不会提交请求。</li>
-    <li>点击登录，成功后进入新版后台。</li>
-    <li>首次成功登录后，立即打开“系统配置 → 账户管理”，在“修改登录凭据”中改掉默认账号密码。</li>
-  </ol>
-  <p>没有账号时，使用登录卡片下方的“还没有账号？请联系管理员创建”入口；它只提示联系管理员，不会在页面内自助注册。登录请求由后端校验持久化配置目录中的 <code>auth.json</code> 凭据；成功后浏览器会收到会话 Cookie，前端也会保存当前用户名用于界面显示。登录页左侧还会展示 Emby 媒体库实时读取、媒体统计和公告区域，这些内容不影响登录提交。</p>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>页面自动跳转到新版后台，左侧边栏、顶部搜索和 <span class="ui-label">仪表盘</span> 正常显示。</li>
+                <li>刷新浏览器后仍可加载受保护数据，说明会话 Cookie 已生效。</li>
+                <li><span class="ui-label">账户管理</span> 显示新凭据状态且旧密码无法继续登录；若同时更改了用户名，旧会话也会立即失效。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>把卡片下方的 <span class="ui-label">还没有账号？请联系管理员创建</span> 当成自助注册入口——页面不提供注册表单。</li>
+                <li>密码正确但反复跳回登录页：先清除当前站点 Cookie，再检查反向代理协议与认证日志。</li>
+                <li>长期保留默认 <code>admin</code> / <code>password</code>，或将真实新密码、Token、Cookie 写入公开文档。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>首次验证</h2>
-  <ul>
-    <li>登录成功后能看到新版侧边栏、顶部搜索和仪表盘。</li>
-    <li>刷新页面后仍能打开受保护的后台数据，说明会话有效。</li>
-    <li>进入账户管理修改凭据后，用新凭据重新登录；如果同时修改了用户名，旧会话会因用户名不再匹配而失效。</li>
-    <li>点击退出后，当前浏览器会话被清除；这不会替代对外暴露管理端的访问控制。</li>
-  </ul>
-</section>
+        <section class="doc-section" id="auth-mechanism">
+          <h2>认证机制与界面说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>机制 / 区域</th>
+                  <th>行为说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>凭据校验</td>
+                  <td>后端校验持久化配置目录中的 <code>auth.json</code>；验证通过后下发有限有效期的会话 Cookie，前端同步缓存当前用户名用于界面展示。</td>
+                </tr>
+                <tr>
+                  <td>左侧信息区</td>
+                  <td>登录页左侧展示 Emby 媒体库实时读取、媒体统计和公告区域，仅作状态预览，不影响登录表单提交。</td>
+                </tr>
+                <tr>
+                  <td>账号注册入口</td>
+                  <td>卡片下方的 <span class="ui-label">还没有账号？请联系管理员创建</span> 仅提示联系管理员，不支持页面内自助注册。</td>
+                </tr>
+                <tr>
+                  <td>退出与访问控制</td>
+                  <td>点击 <span class="ui-label">退出</span> 仅清除当前浏览器会话，不能替代公网暴露管理端所需的 HTTPS 与外部访问控制。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>失败排查</h2>
-  <ul>
-    <li>提示登录失败：确认用户名和“安全校验密码”没有多余空格，并确认访问的是正确实例。</li>
-    <li>登录后立刻被踢回登录页：检查浏览器 Cookie 是否被禁用、反向代理是否改变了协议/域名，或后端是否频繁重启。</li>
-    <li>页面加载但数据接口 401：重新登录；仍失败时查看顶部系统日志和容器日志。</li>
-    <li>忘记密码：不要编辑公开 Wiki 或复制真实配置；由可信管理员在服务器上按备份和变更流程恢复访问。</li>
-  </ul>
-</section>
+        <section class="doc-section" id="backup-rollback">
+          <h2>凭据备份与安全回滚</h2>
+          <ul>
+            <li><strong>整目录备份</strong>：登录凭据位于持久化配置目录的 <code>auth.json</code>；迁移或改密前先备份整个配置目录，切勿将该文件单独上传到任何公开位置。</li>
+            <li><strong>改密回滚</strong>：若新凭据不可用，先停止服务，还原上一份配置备份后再重新启动并验证登录。</li>
+            <li><strong>忘记密码恢复</strong>：不要编辑公开 Wiki 或复制真实配置，由可信管理员在服务器上按备份与变更流程恢复访问。</li>
+          </ul>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>敏感信息保护</span>
+            </div>
+            <p>排障或求助时，切勿将浏览器开发者工具中的 Token、Cookie、真实密码或 <code>auth.json</code> 截图与原文件作为附件发送。</p>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>备份与回滚</h2>
-  <ul>
-    <li>账户凭据存放在持久化配置目录的 <code>auth.json</code>；迁移前备份整个配置目录，不要单独把该文件上传到公开位置。</li>
-    <li>修改前保留当前配置备份；如果新凭据不可用，停止服务后恢复上一份配置，再启动并重新验证。</li>
-    <li>后端会为会话设置有限有效期；不要把浏览器开发者工具中的 Token 或 Cookie 当作排障附件发送。</li>
-  </ul>
-</section>
-<!-- DETAIL-TROUBLESHOOT-LOGIN-20260814 -->
-<section class="card"><h2>按登录现象排查：登录页</h2>
-<h3>页面打不开</h3><ol><li>先检查 <code>docker compose ps</code> 和 5256 端口，再绕过反向代理直连管理端。</li><li>直连不通看容器日志；直连正常看域名、路径前缀和反向代理上游。</li></ol>
-<h3>密码正确但一直回到登录页</h3><ol><li>确认没有同时访问旧实例或旧域名；检查浏览器是否阻止 Cookie。</li><li>清除当前站点会话后重新登录；仍失败时看系统日志中的认证错误和配置文件读取错误。</li><li>登录成功后修改默认凭据，再退出重登验证会话确实建立。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>登录页打不开</h3>
+              <ol>
+                <li>先执行 <code>docker compose ps</code> 并确认宿主机 <code>5256</code> 端口状态，再绕过反向代理直连管理端地址。</li>
+                <li>直连不通时查看容器日志；直连正常则检查域名、路径前缀与反向代理上游配置。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>提示登录失败</h3>
+              <ol>
+                <li>核对 <span class="ui-label">用户名</span> 与 <span class="ui-label">安全校验密码</span> 首尾没有多余空格，并确认访问的是当前实例而非旧实例。</li>
+                <li>已完成首次改密后，请使用新凭据登录，勿再提交默认 <code>admin</code> / <code>password</code>。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>密码正确，但反复被踢回登录页</h3>
+              <ol>
+                <li>确认未同时混用旧实例或旧域名，检查浏览器是否禁用 Cookie、反向代理是否改写了协议或域名，以及后端是否频繁重启。</li>
+                <li>清除当前站点 Cookie 后重新登录；仍失败时查看 <span class="ui-label">系统运行日志</span> 与容器日志中的认证错误或 <code>auth.json</code> 读取报错。</li>
+                <li>成功进入后及时修改默认凭据，并退出重登验证会话已稳定建立。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>页面能加载，但后台接口返回 401</h3>
+              <ol>
+                <li>重新登录以刷新会话 Cookie；若刚在 <span class="ui-label">账户管理</span> 更改过用户名，旧会话会因用户名不匹配立即失效。</li>
+                <li>重新登录后仍返回 <code>401</code>，请查看顶部 <span class="ui-label">查看系统日志</span> 与容器日志定位认证异常。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -382,7 +470,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -440,7 +528,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

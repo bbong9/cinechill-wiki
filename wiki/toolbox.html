@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="CineChill 工具箱逐项使用说明：115、转存、Forward、Webhook、飞牛论坛签到、Telegram 监听、MoviePilot、代理和 TMDB 配置。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：工具箱）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,185 +287,735 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">控制台 / 工具箱</p>
+        <header class="doc-header">
+          <p class="eyebrow">控制台 / 工具箱</p>
+          <h1>工具箱</h1>
+          <p class="lead">工具箱中的每张卡片对应一个独立维护或集成工具。本页汇总全部 11 项工具的适用场景、操作顺序、必填字段与验证入口；需要查看完整字段细节与排障过程时，可直达对应的详细教程。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">系统配置 → 工具箱</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">收录工具</span>
+              <div class="doc-meta-value">11 项独立功能卡片</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">首次原则</span>
+              <div class="doc-meta-value">先测小样本，再保存启用</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">工具箱里的每张卡片对应一个独立功能。本页先告诉你每个工具解决什么问题、具体点哪里、字段怎么填，以及完成后到哪里确认结果；需要看完整字段和排障过程时，再打开对应的详细教程。</p>
-
-    <div class="screenshot-pair" role="group" aria-label="工具箱 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/toolbox-light.jpg?v=20260814-original" alt="工具箱 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/toolbox-dark.jpg?v=20260814-original" alt="工具箱 页面截图">
-      </figure>
-    </div>
-
-    <section class="card toolbox-start">
-      <h2>先记住这套操作顺序</h2>
-      <ol>
-        <li>左侧进入“工具箱”，用分类按钮或搜索框找到目标卡片。</li>
-        <li>打开弹窗后先看当前状态，再按本页对应章节填写字段。</li>
-        <li>有“测试 / 校验 / 立即运行”按钮时，先做一次小范围验证，再点击“保存”或“启用”。</li>
-        <li>完成后回到对应业务页、任务历史或系统运行日志确认结果；只看到“保存成功”不代表后续业务已经跑通。</li>
-      </ol>
-      <p class="toolbox-tip"><strong>推荐第一次使用：</strong>每个工具先只处理一个账号、一个目录、一条链接、一个事件或一个媒体，确认结果后再扩大范围。</p>
-    </section>
-
-    <section class="card toolbox-quick-index">
-      <h2>工具选择速查</h2>
-      <table>
-        <thead><tr><th>工具</th><th>主要用途</th><th>完成后看哪里</th></tr></thead>
-        <tbody>
-          <tr><td><a href="#tool-scan-115-ck">扫码获取 115 CK</a></td><td>通过二维码生成 115 CK</td><td>115 配置页测试连接</td></tr>
-          <tr><td><a href="#tool-clear-115">115 定时清空</a></td><td>按 Cron 清理指定 115 目录</td><td>任务历史和目标目录</td></tr>
-          <tr><td><a href="#tool-drive115-transfer">网盘资源秒传</a></td><td>在两个 115 账号之间迁移文件</td><td>任务结果和目标目录</td></tr>
-          <tr><td><a href="#tool-resource-transfer">资源转存</a></td><td>把链接转存到默认 115 目录</td><td>转存历史和 115 目录</td></tr>
-          <tr><td><a href="#tool-forward">Forward 模块</a></td><td>配置 Widget、资源库和爱影搜索</td><td>单个 TMDB 测试和发现页</td></tr>
-          <tr><td><a href="#tool-webhook">Webhook</a></td><td>接收 Emby 事件并进入处理队列</td><td>Webhook 队列和系统日志</td></tr>
-          <tr><td><a href="#tool-fnos-checkin">飞牛论坛签到</a></td><td>手动或定时执行论坛签到</td><td>最近结果和签到历史</td></tr>
-          <tr><td><a href="#tool-telegram">Telegram 监听</a></td><td>监听选定群组 / 频道并进入转存流程</td><td>服务状态、任务历史和日志</td></tr>
-          <tr><td><a href="#tool-moviepilot">MoviePilot</a></td><td>连接 MoviePilot 的接口和搜索能力</td><td>连接测试和订阅 / 站点管理</td></tr>
-          <tr><td><a href="#tool-proxy">代理配置</a></td><td>配置 CineChill 后端外部请求代理</td><td>真实 TMDB / 网络请求</td></tr>
-          <tr><td><a href="#tool-tmdb">TMDB 配置</a></td><td>配置元数据 API 和可选豆瓣 Cookie</td><td>发现、缺集或小范围整理</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="toolbox-guides" aria-label="工具使用说明">
-      <section class="tool-guide" id="tool-scan-115-ck">
-        <div class="tool-guide-title"><span class="tool-guide-index">01</span><h2>扫码获取 115 CK</h2></div>
-        <p class="tool-guide-summary">用 115 客户端扫码建立一次性会话，成功后复制 CK，再到“115 配置”中保存并测试。它适合首次配置 115 或旧 Cookie / CK 失效后的重新获取。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>点击“扫码获取115CK”，选择页面提供的客户端类型。</li><li>点击“生成二维码”，用自己的 115 客户端扫码并确认。</li><li>等待状态从“等待”变为“已扫码”“已确认”“成功”；过期就重新生成。</li><li>成功后复制 CK，打开“115 配置”粘贴，执行目录读取或连接测试。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>客户端类型：</strong>按你实际扫码的 115 客户端选择，选错会导致扫码后无法完成会话。</li><li><strong>二维码：</strong>只对应当前这次会话，刷新或过期后不要继续使用旧图。</li><li><strong>CK 结果：</strong>必须等页面显示“成功”后再复制，不能把“已扫码”当成完成。</li></ul></div>
+        <div class="screenshot-pair" role="group" aria-label="工具箱 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/toolbox-light.jpg?v=20260814-original" alt="工具箱 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/toolbox-dark.jpg?v=20260814-original" alt="工具箱 深色界面截图">
+          </figure>
         </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>115 配置页能读取目录或显示连接正常。</li><li>再到秒传、转存或整理功能做一个小文件测试。</li></ul></div><div><h3>小白易错点</h3><ul><li>二维码过期后继续等待；重新生成并扫码即可。</li><li>只复制 CK 没有回 115 配置测试；复制成功不代表服务已配置。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/scan_115_ck.html">查看扫码获取 115 CK 详细教程 →</a></p>
-      </section>
 
-      <section class="tool-guide" id="tool-clear-115">
-        <div class="tool-guide-title"><span class="tool-guide-index">02</span><h2>115 定时清空</h2></div>
-        <p class="tool-guide-summary">创建一个 Cron 任务，按固定时间清理指定的 115 目录，也支持手动立即运行。首次一定先用可重建的测试目录，不要直接选择成品媒体目录。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>点击“115 定时清空”，选择“新建”。</li><li>填写“任务名称”和“Cron 表达式”，先保持低频，例如每天执行一次。</li><li>点击“浏览 115 目录”，进入具体目录并确认当前目录。</li><li>先关闭“启用任务”和“清空回收站”，保存后点击“运行”做一次手动测试。</li><li>检查任务历史和目录结果，无误后再编辑任务，打开启用并保存。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>任务名称：</strong>写清楚用途和目录，例如“临时转存清理”。</li><li><strong>Cron 表达式：</strong>决定执行时间，先确认服务器时区和下一次运行时间。</li><li><strong>清空目录：</strong>选择具体目录，不要用根目录代替测试。</li><li><strong>清空回收站：</strong>打开后会进一步清理回收站，确认任务稳定后再开启。</li><li><strong>启用任务：</strong>只控制后续定时调度，停用不会撤销已经执行的清理。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>手动运行显示成功，任务历史有本次记录。</li><li>目标目录只清理了预期文件，未影响其他目录。</li></ul></div><div><h3>小白易错点</h3><ul><li>Cron 写对但任务未启用；先看任务开关和服务器时区。</li><li>误选目录后继续点击“运行”；应立即停用并先核对目标目录。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/clear_115_schedule.html">查看 115 定时清空详细教程 →</a></p>
-      </section>
+        <section class="doc-section is-first" id="toolbox-workflow">
+          <h2>通用操作顺序</h2>
+          <p>无论配置哪一张工具卡片，先记住以下 4 步闭环，能避免绝大多数「保存成功但下游没反应」的问题：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">定位目标工具卡片</div>
+              <p>从左侧进入 <span class="ui-label">工具箱</span>，使用分类按钮或搜索框找到目标卡片。</p>
+            </li>
+            <li>
+              <div class="step-title">先看当前状态，再填写字段</div>
+              <p>打开弹窗后先核对已有启用或连接状态，再按本页对应章节逐项填写参数。</p>
+            </li>
+            <li>
+              <div class="step-title">先做小范围验证，再保存或启用</div>
+              <p>界面提供 <span class="ui-label">测试</span>、<span class="ui-label">校验</span> 或 <span class="ui-label">立即运行</span> 时，先跑通一次小样本，再点击 <span class="ui-label">保存</span> 或打开自动开关。</p>
+            </li>
+            <li>
+              <div class="step-title">回到业务页与日志确认真实结果</div>
+              <p>完成后到对应业务页、任务历史或 <span class="ui-label">系统运行日志</span> 核对产出；仅提示「保存成功」不代表后续业务链路已经跑通。</p>
+            </li>
+          </ol>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>首次使用建议</span>
+            </div>
+            <p>每个工具第一次配置都只处理 <strong>1 个账号、1 个目录、1 条链接、1 个事件或 1 个媒体</strong>，确认结果符合预期后再扩大范围。</p>
+          </div>
+        </section>
 
-      <section class="tool-guide" id="tool-drive115-transfer">
-        <div class="tool-guide-title"><span class="tool-guide-index">03</span><h2>网盘资源秒传</h2></div>
-        <p class="tool-guide-summary">在两个 115 账号之间迁移文件或文件夹。来源账号负责读取，目标账号负责写入；两边的目录和 CK 要分别选择，不能混用。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>填写“来源账号 CK”“目标账号 CK”和“并发数”，第一次用低并发。</li><li>点击“浏览来源”，进入具体目录，勾选文件或文件夹。</li><li>点击“浏览目标”，进入具体目标目录并确认。</li><li>确认来源数量、目标路径和并发数后点击“开始秒传”。</li><li>观察成功、跳过、失败和处理中的数量，完成后刷新目标目录核对。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>来源账号 CK：</strong>用于读取来源文件，不能填目标账号 CK。</li><li><strong>目标账号 CK：</strong>用于写入目标目录，先确认有目录权限。</li><li><strong>并发数：</strong>影响速度和失败率；卡住或失败多时先降低。</li><li><strong>来源 / 目标目录：</strong>都要选到具体目录，首次用临时目录验证。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>任务统计与目标目录实际文件数量基本一致。</li><li>抽查文件能正常打开，再扩大到下一批。</li></ul></div><div><h3>小白易错点</h3><ul><li>来源和目标 CK 填反；分别浏览两个目录即可发现。</li><li>取消任务后重复全部提交；已成功的文件不会回滚，应只重试失败项。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/drive115_transfer.html">查看网盘资源秒传详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="toolbox-quick-index">
+          <h2>工具选择速查</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>工具名称</th>
+                  <th>主要用途</th>
+                  <th>完成后看哪里</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="#tool-scan-115-ck">扫码获取 115 CK</a></td>
+                  <td>通过二维码会话生成自有账号 115 CK</td>
+                  <td>115 配置页测试连接</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-clear-115">115 定时清空</a></td>
+                  <td>按 Cron 定时清理指定 115 目录</td>
+                  <td>任务历史与目标目录</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-drive115-transfer">网盘资源秒传</a></td>
+                  <td>在两个 115 账号之间云端迁移文件</td>
+                  <td>任务结果与目标目录</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-resource-transfer">资源转存</a></td>
+                  <td>把链接转存到默认个人 115 目录</td>
+                  <td>转存历史与 115 目录</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-forward">Forward 模块</a></td>
+                  <td>配置 Widget、本地资源库与爱影搜索</td>
+                  <td>单个 TMDB 测试与发现页</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-webhook">Webhook</a></td>
+                  <td>接收 Emby 事件并进入处理队列</td>
+                  <td>Webhook 队列与系统日志</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-fnos-checkin">飞牛论坛签到</a></td>
+                  <td>手动或按 Cron 执行论坛签到</td>
+                  <td>最近结果与签到历史</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-telegram">Telegram 监听</a></td>
+                  <td>监听选定群组 / 频道并自动进入转存</td>
+                  <td>服务状态、任务历史与日志</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-moviepilot">MoviePilot</a></td>
+                  <td>连接 MoviePilot 的常规接口与流式搜索</td>
+                  <td>连接测试与订阅 / 站点管理</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-proxy">代理配置</a></td>
+                  <td>配置 CineChill 后端外部请求全局代理</td>
+                  <td>真实 TMDB / 网络请求</td>
+                </tr>
+                <tr>
+                  <td><a href="#tool-tmdb">TMDB 配置</a></td>
+                  <td>配置元数据 API Key 与可选豆瓣 Cookie</td>
+                  <td>发现、缺集或小范围整理</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section class="tool-guide" id="tool-resource-transfer">
-        <div class="tool-guide-title"><span class="tool-guide-index">04</span><h2>资源转存</h2></div>
-        <p class="tool-guide-summary">把一条或多条链接提交到 115 转存流程，并统一写入默认转存目录。它适合手动提交候选，转存完成后再交给媒体整理。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>点击“资源转存”，先在“转存目录”中浏览并选择具体目录，保存为默认目标。</li><li>在“手动转存”文本框粘贴一条链接；确认成功后再粘贴多行。</li><li>点击当前页面显示的“开始转存”，等待返回结果。</li><li>打开“转存历史”，按时间查看成功、失败和处理中的记录。</li><li>确认目标目录有文件后，再进入一条龙整理或其他后续流程。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>转存目录：</strong>是默认写入位置，首次不要留空使用根目录。</li><li><strong>手动转存：</strong>每行放一条链接；标题、说明文字和空行不会自动变成有效任务。</li><li><strong>转存历史：</strong>用于核对任务结果；清理历史记录不会删除已完成文件。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>页面返回成功，转存历史新增成功记录。</li><li>进入默认目标目录确认条目存在，再开始整理。</li></ul></div><div><h3>小白易错点</h3><ul><li>输入框里只粘贴了标题或口令，解析结果为 0；先确认实际链接格式。</li><li>转存历史显示成功就直接整理全量；先在 115 目录确认文件已经到位。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/resource_transfer.html">查看资源转存详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-scan-115-ck">
+          <h2>01 · 扫码获取 115 CK</h2>
+          <p>使用 115 客户端扫码建立一次性会话，成功后复制 CK，再回到 <span class="ui-label">115 配置</span> 保存并测通，适合首次配置或旧 Cookie / CK 失效后重新获取。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">选择对应的 115 客户端类型</div>
+              <p>点击 <span class="ui-label">扫码获取115CK</span>，按你实际扫码的 115 客户端选择页面提供的应用类型。</p>
+            </li>
+            <li>
+              <div class="step-title">生成二维码并扫码确认</div>
+              <p>点击 <span class="ui-label">生成二维码</span>，使用自己的 115 客户端扫码并确认；过期直接重新生成，不要继续使用旧图。</p>
+            </li>
+            <li>
+              <div class="step-title">等待状态成功并复制 CK</div>
+              <p>待状态从 <code class="nowrap">等待</code> 依次变为 <code class="nowrap">已扫码</code>、<code class="nowrap">已确认</code>、<code class="nowrap">成功</code> 后再复制 CK。</p>
+            </li>
+            <li>
+              <div class="step-title">回 115 配置保存并测通</div>
+              <p>打开 <span class="ui-label">115 配置</span> 粘贴 CK，执行目录读取或连接测试。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>客户端类型</strong>：必须与实际扫码的 115 客户端一致，选错会导致扫码后无法完成会话。</li>
+            <li><strong>二维码</strong>：仅对应当前一次性会话，刷新或过期后切勿继续扫旧图。</li>
+            <li><strong>CK 结果</strong>：必须等状态变为 <code class="nowrap">成功</code> 后再复制，不可把 <code class="nowrap">已扫码</code> 当成完成。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>115 配置页能正常读取目录或显示连接成功。</li>
+                <li>再到秒传、转存或整理功能做一个小文件测试。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>二维码过期后继续空等；直接重新生成并扫码即可。</li>
+                <li>只复制了 CK 没回 115 配置测通；复制成功不代表服务已配置。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/scan_115_ck.html">查看扫码获取 115 CK 详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-forward">
-        <div class="tool-guide-title"><span class="tool-guide-index">05</span><h2>Forward 模块</h2></div>
-        <p class="tool-guide-summary">配置 Forward 访问、资源库匹配、爱影搜索、Widget 和单个 TMDB ID 测试。它负责候选和联动配置，保存后仍要用单个条目验证下游流程。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>打开“Forward 模块”，先选择“启用 Forward”和“启用资源库”，填写访问地址。</li><li>按实际需求选择“整剧模式”或“单集模式”。</li><li>需要爱影搜索时打开爱影配置，填写“Telegram ID”和“Chill Token”，保存爱影配置。</li><li>点击“保存 Forward”，确认卡片状态和搜索源数量。</li><li>用“资源测试”填写一个 TMDB ID，点击测试；再到发现页验证。</li><li>需要 Widget 时生成或刷新“Widget Token”，把新的 Widget 地址替换到自用前端。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>启用 Forward / 资源库：</strong>分别控制模块和本地资源库匹配。</li><li><strong>访问地址：</strong>用于拼接 Widget 地址，填写实际可访问的服务地址。</li><li><strong>整剧 / 单集模式：</strong>影响后续选择方式，不会自动替你提交转存。</li><li><strong>Telegram ID / Chill Token：</strong>只有启用爱影搜索时才需要。</li><li><strong>Widget Token：</strong>刷新后旧 Widget 地址可能失效，要同步替换。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>Forward 状态已启用，资源测试能返回单条结果或明确无结果。</li><li>Widget 能在自己的前端打开，发现页能看到对应候选。</li></ul></div><div><h3>小白易错点</h3><ul><li>搜索有结果就认为转存可用；还要检查目标 115 和转存目录。</li><li>刷新 Token 后继续使用旧地址；重新复制新 Widget 地址。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/forward_aiying.html">查看 Forward 模块详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-clear-115">
+          <h2>02 · 115 定时清空</h2>
+          <p>按 Cron 定时清理指定的 115 目录，同时支持手动立即运行。首次务必先用可重建的测试目录，不要直接选择成品媒体目录。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">新建任务并填写低频 Cron</div>
+              <p>点击 <span class="ui-label">115 定时清空</span> 后点 <span class="ui-label">新建</span>，填写 <span class="ui-label">任务名称</span> 和低频 <span class="ui-label">Cron 表达式</span>（如每天执行一次）。</p>
+            </li>
+            <li>
+              <div class="step-title">浏览并选定具体子目录</div>
+              <p>点击 <span class="ui-label">浏览 115 目录</span>，进入具体测试目录后确认当前目录。</p>
+            </li>
+            <li>
+              <div class="step-title">先关启用与回收站，保存后手动试跑</div>
+              <p>先关闭 <span class="ui-label">启用任务</span> 与 <span class="ui-label">清空回收站</span>，保存后点击 <span class="ui-label">运行</span> 做一次手动测试。</p>
+            </li>
+            <li>
+              <div class="step-title">核对无误后再开启定时</div>
+              <p>检查任务历史和目标目录结果，确认只清理预期文件后再编辑任务、开启启用并保存。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>任务名称</strong>：写明用途与目录，例如「临时转存清理」。</li>
+            <li><strong>Cron 表达式</strong>：控制后台执行时间，保存前先确认服务器时区与下一次运行时间。</li>
+            <li><strong>清空目录</strong>：必须选具体目录，不能用根目录代替测试。</li>
+            <li><strong>清空回收站</strong>：打开后会进一步清空回收站，待任务稳定后再开启。</li>
+            <li><strong>启用任务</strong>：只控制后续定时调度，停用不会撤销已经执行的清理。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>手动运行显示成功，任务历史存在本次记录。</li>
+                <li>目标目录仅清理了预期文件，未波及其他目录。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>Cron 写对但任务未启用；先查任务开关与服务器时区。</li>
+                <li>误选目录后仍继续点击 <span class="ui-label">运行</span>；应立即停用并核对目标目录。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/clear_115_schedule.html">查看 115 定时清空详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-webhook">
-        <div class="tool-guide-title"><span class="tool-guide-index">06</span><h2>Webhook</h2></div>
-        <p class="tool-guide-summary">让 Emby 的新增、删除等事件进入 CineChill，触发队列处理、封面更新、通知或同步。配置重点是处理引擎、预设、接收地址和启用时机。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>打开“Webhook”，等待配置和模板加载。</li><li>选择“处理引擎”，再选择当前引擎对应的“预设”。</li><li>复制页面生成的接收地址，把它填入 Emby 的 Webhook 配置。</li><li>先在 Emby 发送一次测试事件，确认 CineChill 的 Webhook 队列收到事件。</li><li>确认无误后保存并启用，再产生一个可控的新增事件观察完整链路。</li><li>到“系统运行日志”查看收到事件、识别媒体、处理和写回结果。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>处理引擎：</strong>按需要的封面 / 处理布局选择，选项由当前模板资源提供。</li><li><strong>预设：</strong>必须选择当前引擎下可用的模板；切换引擎后重新确认。</li><li><strong>接收地址：</strong>直接复制页面生成的 <code>/api/webhook</code> 地址，不要手动改路径。</li><li><strong>删除同步：</strong>当前页面提示由后端强制开启，保存时会保持开启，不能按普通开关理解。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>Emby 测试事件在 Webhook 队列出现。</li><li>系统日志能按时间看到事件进入和后续处理状态。</li></ul></div><div><h3>小白易错点</h3><ul><li>Emby 返回 404 / 502；先检查反向代理路径、端口和上游可达性。</li><li>事件已收到但没有封面；再检查事件类型、模板和目标媒体是否匹配。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/webhook.html">查看 Webhook 详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-drive115-transfer">
+          <h2>03 · 网盘资源秒传</h2>
+          <p>在两个 115 账号之间云端迁移文件或文件夹。来源账号负责读取，目标账号负责写入，双方的目录与 CK 必须分别选定，不可混用。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写双账号 CK 与低并发</div>
+              <p>分别填写 <span class="ui-label">来源账号 CK</span>、<span class="ui-label">目标账号 CK</span> 和较低的 <span class="ui-label">并发数</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">分别浏览来源与目标目录</div>
+              <p>点击 <span class="ui-label">浏览来源</span> 勾选文件或文件夹，再点击 <span class="ui-label">浏览目标</span> 进入具体目标子目录并确认。</p>
+            </li>
+            <li>
+              <div class="step-title">核对清单并启动秒传</div>
+              <p>核对来源数量、目标路径与并发数后点击 <span class="ui-label">开始秒传</span>，跟踪成功、跳过、失败和处理中计数，完成后刷新目标目录核对。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>来源账号 CK</strong>：用于读取来源文件，不可误填目标账号 CK。</li>
+            <li><strong>目标账号 CK</strong>：用于写入目标目录，使用前确认具备目录权限。</li>
+            <li><strong>并发数</strong>：影响速度与失败率，卡住或失败增多时先调低。</li>
+            <li><strong>来源 / 目标目录</strong>：均需选到具体目录，首次用临时目录验证。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>任务统计与目标目录刷新后的实际文件数基本一致。</li>
+                <li>抽查迁移文件可正常打开，再扩大到下一批。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>来源和目标 CK 填反；分别点开两个目录浏览即可发现。</li>
+                <li>取消任务后整批重复提交；已完成文件不会回滚，只应重试失败项。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/drive115_transfer.html">查看网盘资源秒传详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-fnos-checkin">
-        <div class="tool-guide-title"><span class="tool-guide-index">07</span><h2>飞牛论坛签到</h2></div>
-        <p class="tool-guide-summary">保存签到 Cookie 和调度参数，先校验并手动签到，确认历史记录正常后再开启定时签到。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>填写“Cookie”，再按需要修改 Cron、最大重试次数、重试间隔和历史保留天数。</li><li>按需打开“发送签到通知”，先点击“校验 Cookie”。</li><li>校验成功后点击“立即签到”，查看最近结果和历史。</li><li>确认当天签到成功后，打开“启用定时签到”，点击“保存”。</li><li>以后从最近结果、下次运行时间和历史记录确认调度是否正常。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>Cookie：</strong>填写当前账号的完整 Cookie，校验失败就先更新它。</li><li><strong>Cron：</strong>决定后台签到时间，先确认服务器时区。</li><li><strong>最大重试次数 / 重试间隔：</strong>控制临时失败时的重试，不要设置过高。</li><li><strong>历史保留天数：</strong>只影响本地签到记录的保存时间。</li><li><strong>发送签到通知：</strong>调用系统通知配置，不需要在本页重复填写通知渠道。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>手动签到结果显示成功或已签到，历史中新增当天记录。</li><li>开启定时后页面显示待调度和下一次运行时间。</li></ul></div><div><h3>小白易错点</h3><ul><li>Cookie 未校验就打开 Cron；先手动校验和签到。</li><li>通知失败就认为签到失败；以最近结果和历史中的签到状态为准。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/fnos_checkin.html">查看飞牛论坛签到详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-resource-transfer">
+          <h2>04 · 资源转存</h2>
+          <p>将一条或多条链接提交到 115 转存流程并统一写入默认转存目录，适合手动提交候选，转存到位后再交给媒体整理。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">先选定默认转存目录</div>
+              <p>点击 <span class="ui-label">资源转存</span>，在 <span class="ui-label">转存目录</span> 中浏览并选定具体子目录保存为默认目标。</p>
+            </li>
+            <li>
+              <div class="step-title">单条测试后再多行提交</div>
+              <p>在 <span class="ui-label">手动转存</span> 文本框先粘贴 1 条链接，点击 <span class="ui-label">开始转存</span> 等待返回结果；确认成功后再粘贴多行。</p>
+            </li>
+            <li>
+              <div class="step-title">检查转存历史与 115 目录</div>
+              <p>打开 <span class="ui-label">转存历史</span> 按时间核对成功、失败与处理中记录，确认目标目录已有文件后再进入一条龙整理。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>转存目录</strong>：默认写入位置，首次切勿留空以免写入根目录。</li>
+            <li><strong>手动转存</strong>：每行放一条链接；纯标题、说明文字与空行不会自动生成有效任务。</li>
+            <li><strong>转存历史</strong>：用于核对执行结果；清空历史不会删除已经转存完成的文件。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>页面返回成功且 <span class="ui-label">转存历史</span> 新增对应成功记录。</li>
+                <li>进入默认 115 目标目录确认文件到位，再启动整理。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>只粘贴了标题或口令导致解析结果为 <code>0</code>；需先核对真实链接格式。</li>
+                <li>看到历史成功就直接全量整理；应先在 115 目录确认文件已到位。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/resource_transfer.html">查看资源转存详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-telegram">
-        <div class="tool-guide-title"><span class="tool-guide-index">08</span><h2>Telegram 监听</h2></div>
-        <p class="tool-guide-summary">登录 Telegram 账号，读取可用群组 / 频道，选择监听目标和转存目录，再启动监听服务。完整链路是“登录 → 选目标 → 选目录 → 保存 → 开启”。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>填写“API ID”“API Hash”和“手机号”，点击“发送验证码”。</li><li>填写验证码；开启两步验证时，再填写两步验证密码并点击“登录”。</li><li>登录状态显示成功后点击“读取目标”，等待群组 / 频道列表加载。</li><li>把需要监听的目标加入已选列表，点击“保存目标”。</li><li>选择系统转存目录，或切换到自定义 115 目录后浏览并确认目录。</li><li>点击“保存监听配置”，最后打开账号监听开关。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>API ID / API Hash / 手机号：</strong>按页面登录流程填写，三者要属于同一个 Telegram 账号。</li><li><strong>验证码 / 两步验证密码：</strong>只在当前登录步骤填写，验证失败就按页面提示重新登录。</li><li><strong>监听目标：</strong>已选目标才会进入监听范围，列表加载后不要只凭名称猜测。</li><li><strong>转存目录：</strong>系统目录开箱即用；自定义 115 目录需要额外浏览和保存。</li><li><strong>监听开关：</strong>保存配置后再开启，服务状态以运行中 / 待机显示为准。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>账号显示已登录，监听服务显示运行中或待机。</li><li>用一条可控测试消息验证“收到 → 匹配 → 转存提交”三阶段。</li></ul></div><div><h3>小白易错点</h3><ul><li>登录成功但没有消息；检查已选目标、账号是否加入目标会话和转存目录。</li><li>同时开启多个监听配置导致重复；先停用其他实例，只保留一个测试。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/telegram_monitor.html">查看 Telegram 监听详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-forward">
+          <h2>05 · Forward 模块</h2>
+          <p>配置 Forward 访问、本地资源库匹配、爱影搜索、Widget Token 与单个 TMDB ID 测试。它负责候选与联动配置，保存后仍需通过单条测试验证下游链路。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">配置 Forward 基础开关与模式</div>
+              <p>打开 <span class="ui-label">Forward 模块</span>，按需勾选 <span class="ui-label">启用 Forward</span> 与 <span class="ui-label">启用资源库</span>，填写访问地址，并选择 <code class="nowrap">整剧模式</code> 或 <code class="nowrap">单集模式</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">按需保存爱影与 Forward 配置</div>
+              <p>需要爱影搜索时打开爱影配置，填写 <span class="ui-label">Telegram ID</span> 和 <span class="ui-label">Chill Token</span> 后保存爱影配置；再点击 <span class="ui-label">保存 Forward</span> 核对状态和搜索源数量。</p>
+            </li>
+            <li>
+              <div class="step-title">单条测试并接入 Widget</div>
+              <p>在 <span class="ui-label">资源测试</span> 填入 1 个 TMDB ID 点击测试，再到发现页核对；需要 Widget 时生成或刷新 <span class="ui-label">Widget Token</span>，把新地址替换到自用前端。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>启用 Forward / 资源库</strong>：分别控制接口访问与本地资源库补充匹配。</li>
+            <li><strong>访问地址</strong>：用于拼接 Widget URL，应填写实际可访问的受控服务地址。</li>
+            <li><strong>整剧 / 单集模式</strong>：影响后续转存选择方式，不会自动替你提交转存。</li>
+            <li><strong>Telegram ID / Chill Token</strong>：仅在开启爱影搜索时需要填写。</li>
+            <li><strong>Widget Token</strong>：刷新后旧 Widget 地址可能失效，必须同步替换前端。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>Forward 显示已启用，单条资源测试返回清晰结果或明确无结果。</li>
+                <li>Widget 能在自用前端打开，发现页可见对应候选。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>搜索有结果就以为转存一定可用；仍需检查 115 配置与目标转存目录。</li>
+                <li>刷新 Token 后继续使用旧地址；务必重新复制新的 Widget 地址。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/forward_aiying.html">查看 Forward 模块详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-moviepilot">
-        <div class="tool-guide-title"><span class="tool-guide-index">09</span><h2>MoviePilot</h2></div>
-        <p class="tool-guide-summary">在 CineChill 中配置 MoviePilot 地址、持久 API Key 和账号密码，并测试 CineChill 到 MoviePilot 的连接。站点监控仍要到“站点管理”单独配置。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>填写“MoviePilot 地址”“持久 API Key”“用户名”和“密码”。</li><li>点击“保存配置”保存，或点击“测试连接”让页面保存后立即测试。</li><li>查看“可用能力”，确认连接、常规接口和流式搜索状态。</li><li>回到“发现推荐”或“订阅系统”对一个条目做一次订阅验证。</li><li>需要站点监控时，另到首页“站点管理”配置和测试，不要只看本页连接状态。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>MoviePilot 地址：</strong>填写 CineChill 容器能够访问的服务地址，不要只按浏览器地址判断。</li><li><strong>持久 API Key：</strong>用于常规 API 调用；页面已保存时可按提示留空保留原值。</li><li><strong>用户名 / 密码：</strong>用于原生流式搜索，不能用 API Key 代替。</li><li><strong>测试连接：</strong>只验证 CineChill 与 MoviePilot 的连接和认证，不代表站点、下载器都正常。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>配置状态变为已配置，连接测试和可用能力显示正常。</li><li>发现页发出一条订阅后，订阅管理和 MoviePilot 外部任务能看到记录。</li></ul></div><div><h3>小白易错点</h3><ul><li>浏览器能打开 MoviePilot 但 CineChill 测试失败；检查容器网络和服务地址。</li><li>把站点监控当成连接配置的一部分；站点管理要单独完成筛选和测试。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/config_moviepilot.html">查看 MoviePilot 详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-webhook">
+          <h2>06 · Webhook</h2>
+          <p>接收 Emby 的新增、删除等事件并进入 CineChill 处理队列，驱动自动封面更新、通知或同步。配置核心是处理引擎、预设模板、接收地址与启用时机。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">选择处理引擎与匹配预设</div>
+              <p>打开 <span class="ui-label">Webhook</span> 等待配置和模板加载，选择 <span class="ui-label">处理引擎</span> 及该引擎下对应的 <span class="ui-label">预设</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">复制接收地址并填入 Emby</div>
+              <p>直接复制页面生成的 <code>/api/webhook</code> 接收地址，填入 Emby 的 Webhook 设置，不要手动改动路径。</p>
+            </li>
+            <li>
+              <div class="step-title">发送测试事件并观察队列</div>
+              <p>先在 Emby 发送一次测试事件，确认 CineChill 的 Webhook 队列已收到；无误后再保存启用，并制造一个可控新增事件观察完整链路。</p>
+            </li>
+            <li>
+              <div class="step-title">在系统日志核对全流程</div>
+              <p>进入 <span class="ui-label">系统运行日志</span>，按时间确认收到事件、识别媒体、处理执行与写回结果。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>处理引擎</strong>：按所需封面 / 处理布局选择，可选项由当前模板资源提供。</li>
+            <li><strong>预设</strong>：须选当前引擎下可用的模板；切换引擎后要重新确认。</li>
+            <li><strong>接收地址</strong>：直接复制页面生成的 <code>/api/webhook</code> 地址，切勿手动修改。</li>
+            <li><strong>删除同步</strong>：当前由后端强制开启，保存时会保持开启，不可按普通开关理解。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>Emby 发送的测试事件出现在 Webhook 队列中。</li>
+                <li><span class="ui-label">系统运行日志</span> 按时间记录了事件进入与后续处理状态。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>Emby 推送返回 <code>404</code> / <code>502</code>：检查反向代理路径、端口与上游可达性。</li>
+                <li>队列已收事件但未生成封面：排查事件类型、预设模板与目标媒体是否匹配。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/webhook.html">查看 Webhook 详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-proxy">
-        <div class="tool-guide-title"><span class="tool-guide-index">10</span><h2>代理配置</h2></div>
-        <p class="tool-guide-summary">配置 CineChill 后端访问 TMDB、图片源、Docker Registry 等外部服务时使用的全局代理。保存后要回真实业务页面测试，不能只看代理弹窗。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>点击“代理配置”，在“网络代理地址”中填写代理地址。</li><li>支持 <code>http</code>、<code>https</code>、<code>socks4</code>、<code>socks5</code>、<code>socks5h</code> 协议。</li><li>先点击“测试连接”，确认返回连接状态、HTTP 状态和耗时。</li><li>测试成功后点击“保存”。</li><li>回 TMDB、发现推荐、Docker 管理或系统健康执行实际目标测试。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>网络代理地址：</strong>按页面格式填写，例如 <code>http://host:port</code> 或 <code>socks5://host:port</code>。</li><li><strong>协议：</strong>必须和代理服务实际协议一致，不能把网页 URL 当代理地址。</li><li><strong>测试结果：</strong>说明探测目标能否访问，不等于每个外部域名都能访问。</li><li><strong>内网服务：</strong>如果代理导致 Emby / MoviePilot 变慢，再检查绕过规则和容器网络。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>弹窗测试连接成功并显示合理耗时。</li><li>实际失败的 TMDB API、图片或 Docker 目标在系统健康中恢复正常。</li></ul></div><div><h3>小白易错点</h3><ul><li>只在浏览器里能用代理；CineChill 是后端发起请求，要从容器网络判断。</li><li>代理测试成功但某个服务仍失败；按具体目标域名继续检测，不要重复保存同一地址。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/config_proxy.html">查看代理配置详细教程 →</a></p>
-      </section>
+        <section class="doc-section" id="tool-fnos-checkin">
+          <h2>07 · 飞牛论坛签到</h2>
+          <p>维护签到 Cookie 与调度参数；务必先校验并手动签到，确认当天记录正常后再开启后台定时签到。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写 Cookie 与调度参数</div>
+              <p>粘贴当前账号的完整 <span class="ui-label">Cookie</span>，按需调整 <span class="ui-label">Cron</span>、<span class="ui-label">最大重试次数</span>、<span class="ui-label">重试间隔</span>、<span class="ui-label">历史保留天数</span> 与 <span class="ui-label">发送签到通知</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">先校验 Cookie，再手动签到</div>
+              <p>先点击 <span class="ui-label">校验 Cookie</span>，通过后点击 <span class="ui-label">立即签到</span>，查看最近结果与签到历史。</p>
+            </li>
+            <li>
+              <div class="step-title">开启定时并跟踪后续调度</div>
+              <p>确认当天签到成功后打开 <span class="ui-label">启用定时签到</span> 并点击 <span class="ui-label">保存</span>，后续通过最近结果、下次运行时间与历史核对状态。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>Cookie</strong>：当前账号完整 Cookie，校验失败时优先更新它。</li>
+            <li><strong>Cron</strong>：控制后台定时签到时间，保存前核对服务器时区。</li>
+            <li><strong>最大重试次数 / 重试间隔</strong>：应对偶发网络失败的重试策略，不要设得过高。</li>
+            <li><strong>历史保留天数</strong>：仅控制本地签到历史记录的保存期限。</li>
+            <li><strong>发送签到通知</strong>：直接复用系统通知配置，无需在本页重复配置渠道。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>手动签到返回成功或已签到，历史中新增当天记录。</li>
+                <li>开启定时后页面显示待调度状态与下一次运行时间。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>Cookie 未经校验就直接开 Cron；务必先手动校验和签到。</li>
+                <li>通知发送失败误判为签到失败；应以最近结果与历史中的签到状态为准。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/fnos_checkin.html">查看飞牛论坛签到详细教程 →</a></p>
+        </section>
 
-      <section class="tool-guide" id="tool-tmdb">
-        <div class="tool-guide-title"><span class="tool-guide-index">11</span><h2>TMDB 配置</h2></div>
-        <p class="tool-guide-summary">填写 TMDB API Key，按需填写豆瓣 Cookie，为发现推荐、缺集统计、封面识别和媒体整理提供元数据。这个弹窗没有独立测试按钮，必须回业务页面验证。</p>
-        <div class="tool-guide-columns">
-          <div><h3>怎么操作</h3><ol><li>点击“TMDB 配置”，填写“TMDB API Key”。</li><li>需要中文补充信息或相关发现源时，再填写“豆瓣 Cookie”；不需要可以留空。</li><li>点击“保存配置”，刷新弹窗确认配置状态仍然存在。</li><li>打开“发现推荐”或“缺集统计”，用一个已知片名 / 剧名查询。</li><li>再对单个媒体运行识别或封面任务，确认标题、年份、季集和海报都能返回。</li></ol></div>
-          <div><h3>字段怎么填</h3><ul><li><strong>TMDB API Key：</strong>用于 TMDB 元数据请求，是本页的主要字段。</li><li><strong>豆瓣 Cookie：</strong>可选辅助字段，支持多行；留空不会阻止基础 TMDB 流程。</li><li><strong>代理：</strong>在“代理配置”单独维护，本页没有代理输入框。</li><li><strong>测试按钮：</strong>当前页面没有独立 TMDB 测试按钮，不要按旧截图寻找。</li></ul></div>
-        </div>
-        <div class="tool-guide-columns"><div><h3>成功后确认</h3><ul><li>发现页能返回正确标题和海报，缺集统计能读到预期季集。</li><li>小范围整理能正常匹配元数据，再考虑批量运行。</li></ul></div><div><h3>小白易错点</h3><ul><li>只看到保存成功就认为 TMDB 可用；必须在发现、缺集或整理中发起真实请求。</li><li>只有图片加载失败却反复更换 API Key；先单独检查图片域名和代理。</li></ul></div></div>
-        <p class="tool-guide-link"><a href="/cinechill-wiki/wiki/config_tmdb.html">查看 TMDB 配置详细教程 →</a></p>
-      </section>
-    </section>
+        <section class="doc-section" id="tool-telegram">
+          <h2>08 · Telegram 监听</h2>
+          <p>登录 Telegram 账号、拉取可用群组或频道并选定监听目标与转存目录，再启动监听服务。完整链路为「登录 → 选目标 → 选目录 → 保存 → 开启」。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写接口凭据并完成账号登录</div>
+              <p>填写同一账号的 <span class="ui-label">API ID</span>、<span class="ui-label">API Hash</span> 与 <span class="ui-label">手机号</span>，点击 <span class="ui-label">发送验证码</span>；收到后填入验证码（开启了两步验证时补填两步验证密码）并点击 <span class="ui-label">登录</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">读取并保存监听目标</div>
+              <p>状态显示已登录后点击 <span class="ui-label">读取目标</span>，等待群组 / 频道列表加载，把需要监听的会话加入已选列表并点击 <span class="ui-label">保存目标</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">选择转存目录并保存配置</div>
+              <p>选择系统转存目录，或切换为自定义 115 目录并浏览确认，随后点击 <span class="ui-label">保存监听配置</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">打开账号监听开关</div>
+              <p>配置全部保存后再打开账号监听开关，确认服务进入 <code class="nowrap">运行中</code> 或 <code class="nowrap">待机</code> 状态。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>API ID / API Hash / 手机号</strong>：三者必须归属同一个 Telegram 账号。</li>
+            <li><strong>验证码 / 两步验证密码</strong>：仅在登录流程中一次性使用，失败时按页面提示重新登录。</li>
+            <li><strong>监听目标</strong>：只有加入已选列表的会话才会进入监听范围，加载后切勿只凭名称猜测。</li>
+            <li><strong>转存目录</strong>：系统目录开箱即用；自定义 115 目录需额外浏览并保存。</li>
+            <li><strong>监听开关</strong>：保存配置后再开启，实际运行以页面 <code class="nowrap">运行中</code> / <code class="nowrap">待机</code> 状态为准。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>账号显示已登录，监听服务状态为 <code class="nowrap">运行中</code> 或 <code class="nowrap">待机</code>。</li>
+                <li>用一条可控测试消息验证「收到 → 匹配 → 转存提交」三阶段全通。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>登录成功但收不到消息：核对已选目标、账号是否已加入目标会话以及转存目录。</li>
+                <li>同时开启多个监听配置导致重复处理：先停用其他实例，只留一个测试。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/telegram_monitor.html">查看 Telegram 监听详细教程 →</a></p>
+        </section>
 
-    <section class="card toolbox-troubleshooting">
-      <h2>工具箱统一排查顺序</h2>
-      <ol>
-        <li><strong>先看页面状态：</strong>确认是不是没有保存、没有启用、目标目录没选，或筛选条件把卡片隐藏了。</li>
-        <li><strong>再看工具自己的结果：</strong>测试 / 校验 / 立即运行失败时，先按对应章节修复，不要跳到下游页面反复重试。</li>
-        <li><strong>再看下游结果：</strong>连接测试通过后，用一个条目、一个文件或一个事件验证真实业务链路。</li>
-        <li><strong>最后看系统日志：</strong>按时间和模块搜索，区分配置错误、网络错误、权限错误和任务处理错误。</li>
-      </ol>
-      <p>如果容器重建后所有工具状态都消失，优先检查 <code>/app/config</code> 是否正确持久化、目录是否可写；如果只有某一个工具失败，就只回该工具对应的详细教程排查。</p>
-    </section>
+        <section class="doc-section" id="tool-moviepilot">
+          <h2>09 · MoviePilot</h2>
+          <p>配置 MoviePilot 服务地址、持久 API Key 与账号密码，测通 CineChill 到 MoviePilot 的常规接口与流式搜索能力。站点监控需前往 <span class="ui-label">站点管理</span> 单独配置。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写服务地址与双套凭据</div>
+              <p>填写 <span class="ui-label">MoviePilot 地址</span>、<span class="ui-label">持久 API Key</span>、<span class="ui-label">用户名</span> 和 <span class="ui-label">密码</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">保存并执行连接测试</div>
+              <p>点击 <span class="ui-label">保存配置</span>，或直接点击 <span class="ui-label">测试连接</span> 让页面保存后立即测试，并在 <span class="ui-label">可用能力</span> 确认连接、常规接口与流式搜索均正常。</p>
+            </li>
+            <li>
+              <div class="step-title">在业务页完成真实订阅验证</div>
+              <p>前往 <span class="ui-label">发现推荐</span> 或 <span class="ui-label">订阅系统</span> 对单个条目发起一次订阅验证；如需站点监控，另到 <span class="ui-label">站点管理</span> 单独配置与测试。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>MoviePilot 地址</strong>：填写 CineChill 容器能直接访问的服务地址，不能只凭宿主机浏览器能打开就判断连通。</li>
+            <li><strong>持久 API Key</strong>：用于常规 API 调用；已保存过时可按提示留空保留原值。</li>
+            <li><strong>用户名 / 密码</strong>：用于原生流式搜索，不能用 API Key 替代。</li>
+            <li><strong>测试连接</strong>：只验证 CineChill 与 MoviePilot 的连接和认证，不代表站点或下载器一定正常。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>配置状态变为已配置，连接测试与 <span class="ui-label">可用能力</span> 均显示正常。</li>
+                <li>在发现页提交 1 条订阅后，订阅管理与 MoviePilot 外部任务均可见记录。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>浏览器能打开 MoviePilot 但 CineChill 测不通：检查容器网络与实际服务地址。</li>
+                <li>把站点监控当成连接配置的一部分：需到 <span class="ui-label">站点管理</span> 单独完成筛选与测试。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/config_moviepilot.html">查看 MoviePilot 详细教程 →</a></p>
+        </section>
 
-</article>
+        <section class="doc-section" id="tool-proxy">
+          <h2>10 · 代理配置</h2>
+          <p>配置 CineChill 后端访问 TMDB、图片源、Docker Registry 等外部服务时使用的全局代理。保存后须回到真实业务页面验证，不能只看代理弹窗状态。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写符合协议规范的代理地址</div>
+              <p>打开 <span class="ui-label">代理配置</span>，在 <span class="ui-label">网络代理地址</span> 中填入代理地址，支持 <code>http</code>、<code>https</code>、<code>socks4</code>、<code>socks5</code>、<code>socks5h</code> 协议。</p>
+            </li>
+            <li>
+              <div class="step-title">先测连接再保存</div>
+              <p>先点击 <span class="ui-label">测试连接</span>，确认返回正常的连接状态、HTTP 状态码与耗时，测通后再点击 <span class="ui-label">保存</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">回业务页与系统健康复测</div>
+              <p>回到 TMDB、发现推荐、Docker 管理或 <span class="ui-label">系统健康</span> 执行真实目标探测。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>网络代理地址</strong>：按 <code>http://host:port</code> 或 <code>socks5://host:port</code> 等格式填写。</li>
+            <li><strong>协议</strong>：必须与代理服务实际监听协议一致，切勿把网页 URL 当成代理地址。</li>
+            <li><strong>测试结果</strong>：仅表示探测目标可达，不代表所有外部域名均放通。</li>
+            <li><strong>内网服务</strong>：若配置代理后 Emby 或 MoviePilot 变慢，排查绕过规则与容器网络。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>弹窗 <span class="ui-label">测试连接</span> 成功并返回合理耗时。</li>
+                <li>此前失败的 TMDB API、图片或 Docker 目标在 <span class="ui-label">系统健康</span> 中恢复正常。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>仅确认浏览器代理可用；CineChill 由容器后端发起请求，必须从容器网络判断可达性。</li>
+                <li>代理测通但某个外部服务依然报错：按具体目标域名排查，不要反复保存同一地址。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/config_proxy.html">查看代理配置详细教程 →</a></p>
+        </section>
+
+        <section class="doc-section" id="tool-tmdb">
+          <h2>11 · TMDB 配置</h2>
+          <p>配置 TMDB API Key 与可选豆瓣 Cookie，为发现推荐、缺集统计、封面识别与媒体整理提供元数据。本弹窗没有独立测试按钮，保存后必须回业务页面发起真实请求验证。</p>
+          <h3>操作步骤</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写 TMDB API Key 与可选豆瓣 Cookie</div>
+              <p>打开 <span class="ui-label">TMDB 配置</span>，填写 <span class="ui-label">TMDB API Key</span>；需要中文补充信息或豆瓣发现源时按需填写 <span class="ui-label">豆瓣 Cookie</span>，不需要可直接留空。</p>
+            </li>
+            <li>
+              <div class="step-title">保存并刷新弹窗确认持久化</div>
+              <p>点击 <span class="ui-label">保存配置</span>，刷新或重开弹窗确认配置状态依然保留。</p>
+            </li>
+            <li>
+              <div class="step-title">回业务页面发起真实查询验证</div>
+              <p>打开 <span class="ui-label">发现推荐</span> 或 <span class="ui-label">缺集统计</span> 用已知片名 / 剧名检索，再对单个媒体执行识别或封面任务，确认标题、年份、季集与海报正常返回。</p>
+            </li>
+          </ol>
+          <h3>字段要点</h3>
+          <ul>
+            <li><strong>TMDB API Key</strong>：核心必填项，用于向 TMDB 拉取影片与剧集元数据。</li>
+            <li><strong>豆瓣 Cookie</strong>：可选辅助字段，支持多行输入；留空不影响基础 TMDB 流程。</li>
+            <li><strong>代理</strong>：在 <a href="#tool-proxy">代理配置</a> 单独维护，本页没有代理输入框。</li>
+            <li><strong>测试按钮</strong>：当前界面无独立 TMDB 测试按钮，请勿按旧截图寻找。</li>
+          </ul>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>成功后确认</span>
+              </div>
+              <ul>
+                <li>发现页能返回准确标题和海报，缺集统计可正常读取预期季集。</li>
+                <li>小范围媒体整理能正确匹配元数据，确认后再批量运行。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>看到保存成功就以为 TMDB 可用；必须在发现、缺集或整理页发起真实请求验证。</li>
+                <li>只是海报图片加载失败却反复更换 API Key；应优先单独排查图片域名与代理连通性。</li>
+              </ul>
+            </div>
+          </div>
+          <p><a href="/cinechill-wiki/wiki/config_tmdb.html">查看 TMDB 配置详细教程 →</a></p>
+        </section>
+
+        <section class="doc-section" id="toolbox-troubleshooting">
+          <h2>统一排查顺序</h2>
+          <p>遇到任一工具未生效或报错时，按从内到外 4 步逐层收窄范围：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">先看页面状态</div>
+              <p>确认是否漏点保存、未开启用开关、未选目标目录，或因工具箱筛选条件把目标卡片隐藏了。</p>
+            </li>
+            <li>
+              <div class="step-title">再看工具自身的测试结果</div>
+              <p>如果 <span class="ui-label">测试</span>、<span class="ui-label">校验</span> 或 <span class="ui-label">立即运行</span> 本身失败，先按对应章节修复，不要跳到下游页面反复重试。</p>
+            </li>
+            <li>
+              <div class="step-title">再验证下游单条业务链路</div>
+              <p>连接测试通过后，用 1 个条目、1 个文件或 1 个事件验证真实业务流转是否顺畅。</p>
+            </li>
+            <li>
+              <div class="step-title">最后检索系统运行日志</div>
+              <p>在 <span class="ui-label">系统运行日志</span> 按时间和模块过滤，明确区分配置错误、网络错误、权限错误与任务处理错误。</p>
+            </li>
+          </ol>
+          <div class="callout is-warning">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>配置丢失与单工具异常区分</span>
+            </div>
+            <p>如果容器重建后<strong>所有工具状态同时消失</strong>，优先检查 <code>/app/config</code> 是否已正确持久化挂载且具备写权限；如果只有某一个工具异常，直接进入该工具对应的详细教程排查即可。</p>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -486,7 +1040,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -544,7 +1098,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版 Docker 管理展示容器、镜像、运行状态、资源占用、端口映射和更新检查。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,116 +275,197 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：Docker 管理）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">控制台 / Docker 管理</p>
-<div class="screenshot-pair" role="group" aria-label="Docker 管理 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-light.jpg?v=20260814-original" alt="Docker 管理 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-dark.jpg?v=20260814-original" alt="Docker 管理 页面截图">
-      </figure>
-    </div>
-<h1>Docker 管理</h1>
-<p class="lead">Docker 管理页通过 Docker Socket读取容器和镜像状态，并提供启动、停止、重启、日志、更新、自动策略和镜像清理操作。它是运维控制面，不是无风险的监控面板。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">系统配置 / Docker 管理</p>
+          <h1>Docker 管理</h1>
+          <p class="lead">通过 Docker Socket 读取宿主机容器与镜像状态，提供启停重启、日志查看、更新检查、Compose 写回、自动策略与镜像清理。它属于高权限运维控制面，而非无风险监控面板。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value">左侧独立入口 <span class="ui-label">Docker 管理</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">必备挂载</span>
+              <div class="doc-meta-value"><code>/var/run/docker.sock</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">Compose 写回</span>
+              <div class="doc-meta-value">须同绝对路径可写挂载</div>
+            </div>
+          </div>
+        </header>
 
+        <div class="screenshot-pair" role="group" aria-label="Docker 管理 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-light.jpg?v=20260814-original" alt="Docker 管理 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/docker_manager-dark.jpg?v=20260814-original" alt="Docker 管理 深色界面截图">
+          </figure>
+        </div>
 
-<section class="action-guide" id="action-guide-docker_manager">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>Docker 管理：实际操作指南</h2></div>
-  <p class="action-guide-summary">Docker 管理是容器控制面。先确认 Docker Socket 和 Compose 路径可用，再执行单个容器操作；更新镜像前不要直接点击全量写回。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>确认 Compose 挂载了 /var/run/docker.sock；需要写入 Compose 时再挂载可写项目目录，并确保容器内绝对路径一致。</li><li>打开页面先刷新容器列表，选择一个容器查看状态、端口、挂载和环境变量，再执行启动/停止/重启。</li><li>查看日志时先按容器和时间定位错误；不要在没有记录的情况下连续重启。</li><li>更新镜像前记录当前镜像标签和容器配置，先拉取并更新一个非关键容器，再观察日志和健康状态。</li><li>写回 Compose 或清理镜像前确认项目路径、目标容器和磁盘空间；操作后用 docker compose ps 和页面状态双重确认。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>页面能读取容器状态和日志，单个容器操作后状态与 Docker CLI 一致。</li><li>更新后容器重新运行、配置挂载仍在、管理端和核心功能可访问。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>页面显示 Docker 不可用：检查 Socket 挂载和权限，而不是重装容器。</li><li>更新镜像后配置丢失：检查 config 挂载和 Compose 写回路径，配置目录必须持久化。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>部署时挂载 <code>/var/run/docker.sock</code>，否则页面会显示 Docker 不可用。</li>
-    <li>只在自有 NAS/服务器使用；Docker Socket 等同于授予应用较高的主机容器控制能力。</li>
-    <li>如果需要“写入 Compose”，还要把 Compose 项目文件以可写方式挂载到容器内的同一绝对路径。</li>
-  </ul>
-</section>
+        <section class="doc-section is-first" id="prerequisites-workflow">
+          <h2>前提条件与标准操作顺序</h2>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>高权限宿主机控制提醒</span>
+            </div>
+            <p>挂载 <code>/var/run/docker.sock</code> 等同于授予应用较高的宿主机容器控制能力，请<strong>仅在自有 NAS / 服务器</strong>开启。若需使用 <span class="ui-label">写入 Compose</span>，还须将 Compose 项目目录以可写方式挂载到容器内<strong>完全相同的绝对路径</strong>。</p>
+          </div>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">核对 Docker 基础概览</div>
+              <p>从左侧导航栏直接点击 <span class="ui-label">Docker 管理</span>（与 <span class="ui-label">Emby 任务中心</span> 并列，不在「系统配置」分组内），刷新并确认 Docker 版本、架构、容器数与镜像数正常读取。</p>
+            </li>
+            <li>
+              <div class="step-title">检查容器详情再执行启停或重启</div>
+              <p>在 <span class="ui-label">容器</span> 视图按全部、运行中、已停止、有更新筛选，或搜索容器名、镜像与端口；打开目标容器详情核对当前镜像、更新目标、Compose 状态、端口映射、挂载、环境变量、CPU / 内存与策略后，再执行启动、停止、重启或删除。</p>
+            </li>
+            <li>
+              <div class="step-title">先看日志定位，再采取动作</div>
+              <p>排查异常时点击 <span class="ui-label">查看日志</span>（读取最近一段容器日志并支持手动刷新），按容器与时间定位第一条错误；切勿在没有记录日志的情况下连续重启。</p>
+            </li>
+            <li>
+              <div class="step-title">逐镜像检查更新并按需写回 Compose</div>
+              <p>点击 <span class="ui-label">检查更新</span> 等待逐项结果（失败检查项需单独看详情）。更新前先记录当前镜像标签并保留旧镜像，优先对单个非关键容器执行更新；由 Compose 管理时先通过 <span class="ui-label">修改镜像版本</span> 保存目标，再按需点击 <span class="ui-label">写入 Compose</span>（写回前后端会自动创建带时间戳的 <code>.bak-YYYYMMDDHHMMSS</code> 备份）。</p>
+            </li>
+            <li>
+              <div class="step-title">双重确认运行状态与核心业务</div>
+              <p>更新会经历拉取、重建与重启（更新当前 CineChill 容器时浏览器短暂断开属预期现象）；完成后刷新页面并用 <code>docker compose ps</code> 双重确认，再核对 <code>/api/version</code>、<span class="ui-label">系统健康</span> 与核心任务。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>第一次使用</h2>
-  <ol>
-    <li>从控制台左侧直接点击“Docker 管理”，确认 Docker 版本、架构、容器数和镜像数能显示。它与“Emby 任务中心”并列，不属于“系统配置”分组。</li>
-    <li>在“容器”视图按全部、运行中、已停止、有更新筛选，或搜索容器名、镜像和端口。</li>
-    <li>打开目标容器详情，先看当前镜像、更新目标、Compose 状态、端口、挂载、CPU/内存和策略。</li>
-    <li>需要排查时点击“查看日志”；页面读取最近一段容器日志，可手动刷新。</li>
-    <li>启动/停止/重启/删除前确认目标容器；更新前确认配置目录和回滚镜像仍在。</li>
-  </ol>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>页面正常展示容器状态、资源占用与日志，单容器操作后与 Docker CLI 状态一致。</li>
+                <li>更新后容器重新运行、<code>config</code> 持久化挂载仍在，<code>/api/version</code> 与核心功能正常访问。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>页面显示 Docker 不可用时直接重装容器，而非先查 <code>/var/run/docker.sock</code> 挂载与权限。</li>
+                <li>更新镜像前未核对 <code>config</code> 持久化挂载与 Compose 写回路径，或直接执行全量写回。</li>
+                <li>把镜像检查失败当成「没有更新」，或更新后未验证业务就先清理旧镜像。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>容器操作与字段含义</h2>
-  <ul>
-    <li><strong>当前镜像：</strong>容器实际使用的镜像引用。</li>
-    <li><strong>更新目标：</strong>本页检查/更新时使用的镜像引用，可在“修改镜像版本”中编辑。</li>
-    <li><strong>Compose 镜像：</strong>从 Compose 文件解析出的 image；只有 Compose 可定位且可写时才能“写入 Compose”。</li>
-    <li><strong>端口映射：</strong>宿主机端口到容器端口的发布关系；Host 网络或未发布端口会显示相应说明。</li>
-    <li><strong>自动更新：</strong>保存该容器的自动更新策略；“忽略更新”会跳过检查和自动更新。</li>
-    <li><strong>自动重启：</strong>可按时间或内存持续超阈值触发，配置前确认不会与主机/Compose 重启策略冲突。</li>
-  </ul>
-</section>
+        <section class="doc-section" id="container-fields">
+          <h2>容器字段与自动策略说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 策略</th>
+                  <th>含义与配置要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>当前镜像</td>
+                  <td>容器当前实际运行的镜像引用</td>
+                </tr>
+                <tr>
+                  <td>更新目标</td>
+                  <td>检查与执行更新时使用的镜像引用，可在 <span class="ui-label">修改镜像版本</span> 中编辑</td>
+                </tr>
+                <tr>
+                  <td>Compose 镜像</td>
+                  <td>从 Compose 文件解析出的 <code>image</code> 行；仅在 Compose 可定位且可写时允许 <span class="ui-label">写入 Compose</span></td>
+                </tr>
+                <tr>
+                  <td>端口映射</td>
+                  <td>宿主机端口到容器端口的发布关系；Host 网络或未发布端口会显示对应说明</td>
+                </tr>
+                <tr>
+                  <td>自动更新</td>
+                  <td>保存单容器的自动更新策略；开启 <span class="ui-label">忽略更新</span> 会跳过检查与自动更新</td>
+                </tr>
+                <tr>
+                  <td>自动重启</td>
+                  <td>支持按时间或内存持续超阈值触发；配置前须确认不与宿主机 / Compose 重启策略冲突</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>镜像管理</h2>
-  <ol>
-    <li>切换到“镜像管理”，可按镜像名或 Tag 搜索。</li>
-    <li>“拉取镜像”只拉取镜像，不会自动替换正在运行的容器。</li>
-    <li>“删除镜像”需要确认；仍被容器占用时 Docker 会拒绝。</li>
-    <li>“清理未使用”和“清理无 Tag”会调用 Docker 清理操作，先确认本机没有依赖这些镜像的回滚需求。</li>
-    <li>Docker Hub 私有/限流场景可在“DockerHub 拉取认证”保存用户名和 Access Token；页面不会回显 Token。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="image-management">
+          <h2>镜像管理与拉取认证</h2>
+          <ul>
+            <li><strong>搜索与拉取</strong>：切换到 <span class="ui-label">镜像管理</span>，可按镜像名或 Tag 搜索；<span class="ui-label">拉取镜像</span> 仅下载镜像，不会自动替换运行中的容器。</li>
+            <li><strong>删除与清理</strong>：<span class="ui-label">删除镜像</span> 需二次确认，仍被容器占用时 Docker 会拒绝；<span class="ui-label">清理未使用</span> 与 <span class="ui-label">清理无 Tag</span> 会调用 Docker 清理接口，操作前请确认磁盘空间与无回滚依赖。</li>
+            <li><strong>DockerHub 拉取认证</strong>：面对私有镜像或限流场景，可在 <span class="ui-label">DockerHub 拉取认证</span> 保存用户名与 <code>Access Token</code>；页面不会回显 Token，请仅在私有环境保存，切勿写入 Wiki、Compose 或截图。</li>
+          </ul>
+        </section>
 
-<section class="card">
-  <h2>更新、写回与首次验证</h2>
-  <ol>
-    <li>先点击“检查更新”，等待逐镜像结果；失败的检查项要单独看详情。</li>
-    <li>更新单个容器时确认镜像引用有效，再确认更新对话框。</li>
-    <li>如果容器由 Compose 管理，先用“修改镜像版本”保存目标，再按需点击“写入 Compose”。写回前后端会创建带时间戳的 <code>.bak-YYYYMMDDHHMMSS</code> 备份。</li>
-    <li>更新任务可能经历拉取、重建和重启；如果更新的是当前 CineChill 容器，浏览器短暂断开是预期现象。</li>
-    <li>完成后刷新 Docker 管理、访问 CineChill、检查 <code>/api/version</code>、系统健康和关键任务。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="backup-rollback">
+          <h2>备份与回滚路径</h2>
+          <ul>
+            <li><strong>更新前先备份</strong>：更新前备份 CineChill / Emby 的 <code>config</code> 目录、Compose 文件与关键挂载，且不要先清理旧镜像。</li>
+            <li><strong>按版本或备份回滚</strong>：回滚优先改回上一个已验证镜像标签；使用过写回功能时，可用同目录生成的 <code>.bak-YYYYMMDDHHMMSS</code> 备份恢复原 <code>image</code> 行，再执行 <code>docker compose up -d</code>。</li>
+            <li><strong>清理边界</strong>：删除容器不会自动删除镜像，但会中断服务；删除或清理未使用镜像会影响后续回滚能力。</li>
+          </ul>
+        </section>
 
-<section class="card">
-  <h2>失败排查</h2>
-  <ul>
-    <li>Docker 不可用：检查 Socket 是否挂载、Docker daemon 是否运行，以及容器是否有权限读取 Socket。</li>
-    <li>Compose 写回按钮不可用：确认容器确实由 Compose 管理、Compose 文件已挂载、路径一致且可写。</li>
-    <li>镜像检查失败：检查外部网络、代理、Docker Hub 认证和镜像引用；不要把检查失败当作“没有更新”。</li>
-    <li>更新后容器未起来：查看容器日志和 Compose 状态，必要时把 Compose image 改回旧标签并执行 <code>docker compose up -d</code>。</li>
-    <li>UI 不可用时可用 <code>docker ps</code>、<code>docker inspect &lt;容器名&gt;</code>、<code>docker logs --tail 200 &lt;容器名&gt;</code> 读取基础状态。</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h2>备份、回滚与安全</h2>
-  <ul>
-    <li>更新前备份 CineChill/Emby 的配置目录、Compose 文件和关键挂载；不要先清理旧镜像。</li>
-    <li>回滚优先使用上一个已验证镜像标签；Compose 写回产生的 <code>.bak-*</code> 文件可用于恢复原 image 行。</li>
-    <li>删除容器不会自动删除镜像，但会中断服务；删除镜像和清理未使用镜像都可能影响后续回滚。</li>
-    <li>Docker Hub 用户名和 Access Token 只在私有环境保存；不要把 Token 写入 Wiki、Compose 或截图。</li>
-  </ul>
-</section>
-<!-- DETAIL-TROUBLESHOOT-DOCKER-20260814 -->
-<section class="card"><h2>按操作排查：Docker 管理</h2>
-<h3>页面显示未启用或读不到容器</h3><ol><li>确认 Compose 挂载了 <code>/var/run/docker.sock:/var/run/docker.sock</code>，并重新创建 CineChill 容器。</li><li>检查 Socket 权限和容器日志；没有 Socket 时，核心媒体整理不一定受影响，但 Docker 管理功能不可用。</li><li>刷新页面确认能看到当前容器，先不要执行更新或清理。</li></ol>
-<h3>启动、停止、重启或日志操作失败</h3><ol><li>记录容器名和操作时间，去系统运行日志及 <code>docker logs --tail 200 &lt;页面显示的容器名&gt;</code> 查第一条错误。</li><li>确认目标容器名称不是旧服务名，且 Docker daemon 正常；页面操作成功不代表应用已经健康。</li><li>修复后只操作一个测试容器，确认状态和日志恢复后再批量处理。</li></ol>
-<h3>更新镜像后服务异常</h3><ol><li>先确认镜像拉取成功、容器已重建，再检查端口、挂载和环境变量是否仍存在。</li><li>不要立即清理旧镜像；先确认 CineChill、Emby、115 测试和小样本任务均正常。</li><li>Compose 写回失败时检查 Compose 文件挂载和权限，不要手工删掉正在运行的配置文件。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>页面显示 Docker 不可用或读不到容器</h3>
+              <ol>
+                <li>确认 Compose 已挂载 <code>/var/run/docker.sock:/var/run/docker.sock</code>，并已重建 CineChill 容器。</li>
+                <li>检查宿主机 Docker daemon 是否运行、Socket 权限及容器日志（缺少 Socket 仅让 Docker 管理不可用，不一定影响核心媒体整理）。</li>
+                <li>刷新页面确认列出当前容器后，先不要立即执行更新或清理。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>Compose 写回按钮不可用或写回失败</h3>
+              <ol>
+                <li>确认目标容器由 Compose 管理，且 Compose 文件已按容器内完全一致的绝对路径可写挂载。</li>
+                <li>写回失败时排查挂载路径与读写权限，切勿手工删掉正在运行的配置文件。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>启停 / 日志操作失败，或镜像检查失败</h3>
+              <ol>
+                <li>记录容器名与操作时间，核对 <span class="ui-label">系统运行日志</span> 及 <code>docker logs --tail 200 &lt;容器名&gt;</code> 的首条报错；确认目标非旧服务名且 Docker daemon 正常（页面操作成功不代表应用已健康），修复后先用单个测试容器验证。</li>
+                <li>镜像检查失败时排查外网连通性、代理、DockerHub 认证与镜像引用，不要把检查失败当成「没有更新」。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>更新镜像后容器未起或服务异常</h3>
+              <ol>
+                <li>核对镜像已拉取成功、容器已重建，且端口、挂载与环境变量完整保留；管理端不可用时通过 CLI 排查：<code>docker ps</code>、<code>docker inspect &lt;容器名&gt;</code>、<code>docker logs --tail 200 &lt;容器名&gt;</code>。</li>
+                <li>不要立即清理旧镜像；必要时把 Compose 的 <code>image</code> 改回旧标签并执行 <code>docker compose up -d</code>，恢复后再验证 CineChill、Emby、115 测试与小样本任务。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -409,7 +490,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -467,7 +548,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

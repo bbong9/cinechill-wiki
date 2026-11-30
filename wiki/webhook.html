@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版 Webhook 已移入工具箱，用于接收 Emby 等系统事件，并按当前封面引擎预设处理。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：Webhook）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,75 +287,166 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">工具箱 / Webhook</p>
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / Webhook</p>
+          <h1>Webhook</h1>
+          <p class="lead">配置 Emby 等外部系统的事件接收入口、封面处理引擎 / 预设与删除同步。保存后，外部系统可将事件发往 CineChill 的 <code>/api/webhook</code> 接收路由；该地址属于私有服务入口，不应公开暴露。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → Webhook</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">接收路由</span>
+              <div class="doc-meta-value"><code>/api/webhook</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">前置条件</span>
+              <div class="doc-meta-value">可达地址与已安装模板</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">Webhook 页配置 Emby 事件接收地址、封面处理引擎 / 预设和删除同步。保存后，Emby 等外部系统可把事件发到 CineChill 的 <code>/api/webhook</code> 接收路由；地址属于私有服务入口，不应公开。</p>
+        <div class="screenshot-pair" role="group" aria-label="Webhook 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/webhook-light.jpg?v=20260814-original" alt="Webhook 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/webhook-dark.jpg?v=20260814-original" alt="Webhook 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="Webhook 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/webhook-light.jpg?v=20260814-original" alt="Webhook 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/webhook-dark.jpg?v=20260814-original" alt="Webhook 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="setup-flow">
+          <h2>配置与小范围验证</h2>
+          <p>用于将自有 Emby 的媒体新增、删除等事件接入 CineChill，触发通知、真实库同步或封面刷新。开始前需准备 Emby 可访问的 CineChill 地址、HTTPS / 访问控制方案，以及后端模板列表中已有的封面模板：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开配置弹窗并等待模板加载</div>
+              <p>从 <span class="ui-label">工具箱</span> 点击 <span class="ui-label">Webhook</span> 卡片，等待当前配置和后端提供的模板列表加载完成。</p>
+            </li>
+            <li>
+              <div class="step-title">选择处理引擎与对应预设</div>
+              <p>先选择封面处理引擎，再从该引擎下的预设列表挑选模板。切换引擎后，预设列表会按当前引擎重新归一化。</p>
+            </li>
+            <li>
+              <div class="step-title">确认「删除同步」约束说明</div>
+              <p>核对页面关于 <span class="ui-label">删除同步</span> 的提示：当前该开关由后端强制开启，保存时会保持开启，切勿将其当作可关闭的删除保护。</p>
+            </li>
+            <li>
+              <div class="step-title">先停用发测试事件，再保存启用</div>
+              <p>首次配置保持 Webhook 停用，先复制页面生成的 <code>/api/webhook</code> 接收地址填到自有 Emby Webhook 设置并发送一次测试事件，确认链路连通后再点击 <span class="ui-label">保存</span> 并启用。</p>
+            </li>
+            <li>
+              <div class="step-title">单条目验证后再放开自动化</div>
+              <p>启用后产生 1 条可控的媒体新增事件，检查 Webhook 队列与 <span class="ui-label">系统运行日志</span> 确认入队及处理状态；验证封面时仅观察单个媒体库或单个条目，不要直接批量覆盖。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>让自有 Emby 的媒体新增、删除等事件进入 CineChill，触发通知、真实库同步或封面刷新等已有处理。</li>
-        <li>准备可从 Emby 访问的 CineChill 地址、HTTPS / 访问控制方案和已有封面模板；模板由后端的模板列表提供。</li>
-        <li>不要把接收地址直接暴露到公网裸奔；至少使用认证、HTTPS、反向代理访问控制或私网入口。</li>
-      </ul>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>Emby 测试事件与可控新增事件均正常到达 <code>/api/webhook</code>，无 <code>404</code> / <code>502</code> 错误。</li>
+                <li><span class="ui-label">系统运行日志</span> 按 <code>webhook</code> 模块可见收到事件、识别媒体、生成封面及写回 Emby 完整记录。</li>
+                <li>单条目封面、通知或真实库同步结果符合预期，未出现误触批量覆盖。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>将接收地址直接暴露在公网，或在公开 Wiki 贴出真实 Webhook URL、内网域名、签名与事件原文。</li>
+                <li>误以为可以关闭 <span class="ui-label">删除同步</span> 来避免误删；未验证前应保持 Webhook 停用，不要在测试阶段触发删除或批量动作。</li>
+                <li>以为停用即可撤回一切：停用不会撤销已经进入队列的事件，模板删除或升级后也需重新选择预设。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>从“工具箱”点击“Webhook”卡片，打开当前弹窗，等待配置和模板加载。</li>
-        <li>在页面选择处理引擎，再从该引擎的预设列表选择模板；切换引擎后预设会按当前引擎重新归一化。</li>
-        <li>确认页面显示的“删除同步”说明；当前 UI 提示该开关由后端强制开启，保存时会保持开启，不能把它当作可关闭的删除保护。</li>
-        <li>先保持 Webhook 停用，复制页面生成的接收地址到自有 Emby Webhook 配置，完成一次测试事件后再点击保存 / 启用。</li>
-        <li>保存后查看页面状态，再到系统运行日志确认事件是否进入队列和处理。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-reference">
+          <h2>配置字段说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段</th>
+                  <th>作用与行为</th>
+                  <th>注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>启用</td>
+                  <td>控制 Webhook 接收配置是否生效</td>
+                  <td>停用不会撤销已经进入处理队列的事件</td>
+                </tr>
+                <tr>
+                  <td>处理引擎</td>
+                  <td>选择封面处理的布局引擎，选项来自当前模板资源</td>
+                  <td>切换引擎后预设会按新引擎重新归一化</td>
+                </tr>
+                <tr>
+                  <td>预设</td>
+                  <td>当前引擎下实际使用的模板文件</td>
+                  <td>模板被删除或升级后可能需要重新选择</td>
+                </tr>
+                <tr>
+                  <td>接收地址</td>
+                  <td>页面按当前站点 <code>origin</code> 自动拼接 <code>/api/webhook</code></td>
+                  <td>属于私有入口，不要将真实值贴入公开文档</td>
+                </tr>
+                <tr>
+                  <td>删除同步</td>
+                  <td>确保 Emby 删除事件进入后端处理链路</td>
+                  <td>由后端强制开启，保存时会保持开启</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>访问安全边界</span>
+            </div>
+            <p>不要将 <code>/api/webhook</code> 直接裸露到公网；至少应配置认证、HTTPS、反向代理访问控制，或仅通过内网 / 私网地址供自有 Emby 调用。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段解释</h2>
-      <ul>
-        <li><strong>启用：</strong>控制接收配置是否生效；停用不会撤销已经进入队列的事件。</li>
-        <li><strong>处理引擎：</strong>选择封面处理布局 / 引擎；选项来自当前模板资源。</li>
-        <li><strong>预设：</strong>当前引擎下的模板文件；模板删除或升级后可能需要重新选择。</li>
-        <li><strong>接收地址：</strong>页面根据当前站点 origin 拼接 <code>/api/webhook</code>，不要把真实值贴进公开文档。</li>
-        <li><strong>删除同步：</strong>页面提示由后端强制开启，保存时会保持开启，确保 Emby 删除事件进入后端处理链路。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>只选择一个已有模板、保持停用，先复制地址到自有 Emby 并发送一次测试事件。</li>
-        <li>保存 / 启用后，再产生一个可控的媒体新增事件，检查 Webhook 队列和系统日志。</li>
-        <li>如果验证封面，先对单个媒体库或单个条目观察，不要直接批量覆盖。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>事件无记录：</strong>检查 Emby 到接收地址的网络、HTTPS、反向代理和访问控制；再看 CineChill 的 Webhook 队列。</li>
-        <li><strong>模板下拉为空：</strong>先到封面资源配置确认模板存在，再刷新 Webhook 页面。</li>
-        <li><strong>误触发批量处理：</strong>先停用 Webhook，暂停后续自动化，再按队列 / 日志判断已处理范围；已经写入的封面或同步结果要从封面备份 / 媒体库侧恢复。</li>
-        <li>不要在公开 Wiki 发布真实 Webhook URL、内网域名、签名信息或事件原文。</li>
-      </ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-WEBHOOK-20260814 -->
-<section class="card"><h2>按事件链路排查：Webhook</h2>
-<h3>Emby 发送事件但 CineChill 没有记录</h3><ol><li>确认 Emby 配置的 Webhook 地址指向 CineChill 可达的公开/内网入口，并包含正确路径。</li><li>先用一个测试事件，随后在系统日志按 webhook 模块和时间查是否收到请求。</li><li>反向代理返回 404/502 时先修上游路径和端口，再查事件内容。</li></ol>
-<h3>事件收到但封面/同步没有执行</h3><ol><li>检查事件类型、封面引擎、预设和目标媒体库是否匹配。</li><li>日志中区分收到事件、识别媒体、生成封面和写回 Emby 四个阶段。</li><li>先关闭删除同步和批量动作，用一个事件验证成功后再打开。</li></ol>
-<h3>重复触发或删除同步误删</h3><ol><li>暂停 Webhook 或相关自动任务，保留事件时间和媒体 ID。</li><li>检查 Emby 是否重复发送同一事件以及 CineChill 是否有重复任务。</li><li>删除同步属于破坏性动作，未验证前保持关闭。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查与回滚</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>Emby 发送事件但 CineChill 没有记录</h3>
+              <ol>
+                <li>确认 Emby 配置的 Webhook 地址指向 CineChill 可达的内网或受控入口，且完整包含 <code>/api/webhook</code> 路径。</li>
+                <li>排查 Emby 到接收地址之间的网络、HTTPS、反向代理和访问控制；若反代返回 <code>404</code> / <code>502</code>，先修正上游路径和端口再查事件内容。</li>
+                <li>发送一次测试事件后，在 <span class="ui-label">系统运行日志</span> 按 <code>webhook</code> 模块与时间过滤，并核对 CineChill 的 Webhook 队列。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>模板下拉为空，或事件已收到但封面 / 同步未执行</h3>
+              <ol>
+                <li>若模板列表为空，先前往 <span class="ui-label">封面系统 → 资源配置</span> 确认模板存在，再刷新 Webhook 弹窗。</li>
+                <li>核对事件类型、处理引擎、预设模板和目标媒体库是否匹配。</li>
+                <li>在日志中依次排查「收到事件 → 识别媒体 → 生成封面 → 写回 Emby」四个阶段，单事件验证通过后再放开批量自动化。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>重复触发、误触发批量处理或删除同步误删</h3>
+              <ol>
+                <li>立即停用 Webhook 并暂停相关自动任务，保留事件时间和媒体 ID 以便定位范围。</li>
+                <li>检查 Emby 是否重复发送了同一事件，以及 CineChill 侧是否同时存在重复任务。</li>
+                <li>删除同步属于破坏性动作，未完整验证前切勿贸然启用；已经写入的封面或媒体库同步改动，需依据队列和日志核定范围后从 <span class="ui-label">封面备份</span> 或媒体库侧恢复。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -376,7 +471,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -434,7 +529,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

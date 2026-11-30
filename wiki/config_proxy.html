@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版代理配置已移入工具箱，用于维护后端外部请求代理和网络连通性测试。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,89 +275,177 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：代理配置）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">工具箱 / 代理配置</p>
-<div class="screenshot-pair" role="group" aria-label="代理配置 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/config_proxy-light.jpg?v=20260814-original" alt="代理配置 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/config_proxy-dark.jpg?v=20260814-original" alt="代理配置 页面截图">
-      </figure>
-    </div>
-<h1>代理配置</h1>
-<p class="lead">本页对应“工具箱”里的“代理配置”弹窗，配置 CineChill 后端的全局外部请求代理，并用真实的外部探测请求验证代理是否可用。它不是浏览器代理，也不是公开的网络绕行服务。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / 代理配置</p>
+          <h1>代理配置</h1>
+          <p class="lead">配置 CineChill 后端的全局外部请求代理（写入 <code>proxy_url</code>），并用真实外部探测请求验证连通性与后端耗时。本配置仅作用于后端请求，不是浏览器代理，也不是公开的网络绕行服务。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → 代理配置</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">支持协议</span>
+              <div class="doc-meta-value"><code>http/https</code> · <code>socks4/5/5h</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">生效范围</span>
+              <div class="doc-meta-value">后端全局外部请求</div>
+            </div>
+          </div>
+        </header>
 
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>TMDB、图片源、豆瓣、Docker Hub 等外部请求在当前服务器网络中不可用或不稳定时使用。</li>
-    <li>准备一个从 CineChill 运行环境可访问的代理地址；支持 <code>http</code>、<code>https</code>、<code>socks4</code>、<code>socks5</code>、<code>socks5h</code> 方案。</li>
-    <li>代理地址应包含协议和主机；如果代理需要认证，凭据只保存在私有配置中。</li>
-  </ul>
-</section>
+        <div class="screenshot-pair" role="group" aria-label="代理配置 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_proxy-light.jpg?v=20260814-original" alt="代理配置 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_proxy-dark.jpg?v=20260814-original" alt="代理配置 深色界面截图">
+          </figure>
+        </div>
 
-<section class="card">
-  <h2>逐步操作</h2>
-  <ol>
-    <li>打开“工具箱”，点击“代理配置”卡片，进入截图所示的弹窗。</li>
-    <li>填写“网络代理地址”，格式按页面占位符使用，例如 <code>http://host:port</code> 或 <code>socks5://host:port</code>。</li>
-    <li>先点击弹窗中的“测试连接”。后端会访问固定的外部探测目标，并返回连接状态、HTTP 状态和耗时。</li>
-    <li>确认结果后点击“保存”。保存只更新代理配置，不覆盖 TMDB、通知或日志字段。</li>
-    <li>回 TMDB、Docker 管理或发现页面重新执行实际业务验证。</li>
-  </ol>
-</section>
+        <section class="doc-section is-first" id="setup-flow">
+          <h2>配置与连通性验证</h2>
+          <p>当服务器直连 TMDB、图片源、豆瓣或 Docker Hub 不可用或不稳定时使用。开始前准备一个从 CineChill 运行环境可达的代理地址，地址须包含协议和主机（支持 <code>http</code>、<code>https</code>、<code>socks4</code>、<code>socks5</code>、<code>socks5h</code>；如需认证，凭据只保存在私有配置中）：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开代理配置弹窗</div>
+              <p>进入 <span class="ui-label">工具箱</span>，点击 <span class="ui-label">代理配置</span> 卡片打开配置窗口。</p>
+            </li>
+            <li>
+              <div class="step-title">填写完整格式的网络代理地址</div>
+              <p>在 <span class="ui-label">网络代理地址</span> 按页面占位符格式填写协议、主机与端口，例如 <code>http://host:port</code> 或 <code>socks5://host:port</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">先点击「测试连接」观察探测结果</div>
+              <p>点击 <span class="ui-label">测试连接</span> 后，后端会访问固定外部探测目标并返回连接状态、HTTP 状态码与耗时。</p>
+            </li>
+            <li>
+              <div class="step-title">确认连通后保存配置</div>
+              <p>结果确认无误后点击 <span class="ui-label">保存</span>。保存仅更新 <code>proxy_url</code> 并立即刷新后端运行时配置，不会覆盖 TMDB、通知或日志字段。</p>
+            </li>
+            <li>
+              <div class="step-title">回到真实业务与系统健康复测</div>
+              <p>前往 TMDB、Docker 管理或发现推荐执行一次小范围业务验证，并在 <span class="ui-label">系统健康</span> 中分别检测 TMDB、Docker Registry 或原失败目标。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>字段含义与边界</h2>
-  <ul>
-    <li><strong>网络代理地址：</strong>写入全局设置中的 <code>proxy_url</code>，后端外部请求按各服务实现读取。</li>
-    <li><strong>测试结果：</strong>只说明代理能否访问探测目标；成功不保证每个第三方域名都可用。</li>
-    <li><strong>延迟：</strong>从 CineChill 后端发起请求的耗时，不是浏览器到代理的延迟。</li>
-    <li>企业微信卡片还可以填写自己的渠道代理；不要把渠道专用代理和本页全局代理混为一谈。</li>
-  </ul>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>弹窗测试返回「连接成功」，并给出正常 HTTP 状态码和后端请求耗时。</li>
+                <li>回到 TMDB 配置或业务页面执行小范围识别能够正常返回数据。</li>
+                <li><span class="ui-label">系统健康</span> 网络检测中，此前失败的实际目标恢复可达。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>把浏览器 PAC 地址、订阅链接或普通网页 URL 当成代理地址填写。</li>
+                <li>把浏览器本地代理设置当成后端代理，或把企业微信卡片的渠道专用代理与本页全局代理混为一谈。</li>
+                <li>以为弹窗测通就代表所有第三方域名均可用，或在公开 Wiki、Issue、截图或日志中泄露带认证信息的代理 URL。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>首次验证</h2>
-  <ol>
-    <li>页面测试结果显示“连接成功”。</li>
-    <li>回到 TMDB 配置相关页面，执行一次小范围识别。</li>
-    <li>在系统健康中分别检测 TMDB、Docker Registry 或其他实际失败目标。</li>
-    <li>如果只有某个服务失败，按目标域名和服务自身配置继续排查。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="fields-and-rollback">
+          <h2>字段边界、备份与回滚</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 指标</th>
+                  <th>含义说明</th>
+                  <th>生效边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>网络代理地址</td>
+                  <td>写入全局设置中的 <code>proxy_url</code></td>
+                  <td>后端外部请求按各服务实现读取；支持 <code>http</code> / <code>https</code> / <code>socks4</code> / <code>socks5</code> / <code>socks5h</code></td>
+                </tr>
+                <tr>
+                  <td>测试结果</td>
+                  <td>后端访问固定外部探测目标的连通结果</td>
+                  <td>成功仅证明探测目标可达，不保证每个第三方域名都放行</td>
+                </tr>
+                <tr>
+                  <td>延迟</td>
+                  <td>从 CineChill 后端发起探测请求的往返耗时</td>
+                  <td>不是浏览器到代理服务器的延迟</td>
+                </tr>
+                <tr>
+                  <td>渠道专用代理</td>
+                  <td>企业微信通知卡片可单独填写的渠道代理</td>
+                  <td>与本页全局代理相互独立，排查通知时需区分</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>备份与直连回滚</span>
+            </div>
+            <p>修改前请先备份持久化全局配置；若代理 URL 包含用户名或密码，备份文件必须保持私有。回滚时恢复上一份代理配置并重测；如果代理故障，直接清空代理字段并保存即可切回直连模式。</p>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>失败排查</h2>
-  <ul>
-    <li>提示格式无效：补全协议、主机和端口；不要把浏览器 PAC 地址、订阅地址或普通网页 URL 当作代理地址。</li>
-    <li>连接超时/拒绝：从 CineChill 容器内部确认代理主机可达、端口开放、认证有效。</li>
-    <li>代理测试成功但 TMDB 失败：检查目标是否被代理策略拦截，并检测具体 TMDB API/图片目标。</li>
-    <li>保存后仍像直连：确认保存成功并刷新页面；后端保存会立即刷新全局运行时配置。</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h2>备份与回滚</h2>
-  <ul>
-    <li>修改前备份持久化全局配置；代理 URL 可能包含用户名或密码，备份必须保持私有。</li>
-    <li>回滚时恢复上一份代理配置并重新测试；如果代理故障，清空代理字段可回到直连模式。</li>
-    <li>不要在公开 Wiki、Issue、截图或日志中泄露带认证信息的代理 URL。</li>
-  </ul>
-</section>
-<!-- DETAIL-TROUBLESHOOT-PROXY-20260814 -->
-<section class="card"><h2>按目标结果排查：代理配置</h2>
-<h3>代理保存成功但外部请求仍失败</h3><ol><li>保存后回 TMDB、RSS 或网络检测执行真实目标测试；代理弹窗成功不代表每个目标都允许访问。</li><li>检查代理地址、端口、协议和容器可达性；不要把浏览器代理设置当成后端代理。</li><li>如果内网 Emby/MoviePilot 变慢或失败，检查 NO_PROXY/绕过规则和地址格式。</li></ol>
-<h3>只有某一个目标失败</h3><ol><li>先看系统健康中的目标主机、HTTP 状态和延迟，区分目标服务故障与全局代理故障。</li><li>只修改一个目标的绕过或代理规则，再重新检测；不要直接关闭全局代理。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>提示格式无效</h3>
+              <ol>
+                <li>补齐完整协议、主机与端口（如 <code>http://host:port</code> 或 <code>socks5://host:port</code>）。</li>
+                <li>切勿把浏览器 PAC 地址、订阅地址或普通网页 URL 当作后端代理地址。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>连接超时、拒绝连接，或保存后仍像直连</h3>
+              <ol>
+                <li>从 CineChill 容器内部核实代理主机可达、端口开放且认证凭据有效，不要以浏览器代理表现代替容器网络验证。</li>
+                <li>确认已点击 <span class="ui-label">保存</span> 并刷新页面；后端保存会立即刷新全局运行时配置。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>代理保存且测试成功，但某个外部目标仍失败</h3>
+              <ol>
+                <li>前往 <span class="ui-label">系统健康</span> 查看失败目标的主机、HTTP 状态与延迟，区分目标服务故障、代理策略拦截与全局代理故障。</li>
+                <li>例如 TMDB 失败时，分别检测 TMDB API 与图片域名目标；仅针对该目标调整代理或绕过规则后重测，不要直接关闭全局代理。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>配置代理后内网 Emby / MoviePilot 变慢或访问失败</h3>
+              <ol>
+                <li>检查 <code>NO_PROXY</code> / 代理绕过规则和内网地址格式，确保本机与局域网服务不经过外部代理转发。</li>
+                <li>调整绕过规则后分别复测内网服务与外网目标，确认两侧均恢复正常。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -382,7 +470,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -440,7 +528,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

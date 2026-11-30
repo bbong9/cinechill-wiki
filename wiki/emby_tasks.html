@@ -6,7 +6,7 @@
   <title>Emby 任务中心 | CineChill Wiki</title>
   <meta name="description" content="新版 Emby 任务中心用于查看 Emby 计划任务、运行动态和任务分类，支持刷新与暂停轮询。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：Emby 任务中心）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,67 +286,152 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-    <p class="eyebrow">控制台 / Emby 任务中心</p>
+        <header class="doc-header">
+          <p class="eyebrow">系统配置 / Emby 任务中心</p>
+          <h1>Emby 任务中心</h1>
+          <p class="lead">在 CineChill 内直接查看并管理主 Emby 的计划任务（Scheduled Tasks）、运行动态与触发器计划，用于媒体整理后核验 Emby 扫描、维护与同步是否正常执行。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value">左侧独立入口 <span class="ui-label">Emby 任务中心</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">导航位置</span>
+              <div class="doc-meta-value">位于「真实库」之后，与系统配置并列</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">结果权威</span>
+              <div class="doc-meta-value">最终以 Emby 原后台为准</div>
+            </div>
+          </div>
+        </header>
 
-    <h1>Emby 任务中心</h1>
+        <div class="screenshot-pair" role="group" aria-label="Emby 任务中心 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/emby_tasks-light.jpg?v=20260814-original" alt="Emby 任务中心 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/emby_tasks-dark.jpg?v=20260814-original" alt="Emby 任务中心 深色界面截图">
+          </figure>
+        </div>
 
-    <p class="lead">新版 Emby 任务中心用于查看 Emby 计划任务、运行动态和任务分类，支持刷新与暂停轮询。</p>
+        <section class="doc-section is-first" id="usage-order">
+          <h2>查看、触发与计划配置顺序</h2>
+          <p>适用于媒体整理完成后确认 Emby 是否已开始扫描、观察后台正在执行的 Emby 任务，或排查媒体库更新慢与任务堆积。</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">刷新状态并先看运行动态</div>
+              <p>从左侧导航栏直接进入 <span class="ui-label">Emby 任务中心</span>。页面会定期静默轮询，也可点击 <span class="ui-label">刷新</span> 手动拉取或按需暂停轮询；先在顶部 <span class="ui-label">运行动态</span> 查看当前是否有正在执行的任务。</p>
+            </li>
+            <li>
+              <div class="step-title">按任务分类定位目标任务</div>
+              <p>按媒体库扫描、日常维护、字幕、同步等分类展开任务列表，核对目标任务的当前状态、上次运行时间与错误摘要。</p>
+            </li>
+            <li>
+              <div class="step-title">确认无同类任务后再运行或停止</div>
+              <p>点击 <span class="ui-label">运行</span> 前先确认没有同类任务正在执行，避免重复扫描或资源竞争；需中止时点击 <span class="ui-label">停止</span>，但已写入 Emby 的结果不一定自动回滚。</p>
+            </li>
+            <li>
+              <div class="step-title">按需维护任务触发器计划</div>
+              <p>打开计划 / 触发器入口，按需配置「每天」「每周」「按间隔」或「服务器启动时」四类触发器并保存。其中「每周」必须选择星期，「按间隔」的小时数必须大于 <code>0</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">复核计划保存与 Emby 实际可见性</div>
+              <p>保存后重新打开计划弹窗确认触发器仍存在；整理完成后除了核对最近运行时间，还应回到 Emby 原后台与 <span class="ui-label">系统运行日志</span> 确认媒体已扫描可见且可播放。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>最后更新时间正常刷新，各任务分类数量准确显示。</li>
+                <li>点击 <span class="ui-label">运行</span> 后任务进入运行中并更新最近运行时间；停止后回到明确终止状态。</li>
+                <li>触发器保存后重开仍存在，Emby 后台扫描完成且媒体正常可播。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>页面已显示任务运行中仍反复点击 <span class="ui-label">运行</span>，引发任务堆积与重复扫描。</li>
+                <li>修改触发器前未记录原计划，误存空触发器导致任务失去定时计划。</li>
+                <li>任务中心显示完成但媒体仍不可见，未进一步核查 Emby 媒体库路径、扫描范围与系统日志。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <div class="screenshot-pair" role="group" aria-label="Emby 任务中心 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/emby_tasks-light.jpg?v=20260814-original" alt="Emby 任务中心 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/emby_tasks-dark.jpg?v=20260814-original" alt="Emby 任务中心 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section" id="panel-areas">
+          <h2>页面区域说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>页面区域</th>
+                  <th>展示内容与交互能力</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>运行动态</td>
+                  <td>优先展示当前正在执行的 Emby 任务与实时状态</td>
+                </tr>
+                <tr>
+                  <td>任务列表</td>
+                  <td>按媒体库扫描、日常维护、字幕、同步等类型归类计数，展示状态、上次运行时间与错误摘要</td>
+                </tr>
+                <tr>
+                  <td>触发器编辑</td>
+                  <td>维护每天、每周（必选星期）、按间隔（小时数 <code>&gt; 0</code>）、服务器启动时四类计划</td>
+                </tr>
+                <tr>
+                  <td>刷新与轮询</td>
+                  <td>支持点击 <span class="ui-label">刷新</span> 手动拉取最新状态，页面后台同时支持自动静默轮询与暂停控制</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
+        <section class="doc-section" id="boundaries">
+          <h2>边界与使用注意</h2>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>以 Emby 原后台状态为准</span>
+            </div>
+            <p>CineChill 仅读取并辅助管理主 Emby 的 <code>Scheduled Tasks</code>，不会读取其他 Emby 实例的任务；关键执行结果仍以 Emby 后台为准。媒体库扫描慢通常与 Emby 自身、磁盘和网络有关，排查时应先查看日志中的任务 ID 与错误摘要。</p>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-emby_tasks">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>Emby 任务中心：实际操作指南</h2></div>
-  <p class="action-guide-summary">Emby 任务中心用于确认 Emby 是否真正执行扫描、维护和同步。整理完成后先看这里，再到 Emby 原后台确认最终状态。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>进入任务中心点击刷新，等待运行动态和任务分类加载。</li><li>先看是否有同类任务正在运行，再按媒体库扫描、维护、字幕、同步等分类打开目标任务。</li><li>手动运行前确认没有同类任务；需要停止时点击停止，并记住已写入的结果不会自动回滚。</li><li>配置计划时选择每天、每周、按间隔或服务器启动触发器；每周必须选择星期，按间隔小时数必须大于 0。</li><li>保存后重新打开计划确认触发器仍存在，整理后核对最近运行时间和 Emby 实际媒体可见性。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>任务进入运行中并更新最近运行时间，完成后状态明确。</li><li>触发器保存后仍存在，Emby 后台扫描完成且媒体能播放。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>页面显示运行中就再次点击运行，造成任务堆积；先看运行动态。</li><li>任务中心完成但媒体仍不可见；检查 Emby 库路径、扫描范围和系统日志。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>新版入口</h2>
-      <p>左侧导航栏直接点击“Emby 任务中心”。它是控制台中的独立入口，位于“真实库”之后，与“系统配置”分组并列。</p>
-    </section>
-
-    <section class="card">
-      <h2>这页是干什么的</h2>
-      <p>在 CineChill 内查看 Emby 任务状态，辅助判断媒体库扫描、维护和同步是否正常。</p><h3>什么时候打开它</h3><ul><li>整理完成后需要确认 Emby 是否扫描。</li><li>Emby 正在后台执行任务，想观察状态。</li><li>排查媒体库更新慢或任务堆积。</li></ul>
-    </section>
-
-    <section class="card">
-      <h2>小白第一次怎么用</h2>
-      <ol><li>进入 Emby 任务中心；页面会定期静默刷新，也可以点击刷新。</li><li>先看运行动态是否有正在执行的任务，再按任务分类查看媒体库扫描、日常维护、字幕、同步等。</li><li>点击任务的“运行”前确认没有同类任务正在运行；需要终止时点击“停止”，但已写入的 Emby 结果不一定能自动回滚。</li><li>打开计划/触发器入口，按需添加每天、每周、按间隔或服务器启动时触发器，再保存。</li><li>任务仍异常时回 Emby 原后台和 CineChill 系统运行日志核对，不要只看页面状态。</li></ol>
-    </section>
-
-    <section class="card">
-      <h2>页面区域怎么看</h2>
-      <ul><li>运行动态：优先显示正在执行的 Emby 任务。</li><li>任务列表：按类型归类任务数量，并展示状态、上次运行和错误摘要。</li><li>触发器编辑：维护每天、每周、按间隔、服务器启动时四类计划；每周还要选择星期。</li><li>刷新：手动拉取最新任务状态；页面后台也会自动轮询。</li></ul>
-    </section>
-
-    <section class="card">
-      <h2>验证方式</h2>
-      <ol><li>最后更新时间更新，任务分类数量正常显示。</li><li>点击“运行”后任务进入运行中，完成后状态和最近运行时间改变。</li><li>保存触发器后重新打开计划弹窗，确认计划仍存在；按间隔触发器的小时数必须大于 0。</li><li>停止任务后状态回到停止/取消或其他明确结果，必要时到 Emby 后台确认实际状态。</li></ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题和风险</h2>
-      <ul><li>CineChill 读取并辅助管理 Emby Scheduled Tasks，关键执行结果仍以 Emby 后台为准。</li><li>任务过多时不要频繁点击运行；同类任务可能造成重复扫描或资源竞争。</li><li>保存空触发器可能让任务失去计划，修改前先记录原计划。</li><li>媒体库扫描慢通常与 Emby、磁盘和网络有关；先看日志中的任务 ID 和错误摘要。</li></ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-EMBY-TASKS-20260814 -->
-<section class="card"><h2>按任务状态排查：Emby 任务中心</h2>
-<h3>任务列表为空或状态不刷新</h3><ol><li>先刷新并确认服务器配置中的 Emby API 测试成功。</li><li>确认页面连接的是当前主 Emby；CineChill 的任务中心不会读取另一个 Emby 实例的任务。</li><li>轮询暂停时手动刷新一次，记录更新时间再判断是否真的卡住。</li></ol>
-<h3>任务失败或长时间运行</h3><ol><li>打开任务详情记录任务名、开始时间和错误；区分 Emby 自身任务失败与 CineChill 触发失败。</li><li>先在 Emby 后台确认媒体库路径和权限，再回 CineChill 检查目标文件是否存在。</li><li>修复后只运行对应任务验证，不要同时重启所有 Emby 任务。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>任务列表为空或状态不刷新</h3>
+              <ol>
+                <li>先点击 <span class="ui-label">刷新</span>，并回到 <span class="ui-label">服务器配置</span> 确认主 Emby API 测试通过。</li>
+                <li>核对当前连接的是主 Emby 实例，任务中心不会读取另一个 Emby 服务器的数据。</li>
+                <li>若此前暂停了轮询，手动刷新一次并记录最后更新时间，再判断是否真正卡住。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>任务失败或长时间处于运行中</h3>
+              <ol>
+                <li>打开任务详情记录任务名、任务 ID、开始时间与错误摘要，区分 Emby 自身任务失败与 CineChill 触发失败。</li>
+                <li>先在 Emby 后台确认媒体库路径与读取权限，再回 CineChill 检查目标文件是否存在。</li>
+                <li>修复后仅单独运行对应的目标任务验证，不要同时重启或触发所有 Emby 任务。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -367,7 +456,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -425,7 +514,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

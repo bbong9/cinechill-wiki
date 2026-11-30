@@ -6,7 +6,7 @@
   <title>真实库 | CineChill Wiki</title>
   <meta name="description" content="新版真实库用于管理订阅任务，把自用订阅规则转换成可跟踪、可预览、可整理的任务来源。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：真实库）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,128 +286,179 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">控制台 / 真实库</p>
+        <header class="doc-header">
+          <p class="eyebrow">发现与统计 / 真实库</p>
+          <h1>真实库</h1>
+          <p class="lead">管理自有合法授权媒体的周期性 RSS 订阅任务，支持内置榜单生成或自定义 RSS 地址、预览解析与 TMDB 匹配、Cron 调度、手动运行及缺失同步至 MoviePilot。真实库只负责解析并发现缺失，不替代 MoviePilot 下载或 CineChill 整理入库。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">发现与统计 → 真实库</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">调度方式</span>
+              <div class="doc-meta-value"><code>Cron</code> 定时 + 手动运行</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">前置依赖</span>
+              <div class="doc-meta-value">115、Emby、MoviePilot（可选）</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">“真实库 RSS”是订阅任务管理页：可以生成或填写 RSS 地址、预览解析结果、保存 Cron 任务、手动运行、启停和删除。运行结果会记录解析数量、TMDB 匹配、待处理条目、硬链接和上次同步时间。</p>
+        <div class="screenshot-pair" role="group" aria-label="真实库 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/rss-light.jpg?v=20260814-original" alt="真实库 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/rss-dark.jpg?v=20260814-original" alt="真实库 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="真实库 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/rss-light.jpg?v=20260814-original" alt="真实库 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/rss-dark.jpg?v=20260814-original" alt="真实库 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="rss-steps">
+          <h2>推荐操作顺序</h2>
+          <p>创建前请确认 115、Emby 及可选的 MoviePilot 已测试连通，并准备可访问的自有 RSS 地址或页面提供的内置榜单（RSS 可预览不代表后续下载或入库必然成功）：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">新建订阅并生成或填写 RSS 地址</div>
+              <p>进入 <span class="ui-label">真实库</span> 点击 <span class="ui-label">添加订阅</span> 并填写订阅名称。使用 <span class="ui-label">生成来源 / 内置榜单</span> 时按后端实际返回的字段填写后点击 <span class="ui-label">生成并填入</span>（不要照旧教程猜写不存在的参数），也可在地址框每行填写一个 RSS 地址。</p>
+            </li>
+            <li>
+              <div class="step-title">先预览解析并核对 TMDB 匹配</div>
+              <p>点击 <span class="ui-label">预览</span>，检查解析条目数、展示数量以及标题、年份、类型与 <code class="nowrap">TMDB ID</code> 匹配结果；若预览报「部分源失败」，请勿直接保存为高频任务。</p>
+            </li>
+            <li>
+              <div class="step-title">设定媒体类型与低频 Cron 表达式</div>
+              <p>选择 <span class="ui-label">电影</span> 或 <span class="ui-label">电视剧</span> 并设置契合本机负载的低频 <code>Cron</code>。<strong>已有 RSS 地址时内容类型会锁定</strong>；如需切换类型，必须先清空地址或新建任务。</p>
+            </li>
+            <li>
+              <div class="step-title">先关闭 MP 同步，保存后手动运行验证</div>
+              <p>首次仅配置 1 个 RSS 地址并保持关闭 <span class="ui-label">同步真实库缺失到 MP</span>，点击 <span class="ui-label">保存</span> 后在任务卡片执行 <span class="ui-label">运行</span>。页面自动轮询刷新最长约 <code>5</code> 分钟；轮询超时仅代表页面停止等待，不代表后台任务停止，可稍后重进页面或到 <span class="ui-label">系统运行日志</span> 确认状态。</p>
+            </li>
+            <li>
+              <div class="step-title">指标确认正常后再按需开启缺失同步</div>
+              <p>确认任务卡片的上次同步时间、解析进度、待处理与硬链接数变化合理后，再增加地址、调整周期或开启 <span class="ui-label">同步真实库缺失到 MP</span>（会将缺失、缺集与连载未完结条目同步为 MoviePilot 订阅），随后回 <span class="ui-label">订阅系统</span> 核对记录并按主流程跟进下载与整理。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>预览正常解析出条目且 TMDB 匹配不为 <code>0</code>，任务卡片显示上次运行与下一次运行时间。</li>
+                <li>手动运行后，上次同步时间、解析进度与硬链接数产生合理更新。</li>
+                <li>开启同步 MP 后，<span class="ui-label">订阅系统</span> 出现对应订阅记录且无重复创建。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>RSS 解析为 <code>0</code> 或部分源失败就急着开启 <span class="ui-label">同步真实库缺失到 MP</span>，应先修地址、类型与代理。</li>
+                <li>把真实库的「已同步」当成下载或入库完成，忽略 MoviePilot、<span class="ui-label">整理记录</span> 与 Emby 核对。</li>
+                <li>删除任务时未确认弹窗选项，误把硬链接文件和 Emby 媒体库一起删除。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-rss">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>真实库：实际操作指南</h2></div>
-  <p class="action-guide-summary">真实库 RSS 的完整链路是“添加订阅 → 生成/填写地址 → 预览解析 → 保存 Cron → 手动运行 → 查看指标 → 再决定是否同步 MP”。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>进入真实库点击添加订阅，填写订阅名称，选择生成来源或直接逐行填写 RSS 地址。</li><li>使用内置榜单时按页面出现的字段生成并填入；不要照旧教程添加不存在的参数。</li><li>先预览 RSS，确认解析条目、展示数量和 TMDB 匹配，再选择电影/电视剧和 Cron。</li><li>首次关闭“同步真实库缺失到 MP”，保存后点击手动运行，观察解析数量、匹配数量和待处理数量。</li><li>单条结果确认无误后再启用同步 MP；运行超时只代表页面停止轮询，要到系统日志确认后台是否仍在执行。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>预览能解析条目，TMDB 匹配不是 0；任务卡片显示上次运行和下一次运行时间。</li><li>同步 MP 后订阅系统出现对应记录，没有重复创建。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>RSS 解析为 0 就打开同步 MP；先修地址、类型和代理。</li><li>把真实库 RSS 的“已同步”当成下载/入库完成；后续还要看 MoviePilot、整理记录和 Emby。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>为自有合法授权媒体建立周期性 RSS 订阅，并把结果交给后续媒体库整理。</li>
-        <li>准备一个可访问的 RSS 地址，或使用页面提供的“生成来源 / 内置榜单”。内置榜单的字段由后端返回，不要猜写不存在的参数。</li>
-        <li>先确认 115、Emby 和可选的 MoviePilot 连接正常；RSS 本身可预览，不代表后续下载或入库一定成功。</li>
-      </ul>
-    </section>
+        <section class="doc-section" id="rss-metrics">
+          <h2>字段与任务指标说明</h2>
+          <p>任务卡片支持 <span class="ui-label">运行</span>、<span class="ui-label">启用 / 停用</span>、<span class="ui-label">编辑</span> 与 <span class="ui-label">删除</span>。核对运行结果时请勿混淆以下指标：</p>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 指标</th>
+                  <th>准确含义</th>
+                  <th>核对与注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RSS 地址</td>
+                  <td>支持多行填写或通过内置榜单生成</td>
+                  <td>预览展示可识别的标题、年份、类型与 <code class="nowrap">TMDB ID</code></td>
+                </tr>
+                <tr>
+                  <td>Cron</td>
+                  <td>控制后台定时抓取与同步周期</td>
+                  <td>按本机负载设置，避免高频抓取触发限流</td>
+                </tr>
+                <tr>
+                  <td>榜单数量</td>
+                  <td>最近一次运行从 RSS 读取到的解析条目总数</td>
+                  <td>为 <code>0</code> 时先排查源地址、网络与 XML 格式</td>
+                </tr>
+                <tr>
+                  <td>解析进度</td>
+                  <td><code>TMDB 已匹配 / 总条目</code>，表示找到媒体身份的数量比例</td>
+                  <td>结合单条详情核对标题与年份是否识别准确</td>
+                </tr>
+                <tr>
+                  <td>待处理</td>
+                  <td>尚未完成识别或后续处理的条目数量</td>
+                  <td><strong>不等于</strong>下载失败数量</td>
+                </tr>
+                <tr>
+                  <td>硬链接数</td>
+                  <td>最近一次任务运行产生或记录的硬链接数量</td>
+                  <td><strong>不等于</strong>媒体库文件总数</td>
+                </tr>
+                <tr>
+                  <td>同步 MP</td>
+                  <td>开启后将缺失、缺集及连载未完结条目同步为 MP 订阅</td>
+                  <td>关闭仅停止后续同步，<strong>不会</strong>自动删除已存在的 MP 订阅记录</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-    <section class="card">
-      <h2>按页面顺序操作</h2>
-      <ol>
-        <li>从左侧控制台直接进入“真实库”，点击“添加订阅”。</li>
-        <li>填写“订阅名称”，再选择“生成来源”。选择内置榜单后，按页面出现的字段填写并点击“生成并填入”；也可以直接在 RSS 地址框中每行填写一个地址。</li>
-        <li>检查 RSS 地址预览内容，确认解析条目、展示数量和 TMDB 匹配信息基本符合预期。</li>
-        <li>填写“Cron 表达式”，选择“电影”或“电视剧”。已有 RSS 地址时，内容类型会锁定；需要切换类型，先清空地址或新建任务。</li>
-        <li>仅在确实需要时打开“同步真实库缺失到 MP”。它会把缺失、缺集和连载未完结条目同步为 MoviePilot 订阅，先用少量任务验证。</li>
-        <li>点击“保存”。任务卡片出现后，可按需“运行、启用 / 停用、编辑、删除”。手动运行后页面会自动刷新运行结果，最长等待窗口约为 5 分钟；超时只代表页面停止轮询，不代表后台一定停止。</li>
-      </ol>
-    </section>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>删除任务与误开同步的安全提醒</span>
+            </div>
+            <p><strong>删除前务必核对范围</strong>：删除任务时会询问是否同时删除硬链接文件和 Emby 媒体库。不确定时请优先选择 <span class="ui-label">只删订阅</span> 或先 <span class="ui-label">停用</span> 任务，保留现有文件与备份；切勿把任务指向成品库后直接执行破坏性删除。</p>
+            <p><strong>误开 MP 同步回滚</strong>：先停用当前 RSS 任务，再到 MoviePilot / <span class="ui-label">订阅系统</span> 核对并取消不需要的订阅。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段与任务指标</h2>
-      <ul>
-        <li><strong>RSS 地址：</strong>支持多行地址；任务会把地址解析成条目，预览区展示可识别的标题、年份、类型和 TMDB ID。</li>
-        <li><strong>Cron：</strong>控制后台调度周期。保存前先确认表达式适合本机负载，避免高频请求。</li>
-        <li><strong>榜单数量：</strong>最近一次任务解析到的 RSS 条目数；<strong>解析进度</strong>是 TMDB 已匹配 / 总条目。</li>
-        <li><strong>待处理：</strong>尚未完成识别的条目数量；不是“下载失败”数量。</li>
-        <li><strong>硬链接数：</strong>最近运行中产生或记录的硬链接数量；它不是文件总数。</li>
-        <li><strong>同步 MP：</strong>打开后会把真实库缺失同步到 MP；关闭只影响后续同步，不会自动删除已存在的 MP 记录。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>只配置一个 RSS 地址、一个低频 Cron，并关闭“同步真实库缺失到 MP”。</li>
-        <li>先点“预览”，核对条目数量和标题；预览报“部分源失败”时，不要直接保存成高频任务。</li>
-        <li>保存后手动“运行”，确认任务卡片的上次同步、解析进度和硬链接数发生合理变化。</li>
-        <li>确认无误后，再增加地址、打开缺失同步或调整周期。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>预览无条目：</strong>检查地址可达性、源格式和字段；先换一个已确认可用的自有源，不要凭空修改 URL。</li>
-        <li><strong>运行后一直没有变化：</strong>查看任务卡片和系统运行日志；页面轮询超时后重新进入页面读取后台状态。</li>
-        <li><strong>删除任务：</strong>删除时会询问是否同时删除硬链接文件和 Emby 媒体库；选择“只删订阅”可保留文件和媒体库，选择前必须确认。</li>
-        <li><strong>误开 MP 同步：</strong>先停用任务，再到 MoviePilot 订阅管理核对并取消不需要的订阅。</li>
-        <li>不要把 RSS 任务指向成品库后直接开启破坏性删除；先保留现有文件和备份，再调整任务。</li>
-      </ul>
-    </section>
-<!-- FLOW-RSS-20260814 -->
-<section class="card">
-  <h2>真实库 RSS 如何接到订阅和下载</h2>
-  <p>真实库 RSS 负责定时读取条目并判断缺失；它可以选择把缺失条目同步给 MoviePilot，但不会代替 MoviePilot 下载，也不会代替 CineChill 整理入库。</p>
-  <ol>
-    <li>先确认 Emby、115 和 MoviePilot 已测试成功。</li>
-    <li>添加一个 RSS 地址或使用页面提供的生成来源，先点击预览核对标题、年份、类型和 TMDB 匹配。</li>
-    <li>第一次关闭“同步真实库缺失到 MP”，保存低频任务并手动运行。</li>
-    <li>确认预览、解析进度和任务状态正常后，再开启缺失同步。</li>
-    <li>同步到 MP 后，回订阅系统确认订阅记录；后续下载、硬链接和整理按主流程继续。</li>
-  </ol>
-  <h3>指标不要混淆</h3>
-  <ul>
-    <li><strong>解析数量：</strong>RSS 读到了多少条目。</li>
-    <li><strong>TMDB 匹配：</strong>有多少条目找到了媒体身份。</li>
-    <li><strong>待处理：</strong>还没有完成识别或后续处理的条目，不等于下载失败。</li>
-    <li><strong>硬链接数：</strong>最近任务记录到的硬链接数量，不等于媒体库文件总数。</li>
-  </ul>
-  <p><strong>删除前注意：</strong>任务删除可能询问是否连硬链接和 Emby 媒体一起删除；第一次选择只删订阅或停用任务，先保留文件。</p>
-</section>
-
-
-<!-- DETAIL-TROUBLESHOOT-RSS-20260814 -->
-<section class="card">
-  <h2>按指标排查：真实库 RSS</h2>
-  <h3>RSS 抓取失败或解析数量为 0</h3>
-  <ol>
-    <li>先点击页面预览，记录 HTTP 状态、最后运行时间和错误摘要；不要直接打开同步缺失。</li>
-    <li>超时/连接失败查 RSS 地址、DNS、代理和容器网络；200 但解析为 0 查返回内容是否真的是 RSS/XML。</li>
-    <li>只保留一个 RSS 来源重新预览，确认解析数量大于 0 后再合并其他来源。</li>
-  </ol>
-  <h3>解析有条目但 TMDB 匹配为 0</h3>
-  <ol>
-    <li>展开一条条目核对标题、年份、媒体类型和季集；不要只看总数量。</li>
-    <li>测试 TMDB 配置和代理；标题异常时先人工确认一条，不要批量修改原始条目。</li>
-    <li>匹配成功后再保存低频任务，观察“解析数量、匹配数量、待处理数量”是否按预期变化。</li>
-  </ol>
-  <h3>同步到 MoviePilot 后没有订阅或重复订阅</h3>
-  <ol>
-    <li>先确认 MoviePilot 配置测试成功，再确认“同步缺失到 MP”开关已经保存。</li>
-    <li>回订阅系统查 TMDB ID、季集和创建时间；记录已存在时不要重复点击同步。</li>
-    <li>重复任务先暂停 RSS 或订阅任务，保留一条正确记录，再检查 Cron 频率和去重条件。</li>
-  </ol>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>RSS 抓取失败或解析数量为 0</h3>
+              <ol>
+                <li>点击 <span class="ui-label">预览</span> 记录 HTTP 状态码、最后运行时间与错误摘要；未解决前不要打开缺失同步。</li>
+                <li>超时或连接失败优先排查 RSS 地址可达性、DNS、<span class="ui-label">代理配置</span> 与容器网络；返回 <code>200</code> 但解析为 <code>0</code> 时核查响应内容是否为标准 <code>RSS/XML</code>，不要凭空改写 URL。</li>
+                <li>仅保留 1 个已验证可用的自有源重新预览，确认解析数大于 <code>0</code> 后再合并其余来源。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>解析有条目，但 TMDB 匹配为 0</h3>
+              <ol>
+                <li>展开具体条目核对标题、年份、媒体类型与季集，不要只看总计数。</li>
+                <li>前往测试 <span class="ui-label">TMDB 配置</span> 与代理连通性；标题异常时先人工核对单条，不要批量修改原始条目。</li>
+                <li>匹配恢复后再保存低频任务，观察解析数量、匹配数量与待处理数量是否按预期变化。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>手动运行无变化，或同步 MP 后未生成 / 重复订阅</h3>
+              <ol>
+                <li>手动运行超过约 <code>5</code> 分钟轮询窗口后，重进页面刷新卡片并结合 <span class="ui-label">系统运行日志</span> 确认后台执行状态。</li>
+                <li>未生成订阅时先测通 <span class="ui-label">MoviePilot</span> 配置，并确认 <span class="ui-label">同步真实库缺失到 MP</span> 开关已保存。</li>
+                <li>到 <span class="ui-label">订阅系统</span> 按 <code class="nowrap">TMDB ID</code>、季集与创建时间检索；已存在时切勿重复点击同步，出现重复任务则先暂停 RSS 或订阅任务、保留一条正确记录，再检查 <code>Cron</code> 频率与去重条件。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -428,7 +483,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -486,7 +541,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

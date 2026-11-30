@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版 TMDB 配置已移入工具箱，用于维护 TMDB API Key、豆瓣 Cookie 和中文元数据读取能力。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,90 +275,178 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：TMDB 配置）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">工具箱 / TMDB 配置</p>
-<div class="screenshot-pair" role="group" aria-label="TMDB 配置 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/config_tmdb-light.jpg?v=20260814-original" alt="TMDB 配置 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/config_tmdb-dark.jpg?v=20260814-original" alt="TMDB 配置 页面截图">
-      </figure>
-    </div>
-<h1>TMDB 配置</h1>
-<p class="lead">本页对应“工具箱”里的“TMDB 配置”弹窗，维护 TMDB API Key 和可选的豆瓣 Cookie。当前弹窗只有“保存配置”，没有独立的 TMDB 测试按钮；首次验证要回到发现、缺集、刮削或小范围整理流程。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / TMDB 配置</p>
+          <h1>TMDB 配置</h1>
+          <p class="lead">维护 TMDB API Key 与可选的豆瓣 Cookie，为发现推荐、缺集统计、封面识别与媒体整理提供中文元数据。当前弹窗只有 <span class="ui-label">保存配置</span>，没有独立测试按钮，首次验证须回到实际业务流程完成。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → TMDB 配置</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">必填凭据</span>
+              <div class="doc-meta-value">TMDB API Key</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">可选辅助</span>
+              <div class="doc-meta-value">豆瓣 Cookie（支持多行）</div>
+            </div>
+          </div>
+        </header>
 
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>发现推荐无数据、标题/年份/季集识别失败、封面简介缺失时使用。</li>
-    <li>准备自己申请并保管的 TMDB API Key；豆瓣 Cookie 只在需要中文补充信息或相关发现源时填写。</li>
-    <li>如果服务器无法直连外部服务，先配置“工具箱 → 代理配置”。</li>
-  </ul>
-</section>
+        <div class="screenshot-pair" role="group" aria-label="TMDB 配置 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_tmdb-light.jpg?v=20260814-original" alt="TMDB 配置 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_tmdb-dark.jpg?v=20260814-original" alt="TMDB 配置 深色界面截图">
+          </figure>
+        </div>
 
-<section class="card">
-  <h2>逐步操作</h2>
-  <ol>
-    <li>打开“工具箱”，点击“TMDB 配置”卡片，进入截图所示的配置弹窗。</li>
-    <li>在“TMDB API Key”填写 Key。</li>
-    <li>按需在“豆瓣 Cookie”填写 Cookie；该字段支持多行输入，留空不会阻止基础 TMDB 流程。</li>
-    <li>点击“保存配置”。后端会把当前页字段合并写入全局设置，并立即刷新运行时配置。</li>
-    <li>不要把 TMDB API Key 写入前端代码、Compose 文件示例或公开截图。</li>
-  </ol>
-</section>
+        <section class="doc-section is-first" id="setup-flow">
+          <h2>配置与业务验证</h2>
+          <p>遇到发现推荐无数据、片名 / 年份 / 季集识别失败或封面简介缺失时配置本页。请提前准备好自己申请并保管的 TMDB API Key；若服务器无法直连外部服务，先完成 <span class="ui-label">工具箱 → 代理配置</span>。豆瓣 Cookie 仅在需要中文补充信息或相关发现源时填写：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">打开 TMDB 配置弹窗</div>
+              <p>进入 <span class="ui-label">工具箱</span>，点击 <span class="ui-label">TMDB 配置</span> 卡片进入弹窗。</p>
+            </li>
+            <li>
+              <div class="step-title">填写 TMDB API Key</div>
+              <p>在 <span class="ui-label">TMDB API Key</span> 输入框填入自有 Key。切勿将真实 Key 写入前端代码、Compose 文件示例、Shell 历史、公开截图或日志。</p>
+            </li>
+            <li>
+              <div class="step-title">按需填写豆瓣 Cookie</div>
+              <p>如需中文补充信息或豆瓣发现源，可在 <span class="ui-label">豆瓣 Cookie</span>（支持多行输入）填入 Cookie；留空不会阻止基础 TMDB 流程。</p>
+            </li>
+            <li>
+              <div class="step-title">保存并刷新页面确认持久化</div>
+              <p>点击 <span class="ui-label">保存配置</span>，后端会将当前字段合并写入全局设置并立即刷新运行时配置。刷新页面确认配置仍保留（敏感字段可能以隐藏形式显示）。</p>
+            </li>
+            <li>
+              <div class="step-title">回到真实业务页面执行小样本验证</div>
+              <p>本页不提供独立测试按钮：打开 <span class="ui-label">发现推荐</span> 或 <span class="ui-label">缺集统计</span> 搜索已知片名 / 剧名，或用单个小样本跑识别与封面任务确认标题、年份、季集与海报返回正常；若失败，再查 <span class="ui-label">系统健康</span> 网络检测与顶部 <span class="ui-label">系统运行日志</span>。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>字段含义与影响范围</h2>
-  <ul>
-    <li><strong>TMDB API Key：</strong>用于 TMDB 元数据请求，影响 RSS、发现推荐、封面识别、缺集统计和媒体简介等功能。</li>
-    <li><strong>豆瓣 Cookie：</strong>可选的中文信息/发现源辅助凭据；不填写不等于 TMDB 不可用。</li>
-    <li><strong>代理：</strong>本页读取全局代理状态；代理地址在另一个配置页维护。</li>
-    <li>本页不提供 TMDB 自定义 API Base URL 字段；不要根据旧文档自行添加不存在的输入框或环境变量。</li>
-  </ul>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>刷新页面后已保存的凭据状态不丢失。</li>
+                <li><span class="ui-label">发现推荐</span> 或 <span class="ui-label">缺集统计</span> 查询已知影视条目能返回完整中文数据。</li>
+                <li>小样本识别或封面任务能正常获取标题、年份、季集与海报图片。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>只看保存弹窗关闭就以为生效，没有回业务页面用真实条目验证。</li>
+                <li>参考旧文档自行添加不存在的 TMDB 自定义 API Base URL 输入框或环境变量（当前页面不提供该字段）。</li>
+                <li>把豆瓣 Cookie 报错当成 TMDB 主链路故障，或在识别有误时直接用错误结果跑全库整理。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>首次验证</h2>
-  <ol>
-    <li>保存后刷新页面，确认配置仍保留（敏感字段可能以隐藏形式显示）。</li>
-    <li>打开发现推荐或缺集统计，用一个已知片名/剧名做查询。</li>
-    <li>对一个小样本运行识别或封面任务，确认标题、年份、季集和海报能返回。</li>
-    <li>如果仍失败，打开系统健康的网络检测并查看顶部系统运行日志。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="fields-and-rollback">
+          <h2>字段影响范围、备份与回滚</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>配置项</th>
+                  <th>作用与影响范围</th>
+                  <th>边界说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TMDB API Key</td>
+                  <td>驱动真实库 / RSS、发现推荐、封面识别、缺集统计与媒体简介</td>
+                  <td>核心凭据，不可写入公开示例或截图</td>
+                </tr>
+                <tr>
+                  <td>豆瓣 Cookie</td>
+                  <td>提供中文信息与相关发现源的辅助凭据</td>
+                  <td>可选配置，支持多行；留空不等于 TMDB 不可用</td>
+                </tr>
+                <tr>
+                  <td>全局代理</td>
+                  <td>读取 <span class="ui-label">代理配置</span> 中的全局代理状态</td>
+                  <td>代理地址不在本页维护，需前往独立代理弹窗修改</td>
+                </tr>
+                <tr>
+                  <td>自定义 Base URL</td>
+                  <td>当前页面不提供自定义 TMDB API Base URL 字段</td>
+                  <td>不要依据过时文档额外添加不存在的环境变量</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>备份、回滚与凭据轮换</span>
+            </div>
+            <p>修改前请先备份持久化配置目录（其中全局设置包含 TMDB 与豆瓣凭据）。回滚时恢复上一份配置并重启或重新加载服务，随后用单个小样本验证；若仅作临时排障，结束后可在服务端轮换凭据。</p>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>失败排查</h2>
-  <ul>
-    <li>提示缺少 Key：确认点击的是保存，且当前访问的是同一个 CineChill 实例。</li>
-    <li>请求超时/网络错误：先测试代理，再逐项检测 TMDB API、TMDB 图片 CDN 和网页目标。</li>
-    <li>识别结果不准确：核对标题、年份和 TMDB ID；不要用错误识别结果直接跑全库整理。</li>
-    <li>只有图片失败：分别检查 TMDB 图片网络目标和图片缓存/代理，不要只重复保存 API Key。</li>
-    <li>豆瓣相关失败但 TMDB 正常：豆瓣 Cookie 是可选辅助配置，应单独判断，不要把它当成 TMDB 主链路故障。</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h2>备份与回滚</h2>
-  <ul>
-    <li>修改前备份持久化配置目录；其中全局设置包含 TMDB/豆瓣配置。</li>
-    <li>回滚时恢复上一份配置并重启/重新加载服务，再做一次小样本验证。</li>
-    <li>如果只是临时排障，不要把 Key 写入 Shell 历史、截图或日志；排障结束后可在服务端轮换凭据。</li>
-  </ul>
-</section>
-<!-- DETAIL-TROUBLESHOOT-TMDB-20260814 -->
-<section class="card"><h2>按请求结果排查：TMDB 配置</h2>
-<h3>保存成功但发现/缺集/整理仍没有元数据</h3><ol><li>确认保存后回实际业务页面验证；本页没有独立测试按钮，不能只看弹窗关闭。</li><li>检查 API Key 是否属于可用账号，系统健康/网络检测是否能访问 TMDB API 和图片域名。</li><li>先用一个已知标题测试发现或小范围整理，再决定是否批量重跑。</li></ol>
-<h3>匹配错误、限流或图片加载失败</h3><ol><li>标题/年份错误先核对媒体识别和 TMDB ID，不要用更换 Key 代替识别校正。</li><li>429/限流时降低并发和重试频率；图片失败单独检查图片域名、代理和缓存。</li><li>豆瓣 Cookie 是可选辅助配置；豆瓣失败但 TMDB 正常时不要误判主链路故障。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>提示缺少 Key，或保存成功但业务页仍无元数据</h3>
+              <ol>
+                <li>确认已点击 <span class="ui-label">保存配置</span>，且当前访问的是同一个 CineChill 实例；本页无独立测试按钮，切勿只凭弹窗关闭判断生效。</li>
+                <li>核对 API Key 所属 TMDB 账号是否正常可用，并检查 <span class="ui-label">系统健康</span> 网络检测中 TMDB API 与图片域名是否可达。</li>
+                <li>先用 1 个已知标题测试发现推荐或小范围整理，确认正常后再决定是否批量重跑。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>请求超时、网络报错或触发 429 限流</h3>
+              <ol>
+                <li>先到 <span class="ui-label">代理配置</span> 测试代理连通性，再到 <span class="ui-label">系统健康</span> 逐项检测 TMDB API、TMDB 图片 CDN 与网页目标。</li>
+                <li>遇到 <code>429</code> 限流时，适当调低整理 / 元数据并发数和重试频率。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>匹配结果不准确</h3>
+              <ol>
+                <li>优先核对媒体文件的标题、年份与 TMDB ID，不要试图用更换 API Key 来解决识别偏差。</li>
+                <li>修正识别前，切勿带着错误匹配结果直接执行全库整理。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>文字正常但海报图片失败，或豆瓣失败但 TMDB 正常</h3>
+              <ol>
+                <li>仅图片加载失败时，单独排查 TMDB 图片 CDN 网络目标、代理与图片缓存，无需反复重新保存 API Key。</li>
+                <li>豆瓣 Cookie 仅属可选辅助配置；豆瓣相关请求失败但 TMDB 正常时应单独判断，不要误判为 TMDB 主链路故障。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -383,7 +471,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -441,7 +529,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

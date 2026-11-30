@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版系统健康通过顶部工具栏进入，用于检查配置、115、媒体路径、Emby、302 网关、Docker Socket 和外部网络。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,181 +275,322 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：系统健康）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">控制台 / 系统健康</p>
-<h1>系统健康</h1>
-<p class="lead">系统健康把配置、115、路径、Emby、302 网关、Docker 和网络连通性拆成可重试的检查项。它用于定位故障边界，不替代任务记录和系统运行日志。</p>
-<div class="screenshot-pair" role="group" aria-label="系统健康 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/system_health-light.jpg?v=20260814-original" alt="系统健康 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/system_health-dark.jpg?v=20260814-original" alt="系统健康 页面截图">
-      </figure>
-    </div>
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>部署、迁移、升级后做整体验收；或仪表盘、整理、STRM、通知、网关出现异常时使用。</li>
-    <li>健康检查会读取当前配置并访问外部服务/Emby/115；检查前确保你有权限查看这些运行状态。</li>
-    <li>网络检测不是单纯 ping，而是从 CineChill 后端逐个发起 HTTP/HTTPS 目标检测。</li>
-  </ul>
-</section>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">排障 / 系统健康</p>
+          <h1>系统健康</h1>
+          <p class="lead">将配置文件、115、本地路径、Emby、302 网关、Docker Socket 与网络连通性拆分为可单独重试的检查项，用于在部署、迁移、升级或排障时界定故障边界（不替代任务记录与系统运行日志）。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">弹窗入口</span>
+              <div class="doc-meta-value">顶部 <span class="ui-label">健康检查</span> / <span class="ui-label">网络检测</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">状态级别</span>
+              <div class="doc-meta-value"><code>error</code> · <code>warning</code> · <code>disabled</code></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">适用场景</span>
+              <div class="doc-meta-value">部署迁移验收与故障定界</div>
+            </div>
+          </div>
+        </header>
 
-<section class="card">
-  <h2>运行健康检查</h2>
-  <ol>
-    <li>从任意后台页面顶部工具栏点击“健康检查”，打开截图所示的检查弹层；不要把它当成必须从侧边栏进入的独立页面。</li>
-    <li>等待检查逐项完成；每项可单独点击重新检查。</li>
-    <li>先看总览状态：有 error 时整体为异常；只有 warning 时整体为提醒；disabled 表示该能力未启用。</li>
-    <li>修复对应配置/路径后，只重试对应项，再重新运行整体验证。</li>
-  </ol>
-</section>
+        <div class="screenshot-pair" role="group" aria-label="系统健康 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/system_health-light.jpg?v=20260814-original" alt="系统健康 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/system_health-dark.jpg?v=20260814-original" alt="系统健康 深色界面截图">
+          </figure>
+        </div>
 
-<section class="card">
-  <h2>检查项怎么看</h2>
-  <ul>
-    <li><strong>配置文件：</strong>读取已存在的 JSON；缺失文件会按默认值处理，不等于系统损坏。</li>
-    <li><strong>115 Cookie：</strong>实际探测 Cookie 是否有效，并显示账号/客户端摘要；依赖 Cookie 的其他项会受它影响。</li>
-    <li><strong>115 标准目录：</strong>检查远程根目录及媒体、秒传、失败、转存、重复、洗版目录是否存在且 CID 匹配。</li>
-    <li><strong>媒体库本地路径 / 真实库本地路径：</strong>检查目录存在、可读、可写，并创建后立即删除临时探针文件。</li>
-    <li><strong>Emby API：</strong>使用配置的地址和 API Key 请求 Emby 系统信息，超时或认证失败会标为异常。</li>
-    <li><strong>302 网关：</strong>检查配置的网关端口是否在 CineChill 运行环境的本机监听。</li>
-    <li><strong>Docker Socket：</strong>检查 Socket、当前容器、端口映射和 Compose 状态；未挂载时会显示未启用。</li>
-  </ul>
-</section>
+        <section class="doc-section is-first" id="health-workflow">
+          <h2>检查与排查顺序</h2>
+          <p>部署、迁移、升级后的整体验收，或仪表盘、整理、STRM、通知与网关出现异常时优先运行检查。健康检查会读取当前配置并访问 Emby、115 与外部服务，执行前请确保有权限查看这些运行状态：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">从顶部工具栏打开「健康检查」弹层</div>
+              <p>在任意后台页面顶部点击 <span class="ui-label">健康检查</span>（无需在左侧边栏寻找独立菜单），等待各项检查逐一完成；每项都支持单独点击重新检查。</p>
+            </li>
+            <li>
+              <div class="step-title">按总览状态与上游到下游顺序修复</div>
+              <p>有 <code>error</code> 时整体为异常，仅 <code>warning</code> 时整体为提醒，<code>disabled</code> 表示该能力未启用。记录检查时间、失败项名称与错误摘要，按依赖顺序逐项修复：<code>配置文件 → 115 Cookie / 标准目录 → 本地路径 → Emby API → 302 网关 → Docker / 网络</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">单项修复后仅重试对应项</div>
+              <p>每次只修改一项配置并点击该项的 <span class="ui-label">重试</span>，通过后再运行一次小任务，最后重新跑一遍整体验收。</p>
+            </li>
+            <li>
+              <div class="step-title">通过顶部「网络检测」排查外网目标</div>
+              <p>点击顶部工具栏 <span class="ui-label">网络检测</span>，后端会逐个发起真实 <code>HTTP</code> / <code>HTTPS</code> 请求（非单纯 <code>ping</code>），展示目标主机、状态、HTTP 状态码、延迟与报错。先重试具体失败目标，再按所属分组排查 TMDB / 图片、豆瓣 / 发现源、Telegram / 企业微信、115、Docker Hub / GitHub / PyPI 等目标。</p>
+            </li>
+            <li>
+              <div class="step-title">检查全绿但业务仍失败时转查日志与任务记录</div>
+              <p>若健康检查均正常而业务仍失败，立即转到 <span class="ui-label">整理记录</span>、115 任务历史、MoviePilot 任务或 <span class="ui-label">系统运行日志</span>，不要继续重复运行健康检查。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>网络连通性检测</h2>
-  <ol>
-    <li>点击顶部工具栏“网络检测”，打开网络检测弹层。</li>
-    <li>等待目标逐项检测，查看目标主机、状态、HTTP 状态、延迟和错误信息。</li>
-    <li>先重试具体失败目标，再根据目标所属组排查：TMDB/图片、豆瓣/发现源、Telegram/企业微信、115、Docker Hub/GitHub/PyPI 等。</li>
-    <li>网络结果会保留最近一次记录；修复代理或 DNS 后重新检测，不要只根据旧结果判断。</li>
-  </ol>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>首次验证标准</span>
+              </div>
+              <ul>
+                <li>配置文件正常，115 Cookie 与标准目录全部识别正常。</li>
+                <li>媒体库本地路径与真实库路径均可读可写。</li>
+                <li>Emby API 正常，302 网关端口按实际使用情况监听；不用 Docker 管理时 Docker 项可为未启用。</li>
+                <li>与当前业务相关的网络目标正常，运行一个小任务后 <span class="ui-label">系统运行日志</span> 无新增同类错误。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>一次修改多项配置，导致无法判断哪一步真正恢复了服务。</li>
+                <li>把用不到的可选第三方网络目标失败误判为核心链路故障，或修复代理 / DNS 后直接看旧的网络检测缓存结果而不重测。</li>
+                <li>不使用 Docker 管理时，为了把 <code>disabled</code> 变绿而额外增加高权限挂载。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>首次验证标准</h2>
-  <ul>
-    <li>配置文件正常，115 Cookie 和标准目录正常。</li>
-    <li>媒体库本地路径与真实库路径可读写。</li>
-    <li>Emby API 正常，网关端口按实际使用情况监听；不使用 Docker 时 Docker 项可以是未启用。</li>
-    <li>与当前业务有关的网络目标正常；不需要的可选第三方目标失败，不应被误判为核心链路故障。</li>
-    <li>完成后运行一个小任务，再用系统运行日志确认没有新的同类错误。</li>
-  </ul>
-</section>
+        <section class="doc-section" id="check-items">
+          <h2>检查项指标说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>检查项</th>
+                  <th>后端检测内容</th>
+                  <th>状态解读</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>配置文件</td>
+                  <td>读取已存在的 JSON 配置文件</td>
+                  <td>缺失文件会按默认值处理，不等于系统损坏</td>
+                </tr>
+                <tr>
+                  <td>115 Cookie</td>
+                  <td>实际探测 Cookie 有效性并显示账号 / 客户端摘要</td>
+                  <td>失效会连带影响所有依赖 Cookie 的检查项</td>
+                </tr>
+                <tr>
+                  <td>115 标准目录</td>
+                  <td>核查远程根目录及媒体、秒传、失败、转存、重复、洗版子目录</td>
+                  <td>校验目录是否存在且 CID 与配置匹配</td>
+                </tr>
+                <tr>
+                  <td>本地媒体 / 真实库路径</td>
+                  <td>检测目录存在、可读、可写并创建后立即删除临时探针文件</td>
+                  <td>只读挂载或属主无写权限会导致探针失败</td>
+                </tr>
+                <tr>
+                  <td>Emby API</td>
+                  <td>使用已配地址与 API Key 请求 Emby 系统信息</td>
+                  <td>网络超时或 <code>401</code> / <code>403</code> 认证失败标为异常</td>
+                </tr>
+                <tr>
+                  <td>302 网关</td>
+                  <td>检查配置的网关端口是否在 CineChill 运行环境本机监听</td>
+                  <td>未监听时需核对容器端口与反代配置</td>
+                </tr>
+                <tr>
+                  <td>Docker Socket</td>
+                  <td>检查 Socket、当前容器、端口映射与 Compose 状态</td>
+                  <td>未挂载 Socket 时显示 <code>disabled</code>（未启用）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>先按这个顺序判断</h2>
-  <ol>
-    <li>先看总览状态和失败项目名称，记录检查时间、错误摘要和对应页面。</li>
-    <li>优先修复上游依赖：配置文件 → 115 Cookie/标准目录 → 本地路径 → Emby API → 网关 → Docker/网络。</li>
-    <li>每次只点击失败项目自己的“重试”，通过后再运行一个小任务，最后重新做整体验收。</li>
-    <li>如果健康检查正常但业务仍失败，转到整理记录、115 任务历史、MoviePilot 任务或系统运行日志，不要继续重复健康检查。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="health-troubleshooting">
+          <h2>检查项失败排障手册</h2>
+          <p>每项均按「现象 → 排查步骤 → 通过标准」列出。请逐项处理，切勿一次改动多个配置：</p>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>1. 配置文件异常</h3>
+              <p><strong>你会看到：</strong>配置文件检查为 <code>error</code>，登录、任务或外部服务配置突然消失。</p>
+              <ol>
+                <li>先停止自动整理、自动封面、RSS 和上传任务，避免系统继续写入配置。</li>
+                <li>执行 <code>docker inspect cinechill</code>，确认 <code>/app/config</code> 映射到预期宿主机目录，不要在容器内临时改文件。</li>
+                <li>打开 <span class="ui-label">系统运行日志</span>，记录具体 JSON 文件名和解析错误；只修复该文件，不要直接删除整个配置目录。</li>
+                <li>修复后刷新健康检查，再登录并打开 <span class="ui-label">服务器配置</span>，确认 Emby、115 和任务状态仍存在。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>配置文件检查正常，已有账号和任务没有被清空，页面可以继续读取配置。</p>
+              </div>
+            </div>
 
+            <div class="troubleshoot-card">
+              <h3>2. 115 Cookie 或标准目录异常</h3>
+              <p><strong>你会看到：</strong>Cookie 无效、标准目录找不到，或媒体 / 秒传 / 失败目录 CID 检查失败。</p>
+              <ol>
+                <li>回 <span class="ui-label">服务器配置</span> 重新扫码或粘贴完整 Cookie，去掉首尾空格，先点击 <span class="ui-label">测试连接</span>。</li>
+                <li>测试显示 Cookie 有效后点击 <span class="ui-label">保存配置</span>，让后端重新解析远程根目录，不要手工修改 CID。</li>
+                <li>如果 Cookie 有效但保存失败，检查 <code>/app/config</code> 和本地媒体根目录是否可写，再看系统日志第一条错误。</li>
+                <li>标准目录全部正常后，再去 <span class="ui-label">115秒传</span> 选择具体目标目录，最后才恢复 RSS、上传或整理任务。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>Cookie 有效，媒体、秒传、失败、转存、重复和洗版目录都能正常识别。</p>
+              </div>
+            </div>
 
+            <div class="troubleshoot-card">
+              <h3>3. 媒体库本地路径或真实库路径不可写</h3>
+              <p><strong>你会看到：</strong>目录不存在、只读、写探针失败，整理或 STRM 任务无法继续。</p>
+              <ol>
+                <li>用 <code>docker inspect cinechill</code> 对照宿主机源路径和容器目标路径；Emby 和 CineChill 的媒体映射必须指向同一宿主机目录。</li>
+                <li>在容器内执行 <code>docker exec cinechill sh -c 'ls -ld /media /app/config'</code>，确认目录不是空的错误挂载。</li>
+                <li>检查宿主机属主、权限和挂载模式；只读挂载或容器用户无写权限时，健康检查会在创建探针时失败。</li>
+                <li>修正后重新创建容器，再单独重试路径检查，不要只刷新浏览器。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>目录存在、可读、可写，健康检查的探针文件可以顺利创建并删除。</p>
+              </div>
+            </div>
 
-<!-- DETAIL-TROUBLESHOOT-HEALTH-20260814 -->
-<section class="card health-troubleshooting">
-  <h2>常见问题：检查项失败后怎么处理</h2>
-  <p>下面每项都按“你会看到什么 → 先做什么 → 通过标准”写。不要一次修改多个配置，否则无法判断是哪一步恢复了。</p>
-  <div class="health-issue-list">
-    <section class="health-issue">
-      <h3>1. 配置文件异常</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>配置文件检查为 error，登录、任务或外部服务配置突然消失。</p>
-      <ol>
-        <li>先停止自动整理、自动封面、RSS 和上传任务，避免系统继续写入配置。</li>
-        <li>执行 <code>docker inspect cinechill</code>，确认 <code>/app/config</code> 映射到预期宿主机目录；不要在容器内临时改文件。</li>
-        <li>打开系统运行日志，记录具体 JSON 文件名和解析错误；只修复该文件，不要直接删除整个配置目录。</li>
-        <li>修复后刷新健康检查，再登录并打开服务器配置，确认 Emby、115 和任务状态仍存在。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>配置文件检查正常，已有账号和任务没有被清空，页面可以继续读取配置。</p>
-    </section>
-    <section class="health-issue">
-      <h3>2. 115 Cookie 或标准目录异常</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>Cookie 无效、标准目录找不到，或媒体/秒传/失败目录 CID 检查失败。</p>
-      <ol>
-        <li>回“服务器配置”重新扫码或粘贴完整 Cookie，去掉首尾空格，先点击“测试连接”。</li>
-        <li>测试显示 Cookie 有效后点击“保存配置”，让后端重新解析远程根目录；不要手工改 CID。</li>
-        <li>如果 Cookie 有效但保存失败，检查 <code>/app/config</code> 和本地媒体根目录可写，再看系统日志第一条错误。</li>
-        <li>标准目录全部正常后，再去 115 秒传选择具体目标目录，最后才恢复 RSS、上传或整理任务。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>Cookie 有效，媒体、秒传、失败、转存、重复和洗版目录都能识别。</p>
-    </section>
-    <section class="health-issue">
-      <h3>3. 媒体库本地路径或真实库路径不可写</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>目录不存在、只读、写探针失败，整理或 STRM 任务无法继续。</p>
-      <ol>
-        <li>用 <code>docker inspect cinechill</code> 对照宿主机源路径和容器目标路径；Emby 和 CineChill 的媒体映射必须指向同一宿主机目录。</li>
-        <li>在容器内检查：<code>docker exec cinechill sh -c 'ls -ld /media /app/config'</code>；确认目录不是空的错误挂载。</li>
-        <li>检查宿主机属主、权限和挂载模式；只读挂载或容器用户无写权限时，健康检查会在创建探针时失败。</li>
-        <li>修正后重新创建容器，再单独重试路径检查；不要只刷新浏览器。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>目录存在、可读、可写，健康检查的探针可以创建并删除。</p>
-    </section>
-    <section class="health-issue">
-      <h3>4. Emby API 异常</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>Emby API 超时、401/403，或健康检查无法读取系统信息和媒体库数量。</p>
-      <ol>
-        <li>回“服务器配置”核对 Emby 地址；不要填 CineChill 容器内的 <code>localhost</code> 或 <code>127.0.0.1</code>。</li>
-        <li>401/403 重新核对 API Key 权限；地址能打开不代表 API Key 能读取媒体库。</li>
-        <li>容器网络无法访问时，从 CineChill 运行环境检查服务名、NAS 地址、DNS 和防火墙。</li>
-        <li>服务器配置测试成功后，再单独重试 Emby API，最后刷新媒体库或运行一个小整理任务。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>能读取 Emby 系统信息和媒体库数量，整理或封面页面能正常加载媒体库。</p>
-    </section>
-    <section class="health-issue">
-      <h3>5. 302 网关异常</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>网关未监听、STRM 地址打不开，或反向代理返回 502。</p>
-      <ol>
-        <li>执行 <code>docker compose ps</code> 和 <code>docker port cinechill</code>，确认宿主机端口确实发布。</li>
-        <li>对照服务器配置中的反代端口、Compose 左侧端口和反向代理上游端口；三处必须一致。</li>
-        <li>直连主机端口验证：直连正常、域名不通时查反向代理和防火墙；直连也不通时查容器日志和端口占用。</li>
-        <li>修复后重新创建容器，打开一条 STRM 实际播放验证，不要只看端口检查变绿。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>网关在 CineChill 运行环境监听，反向代理能访问，STRM 地址可打开并能播放。</p>
-    </section>
-    <section class="health-issue">
-      <h3>6. Docker Socket 或 Compose 状态异常</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>Docker 项显示未启用、读取不到容器或 Compose 状态为空。</p>
-      <ol>
-        <li>确认 Compose 有 <code>/var/run/docker.sock:/var/run/docker.sock</code> 挂载，并重新创建 CineChill 容器。</li>
-        <li>如果需要 Compose 写回，再确认 Compose 文件目录也挂载到容器内且可写；只挂 Socket 不代表可以修改文件。</li>
-        <li>不使用 Docker 管理功能时，该项显示 disabled 可以接受，不要为了让它变绿而增加高权限挂载。</li>
-        <li>恢复挂载后只重试 Docker 项，再到 Docker 管理页读取当前容器和日志。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>需要 Docker 管理时能读取容器、端口和 Compose；不使用时明确显示未启用且核心媒体链路正常。</p>
-    </section>
-    <section class="health-issue">
-      <h3>7. 网络连通性异常</h3>
-      <p class="health-symptom"><strong>你会看到：</strong>TMDB、图片、115、GitHub、Docker Hub 或其他目标超时、DNS 失败或 HTTP 状态异常。</p>
-      <ol>
-        <li>先看失败目标的主机、状态码和延迟，判断是全部外网失败还是单个目标失败。</li>
-        <li>全部外网失败：检查代理、DNS、默认路由和容器网络；只有一个目标失败：检查目标服务、域名或账号限制。</li>
-        <li>修改代理后只重试失败目标，再回 TMDB/RSS/图片等实际业务页面验证，健康检查通过不等于业务请求一定成功。</li>
-        <li>确认无误后恢复自动任务；不要在网络不稳定时同时运行全量刮削、RSS 和上传。</li>
-      </ol>
-      <p class="health-pass"><strong>通过标准：</strong>当前业务需要的目标可以从 CineChill 运行环境访问，且实际小任务不再产生同类网络错误。</p>
-    </section>
-  </div>
-</section>
+            <div class="troubleshoot-card">
+              <h3>4. Emby API 异常</h3>
+              <p><strong>你会看到：</strong>Emby API 超时、<code>401</code> / <code>403</code>，或健康检查无法读取系统信息和媒体库数量。</p>
+              <ol>
+                <li>回 <span class="ui-label">服务器配置</span> 核对 Emby 地址，不要填写 CineChill 容器内的 <code>localhost</code> 或 <code>127.0.0.1</code>。</li>
+                <li>出现 <code>401</code> / <code>403</code> 时重新核对 API Key 权限；地址能打开不代表 API Key 能读取媒体库。</li>
+                <li>容器网络无法访问时，从 CineChill 运行环境排查服务名、NAS 地址、DNS 和防火墙。</li>
+                <li>服务器配置测试成功后，再单独重试 Emby API，最后刷新媒体库或运行一个小整理任务。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>能读取 Emby 系统信息和媒体库数量，整理或封面页面能正常加载媒体库。</p>
+              </div>
+            </div>
 
-<section class="card" id="upload-scan-troubleshooting">
-  <h2>上传任务定时扫描没有执行</h2>
-  <ol><li>先确认运行版本为 v1.0.0.75 或后续版本，再检查上传任务是否启用、“自动扫描 Cron”是否保存。</li><li>系统日志搜索任务名称与“已注册自动扫描”。出现注册失败时使用五段 Cron 示例重新保存；想每小时一次填写 <code>0 * * * *</code>，不是 <code>* */1 * * *</code>。</li><li>到期后查“自动扫描触发完成”：核对 <code>force=true</code> 和入队数。入队为 0 时检查目录是否为空、文件稳定性及过滤条件；放入写入完成的小文件，然后手动扫描判断是否为挂载或权限问题。</li><li>手动扫描成功但触发时间不符，核对容器时区；手动也失败，按扫描日志检查路径、读取权限和过滤条件。</li></ol>
-  <p>升级后若每分钟触发，检查旧任务是否仍保存 <code>* */1 * * *</code>，需要手动改为 <code>0 * * * *</code>。成功文件仍保留在目录时可能被再次处理，这是强制重扫的行为；不需要计划重扫可清空 Cron，不要直接开启删除选项。</p>
-  <p><strong>通过标准：</strong>指定时间能看到同一任务的触发日志及 <code>force=true</code>，新测试文件进入处理并出现在目标目录。完整字段说明见<a href="/cinechill-wiki/wiki/drive115_upload.html#scheduled-scan">定时扫描教程</a>。</p>
-</section>
-</article>
+            <div class="troubleshoot-card">
+              <h3>5. 302 网关异常</h3>
+              <p><strong>你会看到：</strong>网关未监听、STRM 地址打不开，或反向代理返回 <code>502</code>。</p>
+              <ol>
+                <li>执行 <code>docker compose ps</code> 和 <code>docker port cinechill</code>，确认宿主机端口确实已发布。</li>
+                <li>对照服务器配置中的反代端口、Compose 左侧端口与反向代理上游端口，三处必须完全一致。</li>
+                <li>直连主机端口验证：直连正常而域名不通时查反向代理和防火墙；直连也不通时查容器日志和端口占用。</li>
+                <li>修复后重新创建容器，打开一条 STRM 实际播放验证，不要只看端口检查变绿。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>网关在 CineChill 运行环境正常监听，反向代理可访问，STRM 地址能打开并正常播放。</p>
+              </div>
+            </div>
+
+            <div class="troubleshoot-card">
+              <h3>6. Docker Socket 或 Compose 状态异常</h3>
+              <p><strong>你会看到：</strong>Docker 项显示未启用、读取不到容器，或 Compose 状态为空。</p>
+              <ol>
+                <li>确认 Compose 已配置 <code>/var/run/docker.sock:/var/run/docker.sock</code> 挂载，并重新创建 CineChill 容器。</li>
+                <li>如果需要 Compose 写回，再确认 Compose 文件目录也挂载到容器内且可写；只挂 Socket 无法修改文件。</li>
+                <li>不使用 Docker 管理功能时，该项显示 <code>disabled</code> 完全可接受，不要为了让它变绿而增加高权限挂载。</li>
+                <li>恢复挂载后只重试 Docker 项，再到 <span class="ui-label">Docker 管理</span> 读取当前容器与日志。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>需要 Docker 管理时能读取容器、端口和 Compose；不使用时明确显示未启用且核心媒体链路正常。</p>
+              </div>
+            </div>
+
+            <div class="troubleshoot-card">
+              <h3>7. 网络连通性异常</h3>
+              <p><strong>你会看到：</strong>TMDB、图片、115、GitHub、Docker Hub 或其他目标超时、DNS 失败或 HTTP 状态异常。</p>
+              <ol>
+                <li>先看失败目标的主机、状态码和延迟，区分是全部外网失败还是单个目标失败。</li>
+                <li>全部外网失败时检查代理、DNS、默认路由和容器网络；仅单个目标失败时检查目标服务、域名或账号限制。</li>
+                <li>修改代理后只重试失败目标，再回 TMDB / RSS / 图片等实际业务页面验证（健康检查通过不等于业务请求一定成功）。</li>
+                <li>确认无误后恢复自动任务，不要在网络不稳定时同时运行全量刮削、RSS 和上传。</li>
+              </ol>
+              <div class="callout is-success">
+                <div class="callout-title">
+                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>通过标准</span>
+                </div>
+                <p>当前业务需要的目标均可从 CineChill 运行环境访问，且实际小任务不再产生同类网络错误。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="upload-scan-troubleshooting">
+          <h2>上传任务定时扫描没有执行</h2>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">确认版本、任务启用状态与 Cron 保存</div>
+              <p>确认当前运行版本为 <code>v1.0.0.75</code> 或后续版本，再核对上传任务是否已启用、<span class="ui-label">自动扫描 Cron</span> 是否已保存。</p>
+            </li>
+            <li>
+              <div class="step-title">核查自动扫描注册日志与五段 Cron 格式</div>
+              <p>在 <span class="ui-label">系统运行日志</span> 搜索任务名称与 <code>已注册自动扫描</code>。若出现注册失败，请使用标准五段 Cron 重新保存：每小时一次应填写 <code>0 * * * *</code>，切勿误填 <code>* */1 * * *</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">到期后核对触发日志与入队数量</div>
+              <p>到达触发时间后搜索 <code>自动扫描触发完成</code>，核对 <code>force=true</code> 与入队数。入队为 <code>0</code> 时排查目录是否为空、文件写入稳定性及过滤条件；放入写入完成的小文件并执行手动扫描，判断是否为挂载或权限问题。</p>
+            </li>
+            <li>
+              <div class="step-title">区分时区偏移与挂载 / 权限故障</div>
+              <p>手动扫描成功但触发时间不符时，核对容器时区配置；若手动扫描同样失败，则按扫描日志排查路径、读取权限与过滤条件。</p>
+            </li>
+          </ol>
+
+          <div class="callout is-warning">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>升级后每分钟触发与强制重扫说明</span>
+            </div>
+            <p>升级后若发现每分钟都在触发，请检查旧任务是否仍保存 <code>* */1 * * *</code>，需手动改为 <code>0 * * * *</code>。成功文件仍保留在目录时可能被再次处理，这是强制重扫的正常行为；不需要计划重扫可直接清空 Cron，不要贸然开启删除选项。</p>
+          </div>
+
+          <div class="callout is-success">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>通过标准</span>
+            </div>
+            <p>指定时间点能在日志中看到同一任务的触发日志及 <code>force=true</code>，新测试文件进入处理并出现在目标目录。完整字段说明见 <a href="/cinechill-wiki/wiki/drive115_upload.html#scheduled-scan">定时扫描教程</a>。</p>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -474,7 +615,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -532,7 +673,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

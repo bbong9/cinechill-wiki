@@ -6,7 +6,7 @@
   <title>AI 助手 | CineChill Wiki</title>
   <meta name="description" content="CineChill AI 助手页面的配置、验证和安全使用说明。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,80 +274,185 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：AI 助手）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
-        <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
+        <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-            <article class="doc">
-<p class="eyebrow">控制台 / AI助手</p>
-<h1>AI 助手</h1>
-<p class="lead">AI 助手用于在 CineChill 内调用已配置的 AI 能力，辅助处理媒体识别、校验、提醒和部分运维动作。它不能替代人工确认，也不应直接对全库执行不可逆操作。</p>
-<div class="screenshot-pair" role="group" aria-label="AI 助手 页面截图">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light"><img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-light.jpg?v=20260814-original" alt="AI 助手 页面截图"></figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark"><img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-dark.jpg?v=20260814-original" alt="AI 助手 页面截图"></figure>
-</div>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">新增功能 / AI 助手</p>
+          <h1>AI 助手</h1>
+          <p class="lead">在 CineChill 内接入已配置的 AI 服务，辅助媒体识别、TMDB 条目校验、提醒任务与低风险运维动作。AI 输出仅作参考建议，不替代人工确认，也不应直接对全库执行不可逆写入或删除。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">新增功能 → AI 助手</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">核心模块</span>
+              <div class="doc-meta-value">模型、策略、工具、记忆与审计</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">安全原则</span>
+              <div class="doc-meta-value">小样本验证，写入保持人工确认</div>
+            </div>
+          </div>
+        </header>
 
-<section class="action-guide" id="action-guide-ai_assistant">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>AI 助手：实际操作指南</h2></div>
-  <p class="action-guide-summary">AI 助手的实际配置由“模型配置、工具列表、本地记忆、提醒任务、调用审计”组成；先连通模型，再逐项打开能力。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>在“模型配置”填写 Base URL、API Key，点击“获取模型列表”，选择模型并确认上下文长度；按需打开代理后点击“测试连接”和“保存”。</li><li>在自动策略中逐项开启媒体辅助识别、TMDB 条目校验、工具调用或上下文压缩，修改后保存并刷新确认。</li><li>在“工具列表”逐个启用工具；出现“编辑配置”时按弹窗 schema 填写并点击“保存配置”，不要一次全开。</li><li>在“本地记忆”分别填写机器人预设、用户预设和笔记，点击“保存记忆”；在“提醒任务”填写标题、执行时间、接收用户 ID和任务类型后创建。</li><li>到“调用审计”按时间、工具名和结果核对 AI 实际调用；最后用一个媒体做识别/校验，不要直接批量写入。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>模型列表能加载，测试连接显示成功和延迟，保存后开关仍保持。</li><li>提醒任务出现待执行状态，调用审计出现工具和结果摘要，单条识别结果可人工核对。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>API Key 填好后没有获取模型列表，或 Base URL 多写一层路径。</li><li>模型/工具配置改完没保存，或启用代理但代理配置为空。</li><li>AI 返回成功就直接批量整理；先对照 TMDB、Emby 和原文件。</li></ul></div>
-  </div>
-</section>
-<section class="card"><h2>使用前准备</h2><ul><li>先确认当前版本支持的 AI 功能和权限范围，不要把旧版本教程中的字段直接照搬。</li><li>准备由管理员保管的 AI 服务配置；API Key、Token、账号和请求地址不写入公开 Wiki。</li><li>如果 AI 请求需要外网访问，先完成代理配置并在系统健康页确认网络链路。</li></ul></section>
-<section class="card"><h2>页面区域怎么看</h2><ul><li><strong>连接/配置区：</strong>用于维护提供方、模型或访问凭据；保存后只显示状态，不应展开敏感值。</li><li><strong>功能开关：</strong>决定 AI 是否参与识别、校验、提醒等流程；逐项启用，避免一次打开全部自动化。</li><li><strong>测试或验证区：</strong>用一条已知媒体或短文本确认请求成功、结果可读、语言和格式符合预期。</li><li><strong>权限与风险提示：</strong>涉及写入、重命名、整理或通知时，先人工确认结果再执行。</li></ul></section>
-<section class="card"><h2>推荐操作顺序</h2><ol><li>只填写必要的服务配置并保存。</li><li>执行一次连接或模型测试，确认没有认证、网络和配额错误。</li><li>用一个小样本运行识别/校验，手工对比 TMDB、Emby 或原文件信息。</li><li>确认结果可靠后，再开启提醒或低风险自动化；重命名、整理、删除等动作保持人工确认。</li><li>排查完成后回到系统日志检查请求失败、超时和重复执行情况。</li></ol></section>
-<section class="card"><h2>常见问题与回滚</h2><ul><li><strong>请求失败：</strong>按“地址可达性 → 凭据 → 模型/能力 → 配额”顺序排查，不要先批量重试。</li><li><strong>结果不准确：</strong>降低自动化权限，改用单条验证；AI 输出只能作为建议。</li><li><strong>响应很慢：</strong>查看网络、代理和服务端限流，避免并发提高到不可控。</li><li><strong>误触发写入：</strong>停止相关任务，恢复备份或使用对应历史记录回滚；不要直接清空整个配置目录。</li></ul></section>
-<!-- FLOW-AI-20260814 -->
-<section class="card">
-  <h2>AI 助手如何接入整理流程</h2>
-  <p>AI 适合做识别建议、信息校验、异常提示和低风险辅助，不应直接替代人工决定。建议把它放在“一条龙整理”之前做判断，或在整理记录中辅助复查。</p>
-  <ol>
-    <li>在连接 / 配置区填写必要服务信息并保存。</li>
-    <li>先执行一次连接或模型测试，确认地址、凭据、模型和配额没有问题。</li>
-    <li>用一条已知媒体测试识别或校验，手动对比 TMDB、Emby 和原文件信息。</li>
-    <li>确认结果可靠后，再打开提醒或低风险自动化；重命名、移动、删除保持人工确认。</li>
-    <li>回系统日志确认请求耗时、失败原因和重复触发情况。</li>
-  </ol>
-  <h3>小白最容易踩的坑</h3>
-  <ul>
-    <li>AI 能返回结果不代表结果正确；标题、年份、季集和版本仍需人工核对。</li>
-    <li>不要把全库一次性发送给 AI；先用小样本，控制并发和费用。</li>
-    <li>AI 建议与“执行整理”是两步，确认前不要打开批量写入或删除动作。</li>
-  </ul>
-</section>
+        <div class="screenshot-pair" role="group" aria-label="AI 助手 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-light.jpg?v=20260814-original" alt="AI 助手 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/ai_assistant-dark.jpg?v=20260814-original" alt="AI 助手 深色界面截图">
+          </figure>
+        </div>
 
+        <section class="doc-section is-first" id="ai-setup">
+          <h2>推荐配置顺序</h2>
+          <p>配置前请确认当前版本支持的 AI 能力与权限范围（勿照搬旧版教程字段），并由管理员保管 <code class="nowrap">API Key</code>、Token、账号与请求地址，不写入公开文档。如需外网访问，请先完成 <span class="ui-label">代理配置</span> 并在 <span class="ui-label">系统健康</span> 验证网络链路，再按以下步骤逐项开启：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">配置模型并完成连接测试</div>
+              <p>在 <span class="ui-label">模型配置</span> 填写 <code class="nowrap">Base URL</code> 与 <code class="nowrap">API Key</code>，点击 <span class="ui-label">获取模型列表</span> 后选择目标模型并核对上下文长度。按需开启代理后点击 <span class="ui-label">测试连接</span>，确认无认证、网络或配额报错再点击 <span class="ui-label">保存</span>（保存后界面仅展示状态，不展开敏感值）。</p>
+            </li>
+            <li>
+              <div class="step-title">逐项开启自动策略</div>
+              <p>在自动策略中按需逐项启用 <span class="ui-label">媒体辅助识别</span>、<span class="ui-label">TMDB 条目校验</span>、<span class="ui-label">工具调用</span> 或 <span class="ui-label">上下文压缩</span>，避免一次打开全部自动化；每次修改后点击保存并刷新页面确认生效。</p>
+            </li>
+            <li>
+              <div class="step-title">按需启用工具列表</div>
+              <p>在 <span class="ui-label">工具列表</span> 逐个启用所需工具；出现 <span class="ui-label">编辑配置</span> 按钮时按弹窗 <code>schema</code> 填写参数并点击 <span class="ui-label">保存配置</span>，不要一次性全部开启。</p>
+            </li>
+            <li>
+              <div class="step-title">维护本地记忆与提醒任务</div>
+              <p>在 <span class="ui-label">本地记忆</span> 分别填写机器人预设、用户预设与笔记后点击 <span class="ui-label">保存记忆</span>；在 <span class="ui-label">提醒任务</span> 填写标题、执行时间、接收用户 ID 与任务类型后创建。</p>
+            </li>
+            <li>
+              <div class="step-title">小样本实测并核对调用审计</div>
+              <p>先用一条短文本或 1 个已知媒体测试识别与校验，手工对照 TMDB、Emby 与原文件信息；随后到 <span class="ui-label">调用审计</span> 按时间、工具名与结果摘要核对实际调用，并回 <span class="ui-label">系统运行日志</span> 检查请求耗时、失败原因与重复触发情况。</p>
+            </li>
+          </ol>
 
-<!-- DETAIL-TROUBLESHOOT-AI-20260814 -->
-<section class="card">
-  <h2>按现象排查：AI 助手</h2>
-  <h3>连接测试失败</h3>
-  <ol>
-    <li>先确认提供方地址从 CineChill 容器可达；浏览器本机能访问不代表容器网络可达。</li>
-    <li>401/403 优先检查 API Key、账号和权限；404 检查模型或接口路径；429 检查配额和限流。</li>
-    <li>如果只有外网请求失败，去“代理配置”和“系统健康”分别检查代理、DNS 和目标连通性。</li>
-    <li>修复后只测试一条短文本或一个已知媒体，确认返回内容再启用后续功能。</li>
-  </ol>
-  <h3>识别结果不准确或季集匹配错误</h3>
-  <ol>
-    <li>把 AI 结果与原文件名、TMDB、Emby 三处对照，记录是标题、年份、季号还是集号错误。</li>
-    <li>先关闭批量写入和自动重命名，用同一条样本重新运行；不要用全库结果判断模型是否可用。</li>
-    <li>确认结果稳定后才接入整理；最终写入前保留人工确认，不要把 AI 建议直接当成媒体身份。</li>
-  </ol>
-  <h3>请求很慢、重复触发或费用异常</h3>
-  <ol>
-    <li>看系统日志中的请求耗时、状态码和重复任务名，先确认是网络慢还是服务端限流。</li>
-    <li>降低并发、缩小样本和输入内容；不要通过连续点击“测试”来判断是否恢复。</li>
-    <li>停用相关自动任务，确认同一文件不会被整理和 AI 同时反复调用，再逐步恢复。</li>
-  </ol>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>模型列表正常加载，<span class="ui-label">测试连接</span> 返回成功状态与延迟，保存刷新后开关与配置保持不变。</li>
+                <li><span class="ui-label">提醒任务</span> 出现待执行状态，<span class="ui-label">调用审计</span> 记录对应的工具名称与结果摘要。</li>
+                <li>单条短文本或已知媒体的返回结果可读、语言与格式符合预期，可与原文件及 TMDB / Emby 人工核对。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>填完 <code class="nowrap">API Key</code> 后未点击 <span class="ui-label">获取模型列表</span>，或 <code class="nowrap">Base URL</code> 多写了一层路径。</li>
+                <li>修改模型或工具配置后未保存，或启用了代理但 <span class="ui-label">代理配置</span> 为空。</li>
+                <li>把 AI 返回成功当成结果准确，直接将全库交给 AI 或开启批量写入，导致并发与费用失控。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-</article>
+        <section class="doc-section" id="ai-modules">
+          <h2>页面模块与整理接入边界</h2>
+          <p>AI 助手适合放在 <span class="ui-label">一条龙菜单</span> 之前提供识别建议、信息校验与异常提示，或在 <span class="ui-label">整理记录</span> 中辅助复查。AI 建议与「执行整理」始终是两步，务必先控样本与并发，再决定是否写入。</p>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>功能区块</th>
+                  <th>核心作用</th>
+                  <th>使用与核对重点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>模型配置</td>
+                  <td>维护提供方 <code class="nowrap">Base URL</code>、<code class="nowrap">API Key</code>、模型、上下文长度与代理开关</td>
+                  <td>保存后仅展示状态；先跑 <span class="ui-label">测试连接</span> 再开业务能力</td>
+                </tr>
+                <tr>
+                  <td>自动策略</td>
+                  <td>控制 AI 是否参与媒体辅助识别、TMDB 条目校验、工具调用与上下文压缩</td>
+                  <td>逐项开启、逐项验证，避免一次打开全部自动化</td>
+                </tr>
+                <tr>
+                  <td>工具列表</td>
+                  <td>按需启用扩展工具并维护各工具的 <code>schema</code> 参数</td>
+                  <td>仅启用当前需要的工具，修改弹窗参数后务必保存</td>
+                </tr>
+                <tr>
+                  <td>本地记忆</td>
+                  <td>维护机器人预设、用户预设与长期笔记，统一回复风格与上下文</td>
+                  <td>内容保持精简明确，避免塞入敏感凭据</td>
+                </tr>
+                <tr>
+                  <td>提醒任务</td>
+                  <td>按标题、执行时间、接收用户 ID 与任务类型创建定时提醒</td>
+                  <td>创建后确认进入待执行状态并抽查触发记录</td>
+                </tr>
+                <tr>
+                  <td>调用审计</td>
+                  <td>按时间、工具名与结果摘要追溯 AI 的实际调用行为</td>
+                  <td>排查误触发、异常耗时与高频调用的首要依据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>权限控制与误写入回滚</span>
+            </div>
+            <p>涉及重命名、移动、整理写入、删除或对外通知时，必须保持人工确认，不要把 AI 建议直接当成最终媒体身份。如已发生误触发写入，请立即停止相关任务，通过备份或对应 <span class="ui-label">整理记录</span> 恢复，<strong>切勿直接清空整个配置目录</strong>。</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>连接测试失败或请求报错</h3>
+              <ol>
+                <li>按「地址可达性 → 凭据 → 模型 / 能力 → 配额」顺序排查，不要先批量重试；确认提供方地址从 CineChill 容器内部可达（浏览器本机可访问不代表容器可达）。</li>
+                <li><code>401</code> / <code>403</code> 优先检查 <code class="nowrap">API Key</code>、账号与权限；<code>404</code> 检查模型名或接口路径；<code>429</code> 检查配额与服务端限流。</li>
+                <li>若仅外网请求失败，分别前往 <span class="ui-label">代理配置</span> 与 <span class="ui-label">系统健康</span> 检查代理、DNS 与目标连通性；修复后先用 1 条短文本或 1 个已知媒体验证。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>识别结果不准确或季集匹配错误</h3>
+              <ol>
+                <li>将 AI 结果与原文件名、TMDB、Emby 三处逐项对照，明确是标题、年份、季号还是集号错误。</li>
+                <li>降低自动化权限，关闭批量写入与自动重命名，仅用同一条样本重新验证，不要用全库结果判断模型可用性。</li>
+                <li>确认稳定后再接入整理流程；最终写入前保留人工核对，AI 输出仅作为建议。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>响应很慢、重复触发或费用异常</h3>
+              <ol>
+                <li>查看 <span class="ui-label">系统运行日志</span> 中的请求耗时、状态码与重复任务名，区分网络 / 代理延迟还是服务端限流。</li>
+                <li>降低并发、缩小样本与输入上下文，避免通过连续点击 <span class="ui-label">测试连接</span> 判断恢复状态。</li>
+                <li>暂停相关自动任务，确认同一文件不会被整理任务与 AI 反复同时调用，排查完毕后再逐步恢复。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -372,7 +477,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -430,7 +535,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

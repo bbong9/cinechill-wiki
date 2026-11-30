@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版服务器配置把 Emby 和 115 基础连接集中到同一页，是媒体库读取、封面、整理和上传流程的基础。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,158 +275,196 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：服务器配置）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
       </nav>
     </aside>
     <main id="VPContent" class="content">
-      <article class="doc"><p class="eyebrow">控制台 / 服务器配置</p>
-<div class="screenshot-pair" role="group" aria-label="服务器配置 页面截图">
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-light.jpg?v=20260814-original" alt="服务器配置 页面截图">
-  </figure>
-  <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-    <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-dark.jpg?v=20260814-original" alt="服务器配置 页面截图">
-  </figure>
-</div>
-<h1>服务器配置</h1>
-<p class="lead">服务器配置页同时维护 Emby 和 115 主账号。Emby 保存负责媒体库连接；115 保存除了凭据外，还会触发标准目录创建和相关模块绑定。</p>
+      <article class="doc">
+        <header class="doc-header">
+          <p class="eyebrow">系统配置 / 服务器配置</p>
+          <h1>服务器配置</h1>
+          <p class="lead">同页维护 Emby 与 115 主账号连接，是媒体库读取、封面生成、媒体整理与秒传上传的基础。两张独立卡片均按「填写 → 测试连接 → 保存」顺序操作。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">系统配置 → 服务器配置</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">推荐顺序</span>
+              <div class="doc-meta-value">先 Emby，再 115，最后验收</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">反代默认端口</span>
+              <div class="doc-meta-value"><code>8011</code>（以实际发布为准）</div>
+            </div>
+          </div>
+        </header>
 
+        <div class="screenshot-pair" role="group" aria-label="服务器配置 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-light.jpg?v=20260814-original" alt="服务器配置 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/config_115-dark.jpg?v=20260814-original" alt="服务器配置 深色界面截图">
+          </figure>
+        </div>
 
-<section class="action-guide" id="action-guide-server">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>服务器配置：实际操作指南</h2></div>
-  <p class="action-guide-summary">Emby 和 115 是两张独立卡片。每张卡片都按“填写 → 测试连接 → 保存”的顺序操作。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>Emby 卡片填写配置名称、Emby 地址、可选外网地址、Emby 密钥（API Key）和反代端口号；Emby 地址给 CineChill 容器使用，外网地址只用于图片/跳转。</li><li>点击 Emby“测试连接”，看到已连接并读取到媒体库数量后，再点击“保存 Emby”；反代端口要和 Docker/反向代理/防火墙使用同一个实际端口。</li><li>115 卡片填写名称和完整 Cookie，或点击“扫码登录”完成扫码后写入；需要回收站清理时再填写回收站安全码。</li><li>点击 115“测试连接”确认 Cookie 有效，再按需打开“启用同播复制”，最后点击“保存配置”。</li><li>保存后打开系统健康确认标准目录、媒体库本地路径、真实库路径和网关；再到 115 秒传或整理做小文件验证。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>Emby 状态显示已连接并有媒体库数量，115 状态显示 Cookie 有效。</li><li>保存 115 后标准目录可浏览，容器重启后配置仍保留。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>Emby 地址填 127.0.0.1，容器内会指向自己而不是宿主机。</li><li>外网地址能打开但后端连接失败；外网地址和容器内部 Emby 地址不是一回事。</li><li>测试成功后没有点保存，导致刷新/重启后回到旧配置。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-  <h2>适用场景与前置条件</h2>
-  <ul>
-    <li>首次部署、Emby 地址/API Key 变化、115 Cookie 过期、网关端口变化时使用。</li>
-    <li>Emby 地址必须是 CineChill 运行环境可访问的地址；浏览器能访问不代表容器也能访问。</li>
-    <li>准备 Emby API Key，以及 115 Cookie；如果要执行回收站清理，再准备回收站安全码。</li>
-  </ul>
-</section>
+        <section class="doc-section is-first" id="setup-order">
+          <h2>配置与保存顺序</h2>
+          <p>适用于首次部署、Emby 地址或 API Key 变更、115 Cookie 过期以及网关端口调整。开始前请准备 Emby API Key 与 115 Cookie（需清理回收站时另备回收站安全码），并确认 Emby 地址可由 CineChill 运行环境直接访问。</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">填写 Emby 连接与反代端口</div>
+              <p>在 Emby 卡片填入 <span class="ui-label">配置名称</span>（仅用于显示）、<span class="ui-label">Emby 地址</span>（CineChill 容器可访问地址，同 Compose 网络可用服务名）、可选 <span class="ui-label">外网地址</span>（仅用于图片展示与 Emby 跳转，非后端连接地址）、<span class="ui-label">Emby 密钥（API Key）</span> 与 <span class="ui-label">反代端口号</span>（<code>1-65535</code>，初始值可能为 <code>8011</code>，须与 Docker / 反向代理 / 防火墙实际发布的网关端口一致）。</p>
+            </li>
+            <li>
+              <div class="step-title">先测通，再保存 Emby</div>
+              <p>先点击 <span class="ui-label">测试连接</span>，确认显示「已连接」并读取到预期媒体库数量后，再点击 <span class="ui-label">保存 Emby</span>（测试不会自动保存）。若修改了反代端口，在已挂载 Docker Socket 且 Compose 文件可写的前提下，后端会尝试同步端口并重启当前容器。</p>
+            </li>
+            <li>
+              <div class="step-title">填写或扫码写入 115 凭据</div>
+              <p>在 115 卡片填写 <span class="ui-label">名称</span> 与完整 <span class="ui-label">115 Cookie</span>，或点击 <span class="ui-label">扫码登录</span> 扫码成功后点击 <span class="ui-label">写入配置</span>。需要清理回收站时再填写 <span class="ui-label">回收站安全码</span>（勿与登录密码混淆），多人同播需要生成副本时按需打开 <span class="ui-label">启用同播复制</span>（非网盘登录开关）。</p>
+            </li>
+            <li>
+              <div class="step-title">测通 115 后保存以生成标准目录</div>
+              <p>点击 115 卡片的 <span class="ui-label">测试连接</span> 确认返回「Cookie 有效」，再点击 <span class="ui-label">保存配置</span>。保存会持久化 115 主账号，并在远端与本地自动创建或校验标准目录、刷新相关模块绑定。</p>
+            </li>
+            <li>
+              <div class="step-title">用系统健康与小样本完成验收</div>
+              <p>打开 <span class="ui-label">系统健康</span> 确认 Emby、115 标准目录、媒体库本地路径、真实库本地路径与网关均正常；随后到 <span class="ui-label">115秒传</span> 或 <span class="ui-label">一条龙菜单</span> 跑通一个小文件整理 / STRM 验证，确认结果路径与 Emby 刷新符合预期。</p>
+            </li>
+          </ol>
 
-<section class="card">
-  <h2>配置 Emby</h2>
-  <ol>
-    <li>在 Emby 卡片填写“配置名称”。它只是当前配置的显示名称。</li>
-    <li>填写“Emby 地址”，例如使用容器网络时可填写页面占位符所示的服务地址形式。</li>
-    <li>按需填写“外网地址（用于图片展示 / Emby 跳转）”。它不是容器内部连接地址。</li>
-    <li>填写“Emby 密钥（API Key）”。</li>
-    <li>填写“反代端口号”，必须是 <code>1-65535</code> 的数字；页面初始值可能为 <code>8011</code>；以实际 Compose、反向代理和防火墙发布的网关端口为准，不能把它当成固定值。</li>
-    <li>先点击“测试连接”，确认返回媒体库数量，再点击“保存 Emby”。测试不会替代保存。</li>
-  </ol>
-  <p>保存 Emby 只更新 Emby 配置；如果反代端口发生变化，后端会尝试通过 Docker/Compose 同步并重启当前容器，但前提是 Docker Socket 和可写 Compose 条件满足。</p>
-</section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>Emby 显示「已连接」并读取到预期媒体库数量，115 显示「Cookie 有效」。</li>
+                <li><span class="ui-label">系统健康</span> 中「115 标准目录」「媒体库本地路径」「真实库本地路径」与网关状态全部正常。</li>
+                <li>115 标准目录可浏览，重启容器后配置仍完整保留，小样本整理与 Emby 刷新通过。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>Emby 地址填写 <code>127.0.0.1</code> 或 <code>localhost</code>，导致容器内访问自身而非宿主机；浏览器能打开外网地址不代表容器后端可达。</li>
+                <li>点击 <span class="ui-label">测试连接</span> 成功后忘记点保存，刷新或重启后回到旧配置。</li>
+                <li>未测通 Emby 与 115 就急着开启站点监控、自动订阅或全量整理，导致多页面报错难以定位源头。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>配置 115</h2>
-  <ol>
-    <li>填写“名称”和完整的“115 Cookie”，或点击“扫码登录”生成二维码并在扫码成功后“写入配置”。</li>
-    <li>点击“测试连接”，确认返回 Cookie 有效；测试不会把输入自动保存。</li>
-    <li>填写“回收站安全码”（仅在需要清理回收站时使用）。</li>
-    <li>按需打开“启用同播复制”。它用于多人同时观看同一视频时生成副本，不是网盘登录开关。</li>
-    <li>点击“保存配置”。保存会持久化 115 配置，并创建/校验标准目录与本地目录。</li>
-  </ol>
-</section>
+        <section class="doc-section" id="directories-and-paths">
+          <h2>自动创建目录与三方路径对齐</h2>
+          <p>点击 115 的 <span class="ui-label">保存配置</span> 后，后端会以远程根目录（默认 <code>影视库</code>）自动创建或校验 <code>媒体目录</code>、<code>秒传目录</code>、<code>失败目录</code>、<code>转存目录</code>、<code>重复目录</code>、<code>洗版目录</code>，并在本地媒体根目录下创建 <code>媒体库</code> 与 <code>真实库</code>。同时，网关实际端口由 Emby 卡片中的 <span class="ui-label">反代端口号</span> 决定，Docker / NAS 必须发布同一端口。</p>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>路径对象</th>
+                  <th>应指向的目标</th>
+                  <th>配置与核对要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Emby 媒体库</td>
+                  <td>与 CineChill 共用同一宿主机媒体根目录</td>
+                  <td>两侧容器内路径也须一致，否则 Emby 与 CineChill 看到的内容不互通</td>
+                </tr>
+                <tr>
+                  <td>MoviePilot 硬链接</td>
+                  <td>下载完成后交给 CineChill 的待处理目录</td>
+                  <td>须可写、同文件系统，且 CineChill 容器可直接读取</td>
+                </tr>
+                <tr>
+                  <td>115 整理目录</td>
+                  <td>保存服务器配置后生成的远程标准子目录</td>
+                  <td>切勿把根目录当任务目标，须进入具体的媒体 / 秒传 / 整理目录再选择</td>
+                </tr>
+                <tr>
+                  <td>本地媒体库 / 真实库</td>
+                  <td>CineChill 运行环境内的本地映射目录</td>
+                  <td>核对宿主机写入权限与容器内路径一致，避免任务成功但文件落不到 Emby</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>字段与自动创建目录</h2>
-  <ul>
-    <li><strong>115 Cookie：</strong>用于 115 连接、转存、秒传、整理和目录检查。</li>
-    <li><strong>回收站安全码：</strong>手动清理或计划清理回收站时使用；不要与登录密码混淆。</li>
-    <li><strong>启用同播复制：</strong>控制同播副本策略，保存后由后端读取。</li>
-    <li><strong>标准目录：</strong>保存时以远程根目录名（默认“影视库”）创建“媒体目录、秒传目录、失败目录、转存目录、重复目录、洗版目录”；本地根目录下创建“媒体库”和“真实库”。</li>
-    <li><strong>网关端口：</strong>实际由 Emby 配置中的反代端口决定，Docker/NAS 必须发布相同端口。</li>
-  </ul>
-</section>
+        <section class="doc-section" id="backup-rollback">
+          <h2>备份与回滚原则</h2>
+          <ul>
+            <li><strong>先备配置目录</strong>：修改前备份持久化配置目录（<code>/app/config</code>），其中的 115 / Emby 凭据与登录状态属于高价值数据。</li>
+            <li><strong>有序回滚</strong>：若新目录绑定不符合预期，先停止自动任务，恢复配置备份后重启，再重新运行 <span class="ui-label">系统健康</span> 检查。</li>
+          </ul>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>切勿直接删除远程 115 目录</span>
+            </div>
+            <p>不要为了回滚配置而直接删除远程 115 目录，远程删除可能造成不可逆的数据损失。若标准目录绑定异常，应先修复 Cookie 再重新点击 <span class="ui-label">保存配置</span>，由后端重新解析目录 CID。</p>
+          </div>
+        </section>
 
-<section class="card">
-  <h2>首次验证</h2>
-  <ol>
-    <li>Emby 卡片显示“已连接”，并读取到预期媒体库。</li>
-    <li>115 卡片显示“Cookie 有效”。</li>
-    <li>保存 115 后，打开系统健康确认“115 标准目录”“媒体库本地路径”“真实库本地路径”正常。</li>
-    <li>运行一个小范围整理/STRM 测试，确认结果路径和 Emby 刷新符合预期。</li>
-  </ol>
-</section>
-
-<section class="card">
-  <h2>失败排查</h2>
-  <ul>
-    <li>Emby 测试失败：检查地址、API Key、HTTPS 证书可达性和容器网络；先不要运行整理任务。</li>
-    <li>115 Cookie 无效：重新扫码或更新 Cookie 后再测试；保存新 Cookie 会使旧客户端缓存失效并刷新相关监听。</li>
-    <li>保存 115 失败：通常是 Cookie 无效、本地媒体根目录不可写或远程目录创建失败；查看错误提示和系统日志。</li>
-    <li>网关未监听：检查反代端口是否已经发布，若不是 Compose 管理或 Compose 未挂载，手动更新端口映射并重建容器。</li>
-    <li>标准目录检查失败：先修复 Cookie，再重新保存配置，让后端重新解析远程目录 CID。</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h2>备份与回滚</h2>
-  <ul>
-    <li>修改前备份持久化配置目录；其中 115/Emby 配置和登录凭据是高价值数据。</li>
-    <li>如果新目录绑定不符合预期，先停止自动任务，恢复配置备份，再启动并重新运行系统健康。</li>
-    <li>不要为了回滚直接删除远程 115 目录；远程目录删除可能造成不可逆的数据损失。</li>
-  </ul>
-</section>
-<!-- FLOW-SERVER-20260814 -->
-<section class="card">
-  <h2>它在完整流程中的作用</h2>
-  <p>服务器配置是所有后续功能的地基：Emby 决定 CineChill 能否读取媒体库，115 配置决定远程标准目录、秒传、整理和真实库任务能否工作。两张卡片都要“测试成功”后再保存，不能只填写地址就开始整理。</p>
-  <h3>小白推荐的保存顺序</h3>
-  <ol>
-    <li>先保存 Emby：测试连接能读到媒体库，再保存配置。</li>
-    <li>再保存 115：测试 Cookie 有效，再保存配置，让后端创建或校验标准目录。</li>
-    <li>打开系统健康，确认 Emby、115 标准目录、媒体库本地路径、真实库本地路径和网关均正常。</li>
-  </ol>
-  <h3>三套服务的路径必须能对应</h3>
-  <table><thead><tr><th>对象</th><th>应该指向</th><th>小白注意</th></tr></thead><tbody>
-    <tr><td>Emby 媒体库</td><td>与 CineChill 使用同一个宿主机媒体根目录</td><td>容器内路径也要一致，否则 Emby 看得到而 CineChill 看不到。</td></tr>
-    <tr><td>MoviePilot 硬链接目录</td><td>下载完成后交给 CineChill 的待处理目录</td><td>必须可写、同文件系统，且 CineChill 容器能访问。</td></tr>
-    <tr><td>115 整理目录</td><td>服务器配置保存后生成的标准目录</td><td>不要把根目录当成任务目标；先进入具体整理目录再选择。</td></tr>
-    <tr><td>本地媒体库 / 真实库</td><td>CineChill 运行环境中的本地映射目录</td><td>确认宿主机权限和容器内路径一致，避免任务成功但文件落不到 Emby。</td></tr>
-  </tbody></table>
-  <p><strong>不要急着做的事：</strong>不要在还没通过 Emby / 115 测试时启动站点监控、自动订阅或全量整理；错误会同时出现在多个页面，很难判断源头。</p>
-</section>
-
-
-<!-- DETAIL-TROUBLESHOOT-SERVER-20260814 -->
-<section class="card">
-  <h2>按现象排查：服务器配置</h2>
-  <h3>Emby 测试连接失败</h3>
-  <ol>
-    <li>先看错误类型：超时查地址和网络，401/403 查 API Key，读取媒体库为空查 Emby 用户权限和库路径。</li>
-    <li>地址不要填 CineChill 容器内的 <code>localhost</code> 或 <code>127.0.0.1</code>；同一 Compose 网络才使用服务名，Emby 使用 Host 网络时填写 NAS/服务器可达地址。</li>
-    <li>从 CineChill 容器验证可达性：<code>docker exec cinechill sh -c 'getent hosts emby || true'</code>；有 curl 时再请求同一个地址，浏览器能打开不能替代容器验证。</li>
-    <li>API Key 重新复制后只点击“测试连接”，返回媒体库数量正确再点击“保存 Emby”。</li>
-    <li>修复后到“系统健康”确认 Emby API 正常，再进入整理或封面页面。</li>
-  </ol>
-  <h3>115 Cookie 测试失败或保存后标准目录为空</h3>
-  <ol>
-    <li>重新扫码或重新复制完整 Cookie，去掉首尾空格和换行；先测试，不要直接保存一串未验证的 Cookie。</li>
-    <li>测试显示 Cookie 有效但保存失败：检查 <code>/media</code> 和 <code>/app/config</code> 是否可写，再查看系统日志第一条错误。</li>
-    <li>标准目录缺失：保存配置会重新解析远程根目录；不要手工填写或删除 CID，先修复 Cookie 后重新保存。</li>
-    <li>系统健康中“115 标准目录”正常后，再到 115 秒传选择具体的媒体、秒传或失败目录。</li>
-  </ol>
-  <h3>网关端口可配置但访问不到</h3>
-  <ol>
-    <li>确认配置中的反代端口、Compose 左侧发布端口和反向代理上游端口是同一个值；容器内端口仍按当前镜像固定值处理。</li>
-    <li>执行 <code>docker compose ps</code> 和 <code>docker port cinechill</code>，确认端口真的发布，不要只看页面保存成功。</li>
-    <li>直连端口正常、域名不通：检查反向代理路径、WebSocket/SSE 和防火墙；直连也不通才回 Docker 端口和容器日志。</li>
-    <li>改端口后重新创建容器，再到系统健康和实际 STRM 播放各验证一次。</li>
-  </ol>
-  <p><strong>不要混合排查：</strong>服务器配置只先解决 Emby、115、路径和网关；MoviePilot、RSS、封面和整理任务要等这四项通过后再查。</p>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>不要混合排查</span>
+            </div>
+            <p>本页优先解决 Emby、115、路径和网关四项基础连接；MoviePilot、RSS、封面与整理任务请等这四项全部通过后再查。</p>
+          </div>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>Emby 测试连接失败</h3>
+              <ol>
+                <li>按错误类型分流：超时查地址、HTTPS 证书可达性与容器网络；<code>401</code> / <code>403</code> 查 API Key；媒体库为空查 Emby 用户权限与库路径。修复前不要运行整理任务。</li>
+                <li>切勿填写容器内的 <code>localhost</code> 或 <code>127.0.0.1</code>；同 Compose 网络用服务名，Emby 为 Host 网络时填写 NAS / 服务器可达地址。</li>
+                <li>在容器内实测可达性：<code>docker exec cinechill sh -c 'getent hosts emby || true'</code>，有 <code>curl</code> 时直接请求同一地址，不要以浏览器能打开替代容器验证。</li>
+                <li>重新复制 API Key 后先点 <span class="ui-label">测试连接</span>，确认返回媒体库数量再点 <span class="ui-label">保存 Emby</span>，随后到 <span class="ui-label">系统健康</span> 确认 Emby API 正常。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>115 Cookie 测试失败或保存失败</h3>
+              <ol>
+                <li>重新扫码或复制完整 Cookie，去除首尾空格与换行，先点 <span class="ui-label">测试连接</span>，不要直接保存未验证的值。保存新 Cookie 会使旧客户端缓存失效并刷新相关监听。</li>
+                <li>测试显示 Cookie 有效但保存失败时，检查 <code>/media</code> 与 <code>/app/config</code> 写入权限以及远程目录是否创建失败，并查看 <span class="ui-label">系统运行日志</span> 的第一条报错。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>保存后标准目录为空或校验失败</h3>
+              <ol>
+                <li>不要手工填写或删除目录 CID；先修复 Cookie 再重新点击 <span class="ui-label">保存配置</span>，让后端重新解析远程根目录与子目录 CID。</li>
+                <li>待 <span class="ui-label">系统健康</span> 中「115 标准目录」恢复正常后，再到 <span class="ui-label">115秒传</span> 选择具体的媒体、秒传或失败目录。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>网关端口已配置但访问不到</h3>
+              <ol>
+                <li>确认配置中的 <span class="ui-label">反代端口号</span>、Compose 左侧发布端口与反向代理上游端口完全一致；容器内端口仍按当前镜像固定值处理。</li>
+                <li>执行 <code>docker compose ps</code> 与 <code>docker port cinechill</code> 核对端口是否真实发布；非 Compose 管理或未挂载可写 Compose 时，需手动更新端口映射并重建容器。</li>
+                <li>直连端口正常但域名不通时，检查反向代理路径、WebSocket / SSE 转发与防火墙；端口调整重建后，在 <span class="ui-label">系统健康</span> 与实际 STRM 播放各复验一次。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -451,7 +489,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -509,7 +547,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

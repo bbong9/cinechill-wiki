@@ -6,7 +6,7 @@
   <title>发现推荐 | CineChill Wiki</title>
   <meta name="description" content="新版“发现推荐”用于查看推荐源状态、筛选已入库/未入库内容，并作为后续订阅或整理的起点。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：发现推荐）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,111 +286,161 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">控制台 / 发现推荐</p>
+        <header class="doc-header">
+          <p class="eyebrow">发现与统计 / 发现推荐</p>
+          <h1>发现推荐</h1>
+          <p class="lead">将推荐源浏览、关键词搜索、Emby 入库状态检查、详情核对与 MoviePilot 订阅收拢到同一条工作流。本页只负责发现、核对与发起订阅，不替代后续下载、硬链接、115 秒传或媒体整理。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">发现与统计 → 发现推荐</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">前置依赖</span>
+              <div class="doc-meta-value">Emby、TMDB、MoviePilot（可选）</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">功能边界</span>
+              <div class="doc-meta-value">仅发起订阅，不直接下载整理</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">发现页把推荐源、搜索、入库状态、详情核对和 MoviePilot 订阅放在同一条工作流里。它负责“发现与判断”，不替代后续的资源搜索、转存或媒体整理。</p>
+        <div class="screenshot-pair" role="group" aria-label="发现推荐 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/media_subscribe-light.jpg?v=20260814-original" alt="发现推荐 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/media_subscribe-dark.jpg?v=20260814-original" alt="发现推荐 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="发现推荐 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/media_subscribe-light.jpg?v=20260814-original" alt="发现推荐 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/media_subscribe-dark.jpg?v=20260814-original" alt="发现推荐 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="discover-steps">
+          <h2>推荐操作顺序</h2>
+          <p>使用前请确认 Emby 连接正常（用于判断入库状态）及发现源可用；如需发送订阅或搜索候选资源，请先在 <span class="ui-label">工具箱</span> 完成 <span class="ui-label">MoviePilot</span> 与 <span class="ui-label">Forward 模块</span> 配置：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">选择推荐来源并等待筛选加载</div>
+              <p>进入 <span class="ui-label">发现推荐</span> 后，先在 <span class="ui-label">来源</span> 切换推荐源并等待动态筛选出现，再按需组合 <span class="ui-label">电影 / 电视剧</span> 与 <span class="ui-label">已入库 / 未入库</span> 条件。</p>
+            </li>
+            <li>
+              <div class="step-title">检索目标并做小范围状态对照</div>
+              <p>在搜索框输入电影、电视剧名称、年份或 TMDB 关键词；清空搜索词即可返回当前来源主网格。首次建议先选 1 个来源与 <span class="ui-label">未入库</span> 筛选，打开 1 部已入库与 1 部未入库条目核对状态是否准确。</p>
+            </li>
+            <li>
+              <div class="step-title">进入详情核对身份与分季集数</div>
+              <p>点击海报卡片查看标题、年份、类型、评分与 <code class="nowrap">TMDB ID</code>。电视剧务必展开季信息和单集状态，确认整季、部分或未入库集数，避免对已有内容重复订阅。</p>
+            </li>
+            <li>
+              <div class="step-title">单条发起 MP 订阅或候选搜索</div>
+              <p>电影直接点击 <span class="ui-label">MP订阅</span>；电视剧先选择整部或指定季再发起订阅，发送后切勿重复点击（再次点击按钮可 <span class="ui-label">取消订阅</span>）。如需查找合法授权媒体的候选资源，在详情页先选 1 个搜索源再点击 <span class="ui-label">搜索资源</span>，观察返回结果后再决定后续处理，勿立即批量转存。</p>
+            </li>
+            <li>
+              <div class="step-title">前往订阅系统跟进后续链路</div>
+              <p>回到 <span class="ui-label">订阅系统</span> 确认记录落库，再由 <span class="ui-label">站点管理</span> 与 MoviePilot 继续执行下载、硬链接与入库流程。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>卡片标题、年份、类型与 <code class="nowrap">TMDB ID</code> 准确，详情页的季集入库状态与 Emby 实际媒体库大致一致。</li>
+                <li><span class="ui-label">订阅系统</span> 出现对应记录，且 MoviePilot 外部任务建立后才算真正进入下载链路。</li>
+                <li>候选资源搜索返回明确列表或状态提示，无接口报错。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>推荐来源或动态筛选尚未加载完成就反复发起搜索。</li>
+                <li>电视剧未先确认季集直接订阅整部，导致下载范围过大或重复处理。</li>
+                <li>把「已发送订阅」当成下载 / 入库完成，或在入库状态不准时批量订阅。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-media_subscribe">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>发现推荐：实际操作指南</h2></div>
-  <p class="action-guide-summary">发现推荐只负责搜索、核对和发起订阅。电视剧先看季集，电影先核对年份和 TMDB，再点击 MP 订阅。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>选择来源，等待动态筛选出现；用“搜索电影 / 电视剧 / TMDB”输入标题、年份或 TMDB 关键词。</li><li>用“已入库/未入库”和电影/电视剧筛选结果，点击海报卡片进入详情。</li><li>电视剧展开季信息和单集状态，确认未入库集数；电影确认年份、类型和 TMDB 标识。</li><li>电影直接点击“MP订阅”；电视剧选择整部或指定季，订阅后不要重复点击。需要候选时先选择资源搜索源再点“搜索资源”。</li><li>回“订阅系统”确认记录出现，再到站点管理/MoviePilot 查看后续下载；发现页本身不会下载或整理。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>卡片标题、年份、类型和 TMDB ID 正确，详情的季集状态与 Emby 大致一致。</li><li>订阅系统出现对应记录，MoviePilot 外部任务出现后才算进入下载链路。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>来源或动态筛选还没加载就反复搜索。</li><li>没有先选电视剧季集，直接订阅整部导致范围过大。</li><li>把“已发送订阅”当成下载/入库完成。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>按推荐源浏览电影或电视剧，筛选“已入库 / 未入库”。</li>
-        <li>核对标题、年份、类型、评分、详情和分季集数后，再决定是否订阅。</li>
-        <li>准备好可用的发现源；需要发送订阅时，还要先完成工具箱中的 MoviePilot 配置。</li>
-      </ul>
-    </section>
+        <section class="doc-section" id="fields-and-status">
+          <h2>字段与状态含义</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>页面要素</th>
+                  <th>数据来源与行为</th>
+                  <th>核对与使用边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>来源</td>
+                  <td>读取后端返回的推荐发现源列表</td>
+                  <td>不可用时会显示错误或空态，应排查配置而非反复刷新</td>
+                </tr>
+                <tr>
+                  <td>入库状态</td>
+                  <td>基于 Emby 媒体库检查生成 <span class="ui-label">已入库</span> / <span class="ui-label">未入库</span> 标记</td>
+                  <td>剧集季卡细分整季、部分或未入库；不准时先查 Emby 连接与刷新</td>
+                </tr>
+                <tr>
+                  <td>MP 订阅</td>
+                  <td>使用 <code class="nowrap">TMDB ID</code>、媒体类型与可选季号调用 MoviePilot</td>
+                  <td>缺少有效 <code class="nowrap">TMDB ID</code> 时不会发送；再次点击可取消对应订阅</td>
+                </tr>
+                <tr>
+                  <td>搜索资源</td>
+                  <td>读取 <span class="ui-label">Forward 模块</span> 配置的搜索源查询候选</td>
+                  <td>未配置 Forward 时会提示先配置；仅针对合法授权媒体做后续处理</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-    <section class="card">
-      <h2>按页面顺序操作</h2>
-      <ol>
-        <li>从左侧主导航直接进入“发现推荐”。</li>
-        <li>先在“来源”切换推荐源，再按需要使用“电影 / 电视剧”等筛选条件。</li>
-        <li>用搜索框输入电影、电视剧或 TMDB 关键词；删除搜索词可回到当前来源网格。</li>
-        <li>点击卡片进入详情，先看“已入库 / 未入库”状态；电视剧还要展开季和集，避免把已有内容重复处理。</li>
-        <li>需要订阅时点击卡片上的“MP订阅”，或在详情里选择整部 / 指定季；再次点击可取消对应订阅。</li>
-        <li>如果要找候选资源，在详情里点击“搜索资源”，只对当前合法授权媒体做后续处理。</li>
-      </ol>
-    </section>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>误订阅与后台任务撤回说明</span>
+            </div>
+            <p>发现误操作时应立即停止继续发送订阅或转存。误订阅可在同一条目上再次点击 <span class="ui-label">取消订阅</span>，并到 <span class="ui-label">订阅系统</span> 核对记录已移除；关闭页面不会自动回滚已发出的后台任务，需前往对应页面手动取消或删除。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段与状态怎么理解</h2>
-      <ul>
-        <li><strong>来源：</strong>后端返回的发现源列表；来源不可用时页面会显示错误或空状态，不要靠重复刷新解决配置问题。</li>
-        <li><strong>状态：</strong>“已入库 / 未入库”来自 CineChill 对 Emby 媒体库的检查；电视剧的季卡会显示整季、部分或未入库。</li>
-        <li><strong>MP订阅：</strong>使用条目的 TMDB ID、媒体类型和可选季号调用 MoviePilot；没有有效 TMDB ID 时不会发送。</li>
-        <li><strong>搜索资源：</strong>读取 Forward 配置的搜索源。没有配置 Forward 时，详情会提示先配置资源搜索源。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>先只切换一个来源和一个“未入库”筛选，确认结果能加载。</li>
-        <li>打开一部已有条目和一部未入库条目，对照状态、年份和 TMDB ID。</li>
-        <li>只对一部电影或电视剧发送一次 MP 订阅，回到订阅管理确认记录，再决定是否继续。</li>
-        <li>若使用资源搜索，只选一个搜索源并观察返回是否为空、成功或报错；不要立即批量转存。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>结果为空：</strong>先确认来源接口和筛选条件；清除搜索词后再看来源主网格。</li>
-        <li><strong>入库状态不准：</strong>先检查 Emby 连接和媒体库刷新状态；不要据此批量订阅。</li>
-        <li><strong>误订阅：</strong>在同一条目上再次点击“取消订阅”，并到订阅管理核对记录是否已移除。</li>
-        <li><strong>资源搜索失败：</strong>检查 Forward 是否启用、是否至少保留一个搜索源，再查看系统运行日志。</li>
-        <li>发现误操作时，停止继续发送订阅或转存；已经发出的后台任务不会由关闭页面自动回滚，按对应页面的取消 / 删除入口处理。</li>
-      </ul>
-    </section>
-<!-- FLOW-MEDIA-SUBSCRIBE-20260814 -->
-<section class="card">
-  <h2>发现推荐 → MoviePilot 订阅</h2>
-  <ol>
-    <li>先确认 Emby 连接正常，使页面能判断“已入库 / 未入库”。</li>
-    <li>搜索或浏览推荐源，核对标题、年份、TMDB ID、媒体类型和季集。</li>
-    <li>只对一个未入库条目点击“MP订阅”，电视剧先确认整部还是指定季。</li>
-    <li>到“订阅系统”确认记录已建立，再由站点管理和 MoviePilot 继续下载链路。</li>
-  </ol>
-  <p><strong>小白注意：</strong>发现推荐只负责发现和发起订阅，不负责硬链接、115 秒传或最终入库。不要在结果不准时批量订阅。</p>
-</section>
-
-
-<!-- DETAIL-TROUBLESHOOT-DISCOVERY-20260814 -->
-<section class="card">
-  <h2>按结果排查：发现推荐</h2>
-  <h3>发现列表为空或结果很少</h3>
-  <ol>
-    <li>确认 TMDB 配置和网络检测正常，再检查筛选的类型、年份、评分和分页范围。</li>
-    <li>先清除一个筛选条件验证是否有结果；不要一次性改动全部筛选，避免不知道是哪一项过滤了结果。</li>
-    <li>结果出现后打开详情核对 TMDB ID、年份和媒体类型，再发送订阅。</li>
-  </ol>
-  <h3>点击订阅后没有进入订阅系统</h3>
-  <ol>
-    <li>记录标题、TMDB ID、季号和点击时间，去 MoviePilot 配置页测试连接。</li>
-    <li>检查系统日志中的订阅接口结果；如果返回已存在，不要重复点击。</li>
-    <li>回订阅系统按 TMDB ID 和时间搜索，确认订阅落库后才进入站点监控。</li>
-  </ol>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>发现列表为空或结果很少</h3>
+              <ol>
+                <li>先确认 <span class="ui-label">TMDB 配置</span>、来源接口与网络检测正常，再检查类型、年份、评分与分页筛选范围。</li>
+                <li>清空搜索词回到来源主网格，或每次只清除 1 个筛选条件验证结果，避免一次改动全部筛选而无法定位过滤项。</li>
+                <li>结果恢复后先打开详情核对 <code class="nowrap">TMDB ID</code>、年份与媒体类型，再发送订阅。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>点击订阅后没有进入订阅系统</h3>
+              <ol>
+                <li>记录条目标题、<code class="nowrap">TMDB ID</code>、季号与点击时间，先到 <span class="ui-label">MoviePilot</span> 配置页测试连接。</li>
+                <li>查看 <span class="ui-label">系统运行日志</span> 中的订阅接口响应；若返回「已存在」切勿重复点击。</li>
+                <li>回到 <span class="ui-label">订阅系统</span> 按 <code class="nowrap">TMDB ID</code> 与时间检索，确认落库后再跟进站点监控。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>入库状态不准或资源搜索失败</h3>
+              <ol>
+                <li>入库状态与实际库不符时，先检查 Emby 连接并刷新 Emby 媒体库，在核实前切勿批量订阅。</li>
+                <li>资源搜索报错时，检查 <span class="ui-label">Forward 模块</span> 是否启用且至少保留一个有效搜索源，再查看 <span class="ui-label">系统运行日志</span> 定位原因。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -411,7 +465,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -469,7 +523,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

@@ -6,7 +6,7 @@
   <title>自动封面 | CineChill Wiki</title>
   <meta name="description" content="新版自动封面按 Cron 任务执行，可配置取图模式、布局预设、目标媒体库和启停状态。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：自动封面）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,132 +286,210 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">控制台 / 自动封面</p>
+        <header class="doc-header">
+          <p class="eyebrow">封面系统 / 自动封面</p>
+          <h1>自动封面</h1>
+          <p class="lead">将模板、取图模式、目标媒体库与 Cron 调度组合为后台定时任务，支持创建、编辑、试运行、立即运行、启停与删除。应用封面会覆盖目标库现有封面，启用前必须先做单库验证与备份。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">封面系统 → 自动封面</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">调度方式</span>
+              <div class="doc-meta-value">五段式 <code>Cron</code> 表达式</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">前置准备</span>
+              <div class="doc-meta-value">模板预览通过与快照备份</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">自动封面页把模板、取图模式、目标媒体库和 Cron 调度组合成后台任务。任务支持创建、编辑、试运行、立即运行、启停和删除；“应用封面”属于可能覆盖现有封面的操作。</p>
+        <div class="screenshot-pair" role="group" aria-label="自动封面 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/auto-light.jpg?v=20260814-original" alt="自动封面 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/auto-dark.jpg?v=20260814-original" alt="自动封面 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="自动封面 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/auto-light.jpg?v=20260814-original" alt="自动封面 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/auto-dark.jpg?v=20260814-original" alt="自动封面 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="auto-workflow">
+          <h2>启用前准备与创建顺序</h2>
+          <p>自动封面是后台定时任务，而非实时预览工具。首次配置请按以下 5 步完成单库验证，再开启全量或定时调度：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">核对模板就绪并创建封面快照</div>
+              <p>确认模板已在 <a href="/cinechill-wiki/wiki/custom.html">封面设计</a> 中另存并预览成功，字体、素材与 Emby 连接正常；先到 <a href="/cinechill-wiki/wiki/cover_backup.html">封面备份</a> 创建最近一次可恢复快照。</p>
+            </li>
+            <li>
+              <div class="step-title">创建停用状态的低频测试任务</div>
+              <p>进入 <span class="ui-label">封面系统 → 自动封面</span>，点击 <span class="ui-label">添加任务</span>，填写任务名称与合理的 <span class="ui-label">执行频率 (Cron)</span>，并将任务保持为<strong>停用</strong>状态。</p>
+            </li>
+            <li>
+              <div class="step-title">限定单个测试库并关闭自动扩库</div>
+              <p>选择取图模式、布局模式和对应预设（预设必须属于当前布局），在 <span class="ui-label">目标媒体库</span> 中<strong>仅勾选一个测试库</strong>，首次务必关闭 <span class="ui-label">自动添加新建库</span>，避免新库被自动纳入批量覆盖范围。</p>
+            </li>
+            <li>
+              <div class="step-title">试运行并手动执行单库验收</div>
+              <p>在弹窗中先点击 <span class="ui-label">试运行</span> 查看小范围效果；确认无误后点击 <span class="ui-label">创建任务</span>，再通过任务卡片的 <span class="ui-label">运行</span> 按钮手动执行一次，检查日志无渲染、权限和 Emby 报错，并回 Emby 核对目标库封面。</p>
+            </li>
+            <li>
+              <div class="step-title">确认稳定后再启用 Cron 与扩大范围</div>
+              <p>单库效果完全符合预期后，再开启 <code>Cron</code> 调度、勾选更多目标库或按需打开 <span class="ui-label">自动添加新建库</span>。后续修改任务参数前请先停用，修改后同样需重新做单库验证。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>试运行与手动运行均有完成记录，Emby 目标媒体库封面与模板预期一致。</li>
+                <li>启用后任务卡片显示下次运行时间，任务历史可查看每次执行结果。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>一创建就勾选全库并立刻启用，导致一次覆盖范围过大。</li>
+                <li>停用或删除任务后误以为封面会自动恢复；实际恢复必须到 <span class="ui-label">封面备份</span> 执行。</li>
+                <li>任务报错时连续点击 <span class="ui-label">运行</span>，造成多个并发任务同时修改封面。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-auto">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>自动封面：实际操作指南</h2></div>
-  <p class="action-guide-summary">自动封面是定时任务，不是实时预览。必须先用手动封面验证模板，再创建单库、低频、停用状态的任务。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>确认模板、字体、素材和 Emby 连接正常，先在封面备份创建快照。</li><li>点击添加任务，填写任务名称和 Cron，选择取图模式、布局、预设和一个测试媒体库。</li><li>首次关闭“自动添加新建库”，关闭任务启用，先点击试运行查看效果。</li><li>试运行确认成功后创建任务，再用任务卡片的运行按钮手动执行一次。</li><li>确认 Emby 封面正确后再启用 Cron；调整任务时先停用，删除任务只删除调度，不会自动恢复已应用封面。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>试运行和手动运行都有完成记录，目标库封面正确。</li><li>启用后页面显示下次运行时间，任务历史能看到每次结果。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>一创建就启用全库任务，导致一次覆盖范围过大；先单库试运行。</li><li>停用任务就以为封面自动恢复；恢复要到封面备份执行。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>模板已经在手动封面中验证，需要按计划更新一个或多个媒体库。</li>
-        <li>准备稳定的模板、可用字体 / 素材、Emby 连接和一个测试媒体库。</li>
-        <li>批量前必须先做封面备份；新任务先停用或只选一个媒体库。</li>
-      </ul>
-    </section>
+        <section class="doc-section" id="saved-library-selection">
+          <h2>修改任务后核对选库与排除项保存</h2>
+          <p><code>v1.0.0.74</code> 已包含自动封面配置保存修复。若旧版本曾出现「保存后恢复原样」，请先核对当前运行版本，不要反复删除并重建任务：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">停用定时并核对基础选项</div>
+              <p>编辑一条测试任务，先停用定时执行，逐项核对目标媒体库、布局模式与所选预设。</p>
+            </li>
+            <li>
+              <div class="step-title">显式排除不需要处理的媒体库</div>
+              <p>开启 <span class="ui-label">自动添加新建库</span> 时，将不想处理的库从选择中排除；自动扩展范围不应把已排除的库重新加入。</p>
+            </li>
+            <li>
+              <div class="step-title">重开弹窗与刷新页面双重确认</div>
+              <p>保存并关闭弹窗后再次打开编辑，逐项核对选中与排除状态；随后刷新整个页面再检查一次。</p>
+            </li>
+            <li>
+              <div class="step-title">单库验证后再恢复定时调度</div>
+              <p>先对测试库手动运行一次，到 Emby 确认目标库已更新且排除库未被触碰，再恢复定时执行；容器正常重启后配置也应完整保留。</p>
+            </li>
+          </ol>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>若 v1.0.0.74 仍出现保存失败</span>
+            </div>
+            <p>先查看保存操作时的错误提示及系统运行日志，确认访问的不是旧容器实例，并核对容器内 <code>/app/config</code> 持久化挂载；<strong>不要通过删除配置目录来尝试修复。</strong></p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>进入“封面系统 → 自动封面”；如果当前没有任务，点击页面上的“添加任务”卡片创建任务。</li>
-        <li>填写任务名称和“执行频率 (Cron)”，选择是否启用。</li>
-        <li>按需打开“自动添加新建库”；首次建议关闭，避免新媒体库自动加入批量范围。</li>
-        <li>选择取图模式、布局模式和预设；在“目标媒体库”只勾选一个测试库。</li>
-        <li>任务创建后按页面提供的试运行/运行入口先做单库验证；执行前确认可能覆盖目标封面。</li>
-        <li>在弹窗中点击“试运行”做一次小范围验证；确认结果后点击“创建任务”，再用任务卡片“运行”或启用 Cron。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-lifecycle">
+          <h2>字段说明与任务生命周期</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段 / 动作</th>
+                  <th>行为说明与边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>执行频率 (Cron)</td>
+                  <td>后台定时调度表达式；设置频率不要高于媒体库的实际更新节奏。</td>
+                </tr>
+                <tr>
+                  <td>自动添加新建库</td>
+                  <td>运行时自动纳入当前新增的 Emby 媒体库，会让处理范围动态扩大，首次建议关闭。</td>
+                </tr>
+                <tr>
+                  <td>取图 / 布局 / 预设</td>
+                  <td>共同决定素材来源与渲染方式；所选预设必须归属于当前布局模式。</td>
+                </tr>
+                <tr>
+                  <td>目标媒体库</td>
+                  <td>固定勾选的处理范围，页面显示已选数量；首次验证须显式勾选单个测试库。</td>
+                </tr>
+                <tr>
+                  <td>运行</td>
+                  <td>立即启动一次后台处理，<strong>可能覆盖</strong>目标媒体库封面；不要连续点击制造并发任务。</td>
+                </tr>
+                <tr>
+                  <td>停用</td>
+                  <td>仅阻止后续 <code>Cron</code> 调度，<strong>不会恢复</strong>已经生成的封面。</td>
+                </tr>
+                <tr>
+                  <td>编辑</td>
+                  <td>修改模板、取图、目标库或执行频率；修改后必须重新做单库验证。</td>
+                </tr>
+                <tr>
+                  <td>删除</td>
+                  <td>仅删除自动任务配置，<strong>不等于撤销</strong>已应用到 Emby 的封面。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-danger">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span>出现异常时的止损顺序</span>
+            </div>
+            <p>发现封面效果不满意或误覆盖时，请严格按顺序止损：先<strong>停用任务</strong>（切勿连续点击 <span class="ui-label">运行</span> 制造并发），再到 <span class="ui-label">封面备份</span> 恢复目标媒体库，最后修改模板或任务配置。</p>
+          </div>
+        </section>
 
-    <section class="card" id="saved-library-selection">
-  <h2>修改任务后，确认选库和排除项真的保存</h2>
-  <p>v1.0.0.74 已包含自动封面配置保存修复。旧版本出现“保存后恢复原样”时，先核对运行版本，不要反复重建任务。</p>
-  <ol><li>编辑一条测试任务，先停用定时执行，核对目标媒体库、布局和预设。</li><li>使用“自动添加新建库”时，把不想处理的库从选择中排除；自动扩展范围不应把这些库重新加入。</li><li>保存后关闭弹窗，再次编辑，逐项核对选择和排除状态；刷新页面后再检查一次。</li><li>先运行一个测试库，到 Emby 确认目标库更新而排除库未被处理，再恢复定时执行。正常重启后也应保留配置。</li></ol>
-  <p>若 v1.0.0.74 仍保存失败，先查保存操作时的错误提示及系统日志，确认访问的不是旧容器，并核对 <code>/app/config</code> 持久化挂载；不要删除配置目录来尝试修复。</p>
-</section>
-<section class="card">
-      <h2>字段与生命周期</h2>
-      <ul>
-        <li><strong>执行频率 (Cron)：</strong>后台调度表达式；不要设置得比媒体库变化更频繁。</li>
-        <li><strong>自动添加新建库：</strong>任务运行时包含当前新增 Emby 媒体库；打开后目标范围会动态扩大。</li>
-        <li><strong>取图模式 / 布局模式 / 选择预设：</strong>决定素材和渲染方式，预设必须属于当前布局。</li>
-        <li><strong>目标媒体库：</strong>固定勾选的库；页面展示已选择数量。</li>
-        <li><strong>运行 / 启停 / 编辑 / 删除：</strong>运行启动后台任务；停用只阻止后续调度；删除不会自动恢复已生成封面。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>先做封面备份，创建一个停用的测试任务，只选择一个库。</li>
-        <li>点击试运行或立即运行，确认日志无渲染、权限和 Emby 错误。</li>
-        <li>回 Emby 检查封面，再决定是否启用任务、增加目标库或打开自动添加新库。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>没有媒体库：</strong>检查 Emby 地址 / API Key 与连接；页面会提示“未读取到媒体库”。</li>
-        <li><strong>任务运行失败：</strong>检查预设、字体、素材和日志；不要连续点击运行创建并发任务。</li>
-        <li><strong>批量效果不满意：</strong>先停用任务，再从封面备份恢复目标库，最后修改模板或任务。</li>
-        <li><strong>删除任务：</strong>只删除自动任务配置，不等于恢复已生成封面。</li>
-      </ul>
-    </section>
-<!-- FLOW-COVER-AUTO-20260814 -->
-<section class="card">
-  <h2>自动封面启用前的检查清单</h2>
-  <ol>
-    <li>模板已经在封面设计中另存并预览成功。</li>
-    <li>封面资源、字体和 Emby 连接均可用。</li>
-    <li>封面备份中有最近一次可恢复快照。</li>
-    <li>自动任务先保持停用，只选择一个测试媒体库。</li>
-    <li>试运行或立即运行成功后，再设置 Cron 和自动添加新建库。</li>
-  </ol>
-  <h3>运行、停用和删除的区别</h3>
-  <ul>
-    <li><strong>运行：</strong>立即启动一次后台处理，可能覆盖目标媒体库封面。</li>
-    <li><strong>停用：</strong>只阻止后续调度，不会恢复已经生成的封面。</li>
-    <li><strong>编辑：</strong>修改模板、取图、目标库或频率；修改后要重新做单库验证。</li>
-    <li><strong>删除：</strong>删除任务配置，不等于撤销已应用的封面。</li>
-  </ul>
-  <p><strong>出现异常时：</strong>先停用任务，再从封面备份恢复目标库，最后修改模板或任务；不要连续点击“运行”制造并发任务。</p>
-</section>
-
-
-<!-- DETAIL-TROUBLESHOOT-COVER-AUTO-20260814 -->
-<section class="card">
-  <h2>按现象排查：自动封面</h2>
-  <h3>任务创建了但没有按 Cron 运行</h3>
-  <ol>
-    <li>打开任务卡片确认“启用”状态，检查执行频率是否是有效的五段 Cron，而不是只填写了任务名称。</li>
-    <li>确认目标媒体库至少勾选一个；“自动添加新建库”不会替代固定目标库的首次验证。</li>
-    <li>记录当前时间和时区，等待下一次计划时间；不要用连续点击“运行”代替 Cron 验证。</li>
-    <li>到系统运行日志按任务名称过滤，区分“未触发”“触发后失败”和“触发后没有媒体”。</li>
-  </ol>
-  <h3>立即运行/试运行失败</h3>
-  <ol>
-    <li>先确认手动封面能用同一模板和同一媒体库生成预览；手动都失败时不要查 Cron。</li>
-    <li>检查模板、字体、素材和 Emby 连接，日志中出现哪个资源不存在就先修哪个资源。</li>
-    <li>只选择一个媒体库重新试运行；成功后再增加库，不要直接运行全库。</li>
-  </ol>
-  <h3>重复生成、覆盖范围过大或效果不满意</h3>
-  <ol>
-    <li>立即停用任务，记录任务名称、运行时间和目标媒体库；停用只阻止后续调度，不会撤销已生成封面。</li>
-    <li>检查是否存在重复任务、多个任务选择同一媒体库，或打开了“自动添加新建库”。</li>
-    <li>恢复前先确认封面备份套件和目标库，恢复一个库验证后再处理其他库。</li>
-    <li>修正模板后使用“另存为”建立新版本，再让任务选择新模板。</li>
-  </ol>
-</section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>页面提示「未读取到媒体库」或列表为空</h3>
+              <ol>
+                <li>进入 <span class="ui-label">系统配置 → 服务器配置</span> 检查 Emby 地址、<code>API Key</code> 与连通性测试。</li>
+                <li>测通后返回自动封面刷新页面，确认媒体库列表正常加载。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>任务已创建，但没有按 Cron 定时运行</h3>
+              <ol>
+                <li>打开任务卡片核对 <span class="ui-label">启用</span> 状态，检查执行频率是否为有效的五段 <code>Cron</code> 表达式，不能只填任务名称。</li>
+                <li>确认 <span class="ui-label">目标媒体库</span> 至少勾选了一个库；<span class="ui-label">自动添加新建库</span> 不能替代固定目标库的首次验证。</li>
+                <li>核对当前容器时间与时区并等待下一次计划触发时间，不要用连续点击 <span class="ui-label">运行</span> 代替 <code>Cron</code> 验证。</li>
+                <li>到 <span class="ui-label">系统运行日志</span> 按任务名称过滤，区分「未触发」「触发后失败」与「触发后没有媒体」。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>试运行或立即运行失败</h3>
+              <ol>
+                <li>先确认使用同一模板和同一媒体库在设计 / 手动预览中能正常出图；手动预览都失败时不要先排查 <code>Cron</code>。</li>
+                <li>检查预设、字体、素材和 Emby 连接，日志提示哪个资源缺失就先修哪个；切勿连续点击运行产生并发任务。</li>
+                <li>只勾选一个测试媒体库重新试运行，验证成功后再逐步增加库，不要直接跑全库。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>重复生成、覆盖范围过大或效果不满意</h3>
+              <ol>
+                <li>立即停用任务并记录任务名称、运行时间和受影响的目标媒体库（停用不会撤销已生成封面）。</li>
+                <li>检查是否存在重复任务、多个任务选择了同一媒体库，或误开启了 <span class="ui-label">自动添加新建库</span>。</li>
+                <li>到 <span class="ui-label">封面备份</span> 确认恢复套件和目标库，先只恢复一个库验证无误后再恢复其他库。</li>
+                <li>修正模板后点击 <span class="ui-label">另存为</span> 建立新版本，再让自动任务切换至新模板。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -432,7 +514,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -490,7 +572,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

@@ -6,7 +6,7 @@
   <title>重命名模板 | CineChill Wiki</title>
   <meta name="description" content="新版重命名模板提供电影和剧集两套可拖拽字段，字段为空时会自动清理对应分隔符。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -65,7 +65,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -222,7 +222,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -255,7 +255,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -274,7 +274,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：重命名模板）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -282,67 +286,168 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-    <p class="eyebrow">控制台 / 重命名模板</p>
+        <header class="doc-header">
+          <p class="eyebrow">媒体整理 / 重命名模板</p>
+          <h1>重命名模板</h1>
+          <p class="lead">按电影和剧集命名场景分别配置目录与文件格式，通过拖拽字段与字符库分隔符统一命名规范；字段为空时系统会自动清理对应分隔符，让 Emby 更稳定地识别媒体与季集。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">媒体整理 → 重命名模板</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">编辑方式</span>
+              <div class="doc-meta-value">字段库插入 + 拖拽排序</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">生效范围</span>
+              <div class="doc-meta-value">仅影响后续新整理任务</div>
+            </div>
+          </div>
+        </header>
 
-    <h1>重命名模板</h1>
+        <div class="screenshot-pair" role="group" aria-label="重命名模板 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/rename_template-light.jpg?v=20260814-original" alt="重命名模板 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/rename_template-dark.jpg?v=20260814-original" alt="重命名模板 深色界面截图">
+          </figure>
+        </div>
 
-    <p class="lead">新版重命名模板按电影和剧集命名场景提供多个编辑区域；字段可拖拽组合，具体区域名称和可用字段以当前版本页面为准。</p>
+        <section class="doc-section is-first" id="template-steps">
+          <h2>推荐配置顺序</h2>
+          <p>当整理后的文件名不合习惯、Emby 识别错乱或季集结构混乱时，按以下顺序分别配置电影和剧集模板（具体区域名称与可用字段以当前版本页面为准）：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">分别选定电影与剧集的编辑区域</div>
+              <p>电影侧依次编辑 <span class="ui-label">电影文件夹格式</span> 与 <span class="ui-label">电影文件名格式</span>；剧集侧依次编辑 <span class="ui-label">剧集文件夹格式</span>、<span class="ui-label">季文件夹格式</span> 与 <span class="ui-label">剧集文件名格式</span>，不要只改文件名而忽略目录与季集层级。</p>
+            </li>
+            <li>
+              <div class="step-title">通过字段库与字符库组合命名规则</div>
+              <p>点击字段库按钮插入中文标题、年份、TMDB、来源、分辨率、资源类型、编码、色深、HDR、帧率、音频、制作组等字段；分隔符请使用页面字符库提供的空格、点（<code>.</code>）、横杠（<code>-</code>）或括号按钮（当前页面不提供任意文本输入框）。</p>
+            </li>
+            <li>
+              <div class="step-title">拖拽调整顺序并保留锁定与关键字段</div>
+              <p>拖拽字段调整位置，点击字段右侧即可删除。<strong><span class="ui-label">文件后缀</span> 由系统锁定在末尾，不可删除或移到扩展名之前</strong>；剧集文件名必须保留季号、集号或季集组合字段。需要回退时可分别点击电影 / 剧集的 <span class="ui-label">恢复默认</span>。</p>
+            </li>
+            <li>
+              <div class="step-title">核对实时预览并分别保存模板</div>
+              <p>逐项检查电影文件夹 / 文件名以及剧集文件夹 / 季文件夹 / 文件名预览，确认无多余分隔符且季集格式正确后，分别保存电影与剧集模板并刷新页面确认已持久化。</p>
+            </li>
+            <li>
+              <div class="step-title">用真实电影与剧集小样本跑通验证</div>
+              <p>预览结果仅是示例值，不代表已修改任何真实文件。请前往 <span class="ui-label">一条龙菜单</span> 用 1 部电影和 1 集剧集执行整理，再到 <span class="ui-label">整理记录</span> 核对实际目标路径与文件名。</p>
+            </li>
+          </ol>
 
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>电影与剧集预览分隔符整洁无冗余，剧集保留正确的季号与集号结构。</li>
+                <li>保存后刷新页面，电影与剧集模板均完整保留。</li>
+                <li>真实小样本产生的 <span class="ui-label">整理记录</span> 路径与文件名与模板预期一致。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>拿电影字段配置剧集，或误删季号 / 集号导致 Emby 剧集识别异常。</li>
+                <li>只修改文件名格式却不改文件夹与季目录格式，导致整体层级依然混乱。</li>
+                <li>把预览当成已批量重命名，或频繁改动模板后直接跑全量整理。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <div class="screenshot-pair" role="group" aria-label="重命名模板 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/rename_template-light.jpg?v=20260814-original" alt="重命名模板 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/rename_template-dark.jpg?v=20260814-original" alt="重命名模板 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section" id="template-areas">
+          <h2>模板区域与字段说明</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模板区域</th>
+                  <th>控制范围</th>
+                  <th>配置要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>电影目录</td>
+                  <td>电影所属外层文件夹名称</td>
+                  <td>建议保留中文标题、年份与 TMDB 等核心识别信息</td>
+                </tr>
+                <tr>
+                  <td>电影文件</td>
+                  <td>电影最终文件名</td>
+                  <td>常用标题、年份、TMDB、分辨率、来源、编码、音频、制作组；<span class="ui-label">文件后缀</span> 始终锁定在末尾</td>
+                </tr>
+                <tr>
+                  <td>剧集目录</td>
+                  <td>剧集根目录名称</td>
+                  <td>与 Emby 剧集识别习惯对齐，确保同部剧归入同一目录</td>
+                </tr>
+                <tr>
+                  <td>季文件夹</td>
+                  <td>分季子目录名称</td>
+                  <td>可选 <code class="nowrap">Season 1</code> 或页面提供的其他标准季目录格式</td>
+                </tr>
+                <tr>
+                  <td>剧集文件</td>
+                  <td>单集或多集视频文件名</td>
+                  <td><strong>必须保留季集字段</strong>（季号、集号或季集组合），否则影响 Emby 识别</td>
+                </tr>
+                <tr>
+                  <td>字段库</td>
+                  <td>全部可插入元数据项</td>
+                  <td>涵盖标题、年份、TMDB、分辨率、来源、资源类型、编码、色深、HDR、帧率、音频与制作组等（以当前页面为准）</td>
+                </tr>
+                <tr>
+                  <td>预览区</td>
+                  <td>保存前模拟最终路径与文件名</td>
+                  <td>示例值不代表每个真实文件都能解析出全部字段，缺失项会自动清理相邻分隔符</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>模板变更边界与旧文件说明</span>
+            </div>
+            <p>保存模板<strong>只影响后续新整理的文件</strong>，不会自动批量重命名历史已整理媒体；如需统一旧媒体库命名，请提前备份并单独规划处理，切勿频繁改模板后直接全量重跑。</p>
+          </div>
+        </section>
 
-<section class="action-guide" id="action-guide-rename_template">
-  <div class="action-guide-heading"><span class="action-guide-kicker">本页怎么用</span><h2>重命名模板：实际操作指南</h2></div>
-  <p class="action-guide-summary">模板编辑的是格式，不会立即批量改名。电影和剧集必须分别设置并分别用真实样本验证。</p>
-  <div class="action-guide-grid">
-    <div class="action-guide-block"><h3>按这个顺序操作</h3><ol><li>在电影区域选择“电影文件夹格式”或“电影文件名格式”，在剧集区域选择“剧集文件夹格式”“季文件夹格式”“剧集文件名格式”。</li><li>点击字段库按钮插入中文标题、年份、TMDB、来源、分辨率、编码、音频、制作组等字段；需要分隔符时使用字符库里的空格、点、横杠或括号。</li><li>拖动字段调整顺序，点击字段右侧删除；“文件后缀”是锁定字段，不要移动或删除。剧集必须保留季号和集号。</li><li>核对电影文件夹/文件名预览，以及剧集文件夹/季文件夹/文件名预览；预览是示例结果，不是已经改动的真实文件。</li><li>分别保存电影和剧集模板，再用一部电影和一集剧集执行一条龙，最后到整理记录核对实际路径。</li></ol></div>
-    <div class="action-guide-block"><h3>完成后看什么</h3><ul><li>电影和剧集预览分隔符正常，剧集包含正确季号/集号。</li><li>保存后刷新页面模板仍在，真实整理记录的路径和文件名与预览一致。</li></ul></div>
-    <div class="action-guide-block"><h3>小白最容易错在哪里</h3><ul><li>用电影字段配置剧集，或删除季号/集号。</li><li>只改文件名格式不改文件夹格式，导致目录层级仍然错误。</li><li>把预览当成已经批量重命名；模板保存不会自动处理旧文件。</li></ul></div>
-  </div>
-</section>
-<section class="card">
-      <h2>新版入口</h2>
-      <p>左侧导航栏“媒体整理 → 重命名模板”。修改后再到“一条龙菜单”小范围验证。</p>
-    </section>
-
-    <section class="card">
-      <h2>这页是干什么的</h2>
-      <p>控制整理后文件夹和文件名格式，让 Emby 更稳定识别。</p><h3>什么时候打开它</h3><ul><li>整理后的文件名不符合习惯。</li><li>Emby 识别错误、季集结构混乱。</li><li>想统一电影、剧集的命名规则。</li></ul>
-    </section>
-
-    <section class="card">
-      <h2>小白第一次怎么用</h2>
-      <ol><li>先按页面当前显示的电影/剧集命名区域逐项编辑，不要只改电影文件名而忽略剧集的季集结构。</li><li>点击字段库插入字段，拖拽已有字段调整顺序；分隔符请使用页面字符库提供的空格、点、横杠或括号按钮，当前页面没有任意文本输入框。</li><li>电影常用标题/年份/TMDB/分辨率/来源/编码/音频/制作组；剧集必须重点保留季集字段（例如季号、集号或季集组合）。</li><li>文件后缀字段由页面锁定，不能拖到扩展名之前；需要恢复时分别点击电影/剧集的“恢复默认”。</li><li>点击保存后刷新页面，再用一部电影和一集剧集跑一条龙，确认实际路径和文件名。</li></ol>
-    </section>
-
-    <section class="card">
-      <h2>页面区域怎么看</h2>
-      <ul><li>电影目录等区域：决定电影所属文件夹、剧集目录、季文件夹和文件名；具体区域名称以当前页面为准。</li><li>电影文件：决定电影文件名；文件后缀始终由系统放在末尾。</li><li>剧集目录：决定剧集根目录名称。</li><li>季文件夹：可选“Season 1”或其他页面提供的季目录格式。</li><li>剧集文件：决定剧集文件名；季集字段缺失会影响 Emby 识别。</li><li>字段库：包含标题、年份、TMDB、分辨率、来源、资源类型、编码、色深、HDR、帧率、音频和制作组等，实际可用项以页面字段库为准。</li><li>预览区：保存前核对最终路径和文件名。</li></ul>
-    </section>
-
-    <section class="card">
-      <h2>验证方式</h2>
-      <ul><li>预览文件名没有多余分隔符。</li><li>保存后刷新页面模板仍保持。</li><li>新整理记录里的文件名符合模板。</li></ul>
-    </section>
-
-    <section class="card">
-      <h2>常见问题和风险</h2>
-      <ul><li>预览中的示例值不代表每个文件都能解析出同样字段；缺失字段会被清理，先用真实样本验证。</li><li>季集字段缺失会影响 Emby 剧集识别；文件后缀字段不要删除或移动。</li><li>模板变更只影响后续整理，已整理文件不会自动批量重命名；需要处理旧文件时另行规划并先备份。</li><li>不要频繁改模板后直接全量整理；模板保存成功不等于所有历史媒体都符合新格式。</li></ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-RENAME-20260814 -->
-<section class="card"><h2>按文件名排查：重命名模板</h2>
-<h3>字段为空、文件名异常或季集格式不对</h3><ol><li>先用一个电影和一集剧集分别预览，确认模板字段在当前媒体类型中可用。</li><li>季号/集号错误时检查剧集模板的 Season、Episode 和多集字段，不要拿电影模板测试。</li><li>保存后回一条龙菜单重新加载配置，用整理记录对照原名和新名。</li></ol>
-<h3>重命名后目标路径错误</h3><ol><li>路径由重命名模板、二级分类和服务器媒体根目录共同决定，逐项检查而不是只改文件名模板。</li><li>先停用自动整理，用测试目录验证一个文件；确认结果后再处理实际媒体库。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>字段为空、文件名异常或季集格式不对</h3>
+              <ol>
+                <li>分别用 1 部电影和 1 集剧集查看预览，确认所选字段在对应媒体类型中有效；真实样本缺少某可选字段时，系统会自动清理该字段及对应分隔符。</li>
+                <li>季号或集号异常时，重点检查剧集模板的 <code>Season</code>、<code>Episode</code> 与多集字段，不要拿电影模板测试剧集。</li>
+                <li>保存后回到 <span class="ui-label">一条龙菜单</span> 重新加载配置并跑单样本，在 <span class="ui-label">整理记录</span> 中逐项对照原名与新名。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>重命名后最终目标路径错误</h3>
+              <ol>
+                <li>完整路径由 <span class="ui-label">重命名模板</span>、<span class="ui-label">二级分类</span> 与 <span class="ui-label">服务器配置</span> 中的媒体根目录共同决定，须逐项核查而非只改文件名模板。</li>
+                <li>先停用自动整理，在测试目录用单个文件验证路径无误后，再处理正式媒体库。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -367,7 +472,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -425,7 +530,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>

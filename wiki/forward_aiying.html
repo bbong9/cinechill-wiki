@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="新版 Forward 模块已移入工具箱，用于管理 Widget、资源库开关、调用统计和测试入口；公开 Wiki 只保留配置边界说明。">
   <link rel="icon" type="image/png" href="/cinechill-wiki/cinechill/chill.png?v=20260609-logo-v2">
-  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261029-friend-links-v2">
+  <link rel="stylesheet" href="/cinechill-wiki/cinechill/wiki.css?v=20261130-docs-v2">
   <script>
     (() => {
       const key = 'cinechill-wiki-theme';
@@ -66,7 +66,7 @@
           const normalizedHref = href.startsWith('/') ? href.slice(1) : href;
           return new URL(basePath + normalizedHref, window.location.origin).href;
         };
-        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20260928-release-75', window.location.origin + siteBasePath()).href;
+        const searchIndexUrl = () => new URL('cinechill/search-index.json?v=20261130-docs-v2', window.location.origin + siteBasePath()).href;
         const loadSearchIndex = () => {
           if (!searchIndexPromise) {
             searchIndexPromise = fetch(searchIndexUrl())
@@ -223,7 +223,7 @@
             <button type="button" aria-label="Search" aria-keyshortcuts="/ control+k meta+k" class="DocSearch DocSearch-Button">
               <span class="DocSearch-Button-Container">
                 <span class="vpi-search DocSearch-Search-Icon"></span>
-                <span class="DocSearch-Button-Placeholder">Search...</span>
+                <span class="DocSearch-Button-Placeholder">搜索文档…</span>
               </span>
               <span class="DocSearch-Button-Keys">
                 <kbd class="DocSearch-Button-Key">⌘&nbsp;K</kbd>
@@ -256,7 +256,7 @@
     <div class="shell" role="dialog" aria-modal="true" aria-label="Search">
       <label class="search-bar">
         <span class="vpi-search local-search-icon search-icon" aria-hidden="true"></span>
-        <input class="search-input" data-search-input type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <input class="search-input" data-search-input type="search" placeholder="搜索文档关键词…" autocomplete="off" spellcheck="false">
         <span class="search-actions after">
           <button class="toggle-layout-button detailed-list" type="button" aria-label="切换搜索结果布局" data-search-layout>
             <span class="vpi-layout-list navigate-icon" aria-hidden="true"></span>
@@ -275,7 +275,11 @@
     </div>
   </div>
   <div class="layout has-sidebar">
-    <aside class="sidebar" aria-label="侧边栏导航">
+    <aside class="sidebar is-collapsible" aria-label="侧边栏导航">
+      <button type="button" class="mobile-nav-toggle" aria-expanded="false" onclick="const s=this.closest('.sidebar');const o=s.classList.toggle('is-open');this.setAttribute('aria-expanded',String(o));">
+        <span>文档目录（当前：Forward 模块）</span>
+        <svg class="mobile-nav-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <nav class="sidebar-tree" id="VPSidebarNav" aria-label="文档导航">
         <section class="sidebar-item level-0"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">入门</h2></div><div class="items"><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/"><p class="text">总览</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/login.html"><p class="text">登录页</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/quickstart.html"><p class="text">快速开始</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/install.html"><p class="text">部署与首次配置</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/workflow.html"><p class="text">常用工作流</p></a></div></div><div class="sidebar-item level-1 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/changelog.html"><p class="text">更新日志</p></a></div></div></div></section>
         <section class="sidebar-item level-0 has-active"><div class="sidebar-entry"><div class="indicator"></div><h2 class="text">页面教程</h2></div><div class="items"><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">首页</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/dashboard.html"><p class="text">仪表盘</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">新增功能</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/subscription_manager.html"><p class="text">订阅系统</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/site_management.html"><p class="text">站点管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/ai_assistant.html"><p class="text">AI 助手</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">发现与统计</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_subscribe.html"><p class="text">发现推荐</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/missing_episode_stats.html"><p class="text">缺集统计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rss.html"><p class="text">真实库</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">媒体整理</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize.html"><p class="text">一条龙菜单</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/organize_history.html"><p class="text">整理记录</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/rename_template.html"><p class="text">重命名模板</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/media_organize_rules.html"><p class="text">二级分类</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">封面系统</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/manual.html"><p class="text">手动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/custom.html"><p class="text">封面设计</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/auto.html"><p class="text">自动封面</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_backup.html"><p class="text">封面备份</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_resources.html"><p class="text">资源配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/cover_translations.html"><p class="text">翻译配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">系统配置</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/server.html"><p class="text">服务器配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_115.html"><p class="text">115 配置说明</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_notification.html"><p class="text">通知配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/account.html"><p class="text">账户管理</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/toolbox.html"><p class="text">工具箱</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_upload.html"><p class="text">115秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/emby_tasks.html"><p class="text">Emby 任务中心</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/docker_manager.html"><p class="text">Docker 管理</p></a></div></div></div></section><section class="sidebar-item level-1 has-active"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">工具箱</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/scan_115_ck.html"><p class="text">扫码获取115CK</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/clear_115_schedule.html"><p class="text">115 定时清空</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/drive115_transfer.html"><p class="text">网盘资源秒传</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/resource_transfer.html"><p class="text">资源转存</p></a></div></div><div class="sidebar-item level-2 is-link is-active has-active"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/forward_aiying.html"><p class="text">Forward 模块</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/webhook.html"><p class="text">Webhook</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/fnos_checkin.html"><p class="text">飞牛论坛签到</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/telegram_monitor.html"><p class="text">Telegram 监听</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_moviepilot.html"><p class="text">MoviePilot</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_proxy.html"><p class="text">代理配置</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/config_tmdb.html"><p class="text">TMDB 配置</p></a></div></div></div></section><section class="sidebar-item level-1"><div class="sidebar-entry"><div class="indicator"></div><h3 class="text">排障</h3></div><div class="items"><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/operations_console.html"><p class="text">系统运行日志</p></a></div></div><div class="sidebar-item level-2 is-link"><div class="sidebar-entry"><div class="indicator"></div><a class="link" href="/cinechill-wiki/wiki/system_health.html"><p class="text">系统健康</p></a></div></div></div></section></div></section>
@@ -283,76 +287,176 @@
     </aside>
     <main id="VPContent" class="content">
       <article class="doc">
-<p class="eyebrow">工具箱 / Forward 模块</p>
+        <header class="doc-header">
+          <p class="eyebrow">工具箱 / Forward 模块</p>
+          <h1>Forward 模块</h1>
+          <p class="lead">负责管理 Widget 访问、本地资源库补充匹配、爱影搜索、转存模式、Widget Token 与单个 TMDB ID 测试。它是面向自用合法场景的候选与联动配置，不是公开资源目录。</p>
+          <div class="doc-meta-bar">
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">页面入口</span>
+              <div class="doc-meta-value"><span class="ui-label">工具箱 → Forward 模块</span></div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">核心定位</span>
+              <div class="doc-meta-value">自用候选匹配与联动入口</div>
+            </div>
+            <div class="doc-meta-item">
+              <span class="doc-meta-label">前置依赖</span>
+              <div class="doc-meta-value">自有访问地址、115、通知</div>
+            </div>
+          </div>
+        </header>
 
-<p class="lead">Forward 模块负责 Widget 访问、资源库补充匹配、爱影搜索、转存模式、Token 和单个 TMDB ID 测试。它是资源候选与联动配置，不是公开资源目录；仅面向自用合法场景。</p>
+        <div class="screenshot-pair" role="group" aria-label="Forward 模块 页面截图">
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/forward_aiying-light.jpg?v=20260814-original" alt="Forward 模块 浅色界面截图">
+          </figure>
+          <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
+            <img src="/cinechill-wiki/cinechill/screenshots/live/forward_aiying-dark.jpg?v=20260814-original" alt="Forward 模块 深色界面截图">
+          </figure>
+        </div>
 
-    <div class="screenshot-pair" role="group" aria-label="Forward 模块 页面截图">
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="light">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/forward_aiying-light.jpg?v=20260814-original" alt="Forward 模块 页面截图">
-      </figure>
-      <figure class="screenshot screenshot-theme" data-screenshot-theme="dark">
-        <img src="/cinechill-wiki/cinechill/screenshots/live/forward_aiying-dark.jpg?v=20260814-original" alt="Forward 模块 页面截图">
-      </figure>
-    </div>
+        <section class="doc-section is-first" id="forward-steps">
+          <h2>推荐操作顺序</h2>
+          <p>开始前请确认 115、通知或 Telegram 等前置依赖已配置，并准备好受控的自有访问地址（如需启用爱影，另备对应的 Telegram ID 与 Chill Token）。首次建议先跑通基础 Forward，再按需打开爱影：</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-title">完成 Forward 基础配置</div>
+              <p>从 <span class="ui-label">工具箱</span> 点击 <span class="ui-label">Forward 模块</span> 卡片，等待配置与搜索源加载。在 <span class="ui-label">Forward 配置</span> 勾选 <span class="ui-label">启用 Forward</span> 与 <span class="ui-label">启用资源库</span>，填写受控的 <span class="ui-label">公开访问地址</span>，并选择 <code class="nowrap">整剧模式</code> 或 <code class="nowrap">单集模式</code>。</p>
+            </li>
+            <li>
+              <div class="step-title">先关爱影保存并确认基础状态</div>
+              <p>首次验证保持爱影关闭，点击 <span class="ui-label">保存 Forward</span>，确认卡片状态变为已启用且搜索源数量加载正常。</p>
+            </li>
+            <li>
+              <div class="step-title">按需开启并保存爱影搜索</div>
+              <p>需要爱影搜索时，在 <span class="ui-label">爱影配置</span> 打开开关，填写 <span class="ui-label">Telegram ID</span> 和 <span class="ui-label">Chill Token</span> 后点击 <span class="ui-label">保存爱影</span>；不需要时保持关闭。</p>
+            </li>
+            <li>
+              <div class="step-title">用单个 TMDB ID 验证匹配</div>
+              <p>在 <span class="ui-label">资源测试</span> 输入 1 个合法 TMDB ID 并选择媒体类型，点击测试；确认有结果、无结果或失败提示均能清晰呈现后，再进入 <span class="ui-label">发现推荐</span> 页核对候选。</p>
+            </li>
+            <li>
+              <div class="step-title">生成 Widget 地址并接入受控前端</div>
+              <p>需要自用 Widget 时，在 <span class="ui-label">Widget Token</span> 区域生成或刷新地址，复制到自己的受控前端验证读取；切勿将其当作可公开分享链接或放入公开演示站。</p>
+            </li>
+          </ol>
 
-    <section class="card">
-      <h2>适用场景与准备工作</h2>
-      <ul>
-        <li>为自用发现页 / Widget 提供资源候选，或在合法授权媒体流程中测试单个条目匹配。</li>
-        <li>准备自有访问地址；如果启用爱影，还要准备对应的 Telegram ID 和 Chill Token。</li>
-        <li>先确认 115 和通知 / Telegram 等依赖已配置；不要把 Widget 地址当成可公开分享链接。</li>
-      </ul>
-    </section>
+          <div class="callout-grid">
+            <div class="callout is-success">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>完成后看什么</span>
+              </div>
+              <ul>
+                <li>Forward 卡片状态显示已启用，后端返回的搜索源数量正常。</li>
+                <li>单个 TMDB ID 测试返回明确候选或无结果提示，发现页可见对应条目。</li>
+                <li>自用受控前端使用最新 Widget 地址能够正常拉取数据。</li>
+              </ul>
+            </div>
+            <div class="callout is-warning">
+              <div class="callout-title">
+                <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>最容易踩的坑</span>
+              </div>
+              <ul>
+                <li>刷新 <span class="ui-label">Widget Token</span> 后未同步替换前端地址，导致旧链接直接失效。</li>
+                <li>把“搜索有候选”当成“转存一定能通”，未核对目标 115 Cookie 与目录。</li>
+                <li>直接裸露内部服务地址，或将 Token、Telegram ID 与 Widget 地址公开发布。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>按 UI 顺序操作</h2>
-      <ol>
-        <li>从“工具箱”点击“Forward 模块”卡片，打开当前弹窗，等待配置和搜索源加载。</li>
-        <li>在“Forward 配置”选择“启用 Forward”“启用资源库”，填写公开访问地址；需要转存时选择“整剧模式”或“单集模式”。</li>
-        <li>在“爱影配置”按需打开爱影搜索，填写 Telegram ID 和 Chill Token；不使用时保持关闭。</li>
-        <li>点击“保存 Forward”或“保存爱影”，确认卡片状态和搜索源数量。</li>
-        <li>需要自用 Widget 时，在“Widget Token”生成 / 刷新地址并复制到可信前端；刷新 Token 前先确认旧地址会失效。</li>
-        <li>在“资源测试”填写一个合法 TMDB ID 和媒体类型，点击测试，先看单条返回再进入发现页。</li>
-      </ol>
-    </section>
+        <section class="doc-section" id="fields-and-boundaries">
+          <h2>字段说明与配置边界</h2>
+          <div class="doc-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>配置项</th>
+                  <th>核心作用</th>
+                  <th>使用边界</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>启用 Forward</td>
+                  <td>控制 Widget 与 Forward 接口是否允许访问</td>
+                  <td>关闭并保存即可阻止新请求进入</td>
+                </tr>
+                <tr>
+                  <td>启用资源库</td>
+                  <td>允许使用 CineChill 本地资源库进行补充匹配</td>
+                  <td>依赖本地已有资源库数据</td>
+                </tr>
+                <tr>
+                  <td>公开访问地址</td>
+                  <td>用于拼接生成的 Widget 访问地址</td>
+                  <td>使用受控域名或反向代理，不要裸露内部服务</td>
+                </tr>
+                <tr>
+                  <td>转存模式</td>
+                  <td>可选 <code class="nowrap">整剧模式</code> 或 <code class="nowrap">单集模式</code></td>
+                  <td>仅影响后续转存选择，不会自动执行转存</td>
+                </tr>
+                <tr>
+                  <td>爱影配置</td>
+                  <td>爱影开关、<span class="ui-label">Telegram ID</span> 与 <span class="ui-label">Chill Token</span></td>
+                  <td>仅控制爱影搜索调用；Token、ID 与结果切勿公开</td>
+                </tr>
+                <tr>
+                  <td>Widget Token</td>
+                  <td>自用 Widget 的访问凭据</td>
+                  <td>刷新后旧地址会立即失效，须同步更新自用前端</td>
+                </tr>
+                <tr>
+                  <td>调用统计</td>
+                  <td>记录今日使用、成功次数与最近调用时间</td>
+                  <td>属于运维指标，不是资源清单</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-info">
+            <div class="callout-title">
+              <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>停用与后台任务边界</span>
+            </div>
+            <p>关闭 <span class="ui-label">启用 Forward</span> 并保存可立即阻止后续新访问，但此前已经发起的后台转存或下载任务不一定会自动取消，需要前往对应任务页面手动检查并处理。</p>
+          </div>
+        </section>
 
-    <section class="card">
-      <h2>字段解释</h2>
-      <ul>
-        <li><strong>启用 Forward：</strong>控制 Widget 和 Forward 接口是否可访问。</li>
-        <li><strong>启用资源库：</strong>允许使用 CineChill 本地资源库做补充匹配。</li>
-        <li><strong>公开访问地址：</strong>用于拼接 Widget 地址；应使用受控域名 / 反向代理，不要裸露内部服务。</li>
-        <li><strong>转存模式：</strong>整剧或单集会影响后续转存选择，不代表自动执行资源转存。</li>
-        <li><strong>爱影开关 / Telegram ID / Chill Token：</strong>仅控制爱影搜索调用；Token、ID 和结果不要公开。</li>
-        <li><strong>调用统计：</strong>展示今日使用、成功次数和最近调用，是运维指标，不是资源清单。</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>首次小范围验证</h2>
-      <ol>
-        <li>先只启用 Forward，不启用爱影，保存后确认状态。</li>
-        <li>只测试一个 TMDB ID，确认有结果 / 无结果 / 失败提示都能正常显示。</li>
-        <li>再复制 Widget 地址到自己的受控前端，确认读取成功；不要放到公开演示站。</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>常见问题、风险与回滚</h2>
-      <ul>
-        <li><strong>没有搜索源：</strong>检查 Forward 配置和后端返回的搜索源，不要手动编造源名称。</li>
-        <li><strong>Widget 失效：</strong>确认是否刷新过 Token；刷新后必须替换自用前端的旧地址。</li>
-        <li><strong>调用失败：</strong>先关闭不需要的爱影联动，检查 ID / Token 和系统日志。</li>
-        <li><strong>停用：</strong>关闭 Forward 并保存可阻止新访问；已发起的后台转存或下载不一定自动取消，要到对应任务页处理。</li>
-      </ul>
-    </section>
-<!-- DETAIL-TROUBLESHOOT-FORWARD-20260814 -->
-<section class="card"><h2>按阶段排查：Forward 模块</h2>
-<h3>Widget、Token 或资源库连接失败</h3><ol><li>先测试 Widget 地址和 Token，检查地址是否从 CineChill 容器可达。</li><li>401/403 查 Token 权限，超时查代理/DNS/容器网络；不要直接换一套配置覆盖原值。</li><li>连接成功后只用一个 TMDB ID 测试，确认返回候选再进入转存。</li></ol>
-<h3>搜索有结果但转存失败</h3><ol><li>检查目标 115 Cookie、目标目录和转存模式；搜索成功不代表转存账号可用。</li><li>查看任务历史区分候选解析、转存提交和远端移动失败。</li><li>先保留源任务和目标文件，确认少量文件到位后再开启批量。</li></ol></section>
-
-</article>
+        <section class="doc-section" id="troubleshooting">
+          <h2>常见故障排查</h2>
+          <div class="troubleshoot-list">
+            <div class="troubleshoot-card">
+              <h3>没有搜索源，或 Widget / Token 连接失败</h3>
+              <ol>
+                <li>检查 Forward 配置与后端实际返回的搜索源列表，不要手动编造源名称。</li>
+                <li>确认近期是否刷新过 <span class="ui-label">Widget Token</span>；刷新后必须将新的 Widget 地址同步替换到自用前端。</li>
+                <li>优先验证 Widget 地址与 Token 从 CineChill 容器侧的可达性：<code>401</code> / <code>403</code> 重点排查 Token 权限，超时排查代理、DNS 与容器网络，不要直接用新配置覆盖原值。</li>
+                <li>连接恢复后只用单个 TMDB ID 测试，确认候选正常返回后再衔接转存。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>爱影调用失败</h3>
+              <ol>
+                <li>先临时关闭不需要的爱影联动，确认 Forward 基础配置是否正常。</li>
+                <li>核对 <span class="ui-label">Telegram ID</span>、<span class="ui-label">Chill Token</span> 及 <span class="ui-label">系统运行日志</span> 中的接口错误详情。</li>
+              </ol>
+            </div>
+            <div class="troubleshoot-card">
+              <h3>搜索有结果，但转存失败</h3>
+              <ol>
+                <li>搜索成功不代表转存账号可用，请核对目标 115 Cookie、默认转存目录与当前转存模式。</li>
+                <li>查看任务历史，明确区分候选解析、转存提交与远端移动失败。</li>
+                <li>先保留源任务与目标文件，确认少量文件正确到位后再开启批量操作。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </article>
       <aside class="doc-aside" aria-label="本页目录">
         <div class="doc-aside-container">
           <nav class="doc-outline" aria-labelledby="doc-outline-title">
@@ -377,7 +481,7 @@
       const aside = document.querySelector('.doc-aside');
       const list = document.querySelector('[data-page-outline]');
       if (!article || !aside || !list) return;
-      const headings = Array.from(article.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+      const headings = Array.from(article.querySelectorAll('h2')).filter((heading) => heading.textContent.trim());
       if (!headings.length) {
         aside.hidden = true;
         return;
@@ -435,7 +539,6 @@
     })();
   </script>
   <script src="/cinechill-wiki/cinechill/code-copy.js?v=20260615-code-copy-v3" defer></script>
-  <script src="/cinechill-wiki/cinechill/mouse-gradient-trail.js?v=20260618-perf-pass1" defer></script>
   <script src="/cinechill-wiki/cinechill/top-nav-indicator.js?v=20260615-nav-line-ratio-v2" defer></script>
   <script src="/cinechill-wiki/cinechill/screenshot-lightbox.js?v=20260814-lightbox-zoom" defer></script>
 </body>
